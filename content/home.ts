@@ -15,6 +15,50 @@ export const hero = {
   secondaryCta: "Подивитися роботи",
 };
 
+/**
+ * Блок «з блокнота» в hero: 3–4 аркуші з ескізами.
+ * Поклавши файл у public/sketches/, він покажеться замість запасного знака концепту.
+ * Поки скана немає, показуємо знак з public/portfolio/<fallbackSlug>/mark.svg і fallbackCaption.
+ */
+export type HeroSketch = {
+  src: string;
+  alt: string;
+  caption: string;
+  fallbackSlug: string;
+  fallbackCaption: string;
+};
+
+export const heroSketches: HeroSketch[] = [
+  {
+    src: "/sketches/sketch-1.jpg",
+    alt: "Перші олівцеві ескізи знака для кав'ярні «Зерно»",
+    caption: "перші ескізи для «Зерно»",
+    fallbackSlug: "zerno",
+    fallbackCaption: "«Зерно» — знак, концепт",
+  },
+  {
+    src: "/sketches/sketch-2.jpg",
+    alt: "Ескізи монограми для салону «Лаванда»",
+    caption: "монограма «Лаванда», пошук",
+    fallbackSlug: "lavanda",
+    fallbackCaption: "«Лаванда» — монограма",
+  },
+  {
+    src: "/sketches/sketch-3.jpg",
+    alt: "Ескізи логотипа для фітнес-блогу «Ритм»",
+    caption: "«Ритм», варіанти знака",
+    fallbackSlug: "rytm",
+    fallbackCaption: "«Ритм» — знак, концепт",
+  },
+  {
+    src: "/sketches/sketch-4.jpg",
+    alt: "Ескізи логотипа для квіткової крамниці «Квітень»",
+    caption: "«Квітень», чернетка",
+    fallbackSlug: "kviten",
+    fallbackCaption: "«Квітень» — знак, концепт",
+  },
+];
+
 export const sectionsCopy = {
   services: {
     title: "Чим можемо допомогти",
@@ -30,7 +74,7 @@ export const sectionsCopy = {
   },
   quote: {
     text: "Невелика кав'ярня чи майстер манікюру мають виглядати не гірше за великий бренд. Для цього не потрібен бюджет великого бренду.",
-    author: "Logo.Craft",
+    author: "Інна, дизайнерка",
   },
   pricing: {
     title: "Ціни",

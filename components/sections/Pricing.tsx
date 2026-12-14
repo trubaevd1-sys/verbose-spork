@@ -1,7 +1,6 @@
 import { sectionsCopy } from "@/content/home";
 import { extraServices, formatPrice, packages } from "@/content/services";
 import { OrderButton } from "@/components/form/OrderButton";
-import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Section } from "./Section";
 
@@ -10,7 +9,7 @@ export function PriceList() {
   return (
     <ul className="border-t border-line">
       {packages.map((p) => (
-        <Reveal as="li" key={p.id} className="border-b border-line">
+        <li key={p.id} className="border-b border-line">
           <div className="grid gap-x-8 gap-y-4 py-8 md:grid-cols-[12rem_1fr_auto] md:items-baseline md:py-10">
             <h3 className="font-display text-3xl font-medium md:text-4xl">{p.name}</h3>
             <div>
@@ -24,7 +23,7 @@ export function PriceList() {
               </OrderButton>
             </div>
           </div>
-        </Reveal>
+        </li>
       ))}
     </ul>
   );
@@ -41,13 +40,15 @@ export function ExtraServicesList() {
             <OrderButton
               service={s.id}
               variant="ghost"
-              className="flex min-h-14 w-full justify-between rounded-none px-0 py-4 text-left hover:bg-transparent hover:text-violet-soft"
+              className="flex min-h-14 w-full justify-between gap-4 rounded-none px-0 py-4 text-left whitespace-normal hover:bg-transparent hover:text-violet-soft"
             >
-              <span className="flex flex-col items-start gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
+              <span className="flex min-w-0 flex-col items-start gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
                 <span className="text-base font-semibold">{s.name}</span>
                 <span className="text-sm font-normal text-muted">{s.description}</span>
               </span>
-              <span className="font-mono text-sm font-normal">від {formatPrice(s.priceFrom)}</span>
+              <span className="shrink-0 font-mono text-sm font-normal whitespace-nowrap">
+                від {formatPrice(s.priceFrom)}
+              </span>
             </OrderButton>
           </li>
         ))}
@@ -64,9 +65,9 @@ export function Pricing() {
       <div className="mt-12">
         <PriceList />
       </div>
-      <Reveal className="mt-14 max-w-3xl">
+      <div className="mt-14 max-w-3xl">
         <ExtraServicesList />
-      </Reveal>
+      </div>
     </Section>
   );
 }

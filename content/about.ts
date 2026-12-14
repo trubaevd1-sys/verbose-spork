@@ -36,7 +36,10 @@ export type TeamMember = {
   name: string;
   role: string;
   bio: string;
-  /** TODO: шлях до фото в /public/team/…; порожньо = аватар-плейсхолдер з ініціалом */
+  /**
+   * Шлях до фото в /public/team/. Якщо файлу ще немає, показується плейсхолдер з ініціалом.
+   * Вимоги до фото: public/team/README.md
+   */
   photo: string;
 };
 
@@ -45,19 +48,19 @@ export const team: TeamMember[] = [
     name: "Денис",
     role: "Засновник, технічна частина",
     bio: "Відповідає за сайти, техніку й те, щоб усе працювало.", // TODO: розширте опис
-    photo: "",
+    photo: "/team/denys.jpg",
   },
   {
     name: "Алона",
     role: "Продажі та клієнти",
     bio: "Перша, з ким ви поговорите: бриф, терміни й зв'язок на кожному етапі.", // TODO
-    photo: "",
+    photo: "/team/alona.jpg",
   },
   {
     name: "Інна",
     role: "Дизайн",
     bio: "Створює логотипи й фірмовий стиль — від першого ескізу до брендбука.", // TODO
-    photo: "",
+    photo: "/team/inna.jpg",
   },
 ];
 

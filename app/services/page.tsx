@@ -6,7 +6,6 @@ import { PageHeader } from "@/components/sections/PageHeader";
 import { Process } from "@/components/sections/Process";
 import { ExtraServicesList } from "@/components/sections/Pricing";
 import { Icon, type IconKey } from "@/components/ui/Icon";
-import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = pageMetadata({
   title: "Послуги та ціни",
@@ -37,7 +36,7 @@ export default function ServicesPage() {
       <div className="container-site pb-10">
         <ul className="border-t border-line">
           {packages.map((p) => (
-            <Reveal as="li" key={p.id} className="border-b border-line">
+            <li key={p.id} className="border-b border-line">
               <section
                 id={p.id}
                 aria-labelledby={`${p.id}-title`}
@@ -80,14 +79,14 @@ export default function ServicesPage() {
                   </dl>
                 </div>
               </section>
-            </Reveal>
+            </li>
           ))}
         </ul>
 
         <section id="extras" aria-label="Окремі послуги" className="max-w-3xl scroll-mt-28 pt-16">
-          <Reveal>
+          <div>
             <ExtraServicesList />
-          </Reveal>
+          </div>
         </section>
       </div>
 

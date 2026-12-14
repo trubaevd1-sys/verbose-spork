@@ -1,5 +1,4 @@
 import { processSteps, sectionsCopy } from "@/content/home";
-import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Section } from "./Section";
 
@@ -11,7 +10,7 @@ export function Process() {
       <SectionHeading id="process-title" title={copy.title} lead={copy.lead} />
       <ol className="mt-14 grid gap-x-10 gap-y-12 md:grid-cols-2 xl:grid-cols-3">
         {processSteps.map((step, i) => (
-          <Reveal as="li" key={step.title} delay={(i % 3) * 0.06} className="flex gap-5">
+          <li key={step.title} className="flex gap-5">
             <span
               aria-hidden="true"
               className="font-display text-5xl leading-none font-normal text-violet-soft italic"
@@ -24,7 +23,7 @@ export function Process() {
                 {step.description}
               </p>
             </div>
-          </Reveal>
+          </li>
         ))}
       </ol>
     </Section>

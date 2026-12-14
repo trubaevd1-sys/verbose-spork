@@ -1,9 +1,9 @@
 /**
  * ПОРТФОЛІО
  * ─────────
- * На старті — лише КОНЦЕПТ-проєкти для вигаданих брендів (isConcept: true → бейдж «Концепт»).
- * Коли з'являться реальні роботи: додайте зображення в /public/portfolio/<slug>/
- * і новий об'єкт у масив нижче (isConcept: false — лише за згоди клієнта).
+ * На старті — лише КОНЦЕПТ-проєкти для вигаданих брендів (isConcept: true → плашка «Концепт»).
+ * Реальна робота: isConcept: false (лише за згоди клієнта). Такі роботи автоматично йдуть першими.
+ * Покрокова інструкція — у README, розділ «Як додати реальний кейс».
  * Перші 6 робіт показуються на головній.
  */
 
@@ -21,7 +21,7 @@ export type PortfolioImage = { src: string; alt: string; width: number; height: 
 export type PortfolioItem = {
   slug: string;
   title: string;
-  /** Сфера вигаданого бренду */
+  /** Сфера бізнесу (для концепту — вигаданого бренду) */
   industry: string;
   category: PortfolioCategory;
   isConcept: boolean;
@@ -32,6 +32,16 @@ export type PortfolioItem = {
   palette: string[];
   cover: PortfolioImage;
   gallery: PortfolioImage[];
+  /**
+   * Необов'язкові секції для реальних кейсів. Якщо поля немає (або масив порожній),
+   * секція на сторінці кейсу не показується.
+   */
+  /** «Що було до»: старий логотип, вивіска чи сторінка клієнта */
+  before?: PortfolioImage;
+  /** «Ескізи»: скани чи фото чернеток */
+  sketches?: PortfolioImage[];
+  /** «Логотип у житті»: фото вивіски, упаковки, Instagram */
+  inLife?: PortfolioImage[];
 };
 
 const img = (slug: string, name: string, alt: string): PortfolioImage => ({
@@ -41,7 +51,7 @@ const img = (slug: string, name: string, alt: string): PortfolioImage => ({
   height: 900,
 });
 
-export const portfolio: PortfolioItem[] = [
+const portfolioItems: PortfolioItem[] = [
   {
     slug: "zerno",
     title: "Зерно",
@@ -177,6 +187,11 @@ export const portfolio: PortfolioItem[] = [
     ],
   },
 ];
+
+/** Реальні роботи (isConcept: false) йдуть першими, концепти — після них, порядок усередині зберігається. */
+export const portfolio: PortfolioItem[] = [...portfolioItems].sort(
+  (a, b) => Number(a.isConcept) - Number(b.isConcept),
+);
 
 export const portfolioPreviewCount = 6;
 

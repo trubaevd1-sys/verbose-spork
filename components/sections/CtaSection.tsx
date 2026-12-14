@@ -1,6 +1,5 @@
 import { sectionsCopy } from "@/content/home";
 import { LeadForm } from "@/components/form/LeadForm";
-import { Reveal } from "@/components/ui/Reveal";
 import { SocialButtons } from "@/components/ui/SocialLinks";
 import { Section } from "./Section";
 
@@ -8,7 +7,7 @@ export function CtaSection() {
   const copy = sectionsCopy.cta;
   return (
     <Section id="order" labelledBy="cta-title">
-      <Reveal className="overflow-hidden rounded-3xl card">
+      <div className="overflow-hidden rounded-3xl card">
         <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
           <div className="flex flex-col border-b border-line p-6 sm:p-8 md:p-10 lg:border-r lg:border-b-0">
             <h2
@@ -22,7 +21,7 @@ export function CtaSection() {
           </div>
           <LeadForm />
         </div>
-      </Reveal>
+      </div>
     </Section>
   );
 }

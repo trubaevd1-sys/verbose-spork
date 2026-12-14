@@ -2,7 +2,6 @@ import Link from "next/link";
 import { sectionsCopy } from "@/content/home";
 import { serviceAreas } from "@/content/services";
 import { Icon } from "@/components/ui/Icon";
-import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Section } from "./Section";
 
@@ -19,8 +18,8 @@ export function Services() {
           className="lg:sticky lg:top-28 lg:self-start"
         />
         <ul className="border-t border-line">
-          {serviceAreas.map((s, i) => (
-            <Reveal as="li" key={s.id} delay={i * 0.05} className="border-b border-line">
+          {serviceAreas.map((s) => (
+            <li key={s.id} className="border-b border-line">
               <Link
                 href={s.href}
                 className="group grid grid-cols-[1fr_auto] items-start gap-x-6 gap-y-2 py-7 md:py-8"
@@ -37,7 +36,7 @@ export function Services() {
                   {s.description}
                 </p>
               </Link>
-            </Reveal>
+            </li>
           ))}
         </ul>
       </div>

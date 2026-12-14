@@ -4,7 +4,7 @@
 Заявки з форми надходять у Telegram.
 
 **Стек:** Next.js 16 (App Router, Cache Components) · TypeScript (strict) · Tailwind CSS v4 ·
-React Three Fiber + drei (3D-логотип) · Framer Motion · zod · ESLint + Prettier.
+Framer Motion · zod · ESLint + Prettier.
 
 ---
 
@@ -89,7 +89,9 @@ HTML, rate-limit — 3 заявки з одного IP за годину.
 - [ ] Посилання на «Публічну оферту», «Політику конфіденційності», «Умови використання» — `content/site.ts → legalLinks` (зараз `#`)
 - [ ] Точні терміни й формати пакетів, ціни окремих послуг (зараз «від 300 грн») — `content/services.ts`
 - [ ] Способи оплати у FAQ — `content/home.ts`
-- [ ] Фото й опис команди — `content/about.ts` (фото покладіть у `public/team/`)
+- [ ] Фото команди — `public/team/denys.jpg`, `alona.jpg`, `inna.jpg` (вимоги: [`public/team/README.md`](public/team/README.md))
+- [ ] Опис команди — `content/about.ts`
+- [ ] Скани ескізів для головної — `public/sketches/sketch-1.jpg` … `sketch-4.jpg` (підписи: `content/home.ts → heroSketches`)
 - [ ] Робочі години — `content/site.ts → contacts.workingHours`
 - [ ] Домен — `NEXT_PUBLIC_SITE_URL`
 
@@ -100,12 +102,42 @@ HTML, rate-limit — 3 заявки з одного IP за годину.
 
 ### Портфоліо
 
-Зараз там 8 **концептів** для вигаданих брендів. Кожна картка має бейдж «Концепт»
-(`isConcept: true`), а на зображеннях є водяний знак. Щоб додати реальну роботу:
+Зараз там 8 **концептів** для вигаданих брендів. Кожна картка має плашку «Концепт»
+(`isConcept: true`), а на зображеннях є водяний знак.
 
-1. Покладіть зображення в `public/portfolio/<slug>/` (SVG, PNG, JPG або WebP).
-2. Додайте об'єкт у масив `portfolio` у `content/portfolio.ts` з `isConcept: false`
-   (лише за згоди клієнта). На головній показуються перші 6 робіт.
+### Як додати реальний кейс
+
+1. Отримайте згоду клієнта на публікацію.
+2. Створіть папку `public/portfolio/<slug>/` (slug — латиницею, напр. `kavarnia-ranok`) і покладіть туди:
+   - `cover.jpg` — головне зображення (бажано 1200×900);
+   - за бажанням: `before.jpg` (що було до), `sketch-1.jpg`… (ескізи), `life-1.jpg`… (вивіска, упаковка, Instagram).
+3. Додайте об'єкт у масив у [`content/portfolio.ts`](content/portfolio.ts):
+
+   ```ts
+   {
+     slug: "kavarnia-ranok",
+     title: "Ранок",
+     industry: "Кав'ярня",
+     category: "logo",
+     isConcept: false,
+     short: "Логотип і вивіска для кав'ярні",
+     task: "…",
+     solution: "…",
+     palette: ["#2B2118", "#E8C07D"],
+     cover: { src: "/portfolio/kavarnia-ranok/cover.jpg", alt: "…", width: 1200, height: 900 },
+     gallery: [],
+     before: { src: "/portfolio/kavarnia-ranok/before.jpg", alt: "Стара вивіска", width: 1200, height: 900 },
+     sketches: [{ src: "/portfolio/kavarnia-ranok/sketch-1.jpg", alt: "…", width: 1200, height: 1500 }],
+     inLife: [{ src: "/portfolio/kavarnia-ranok/life-1.jpg", alt: "Вивіска на фасаді", width: 1200, height: 900 }],
+   },
+   ```
+
+   `width`/`height` — реальні розміри файлу. Поля `before`, `sketches`, `inLife` необов'язкові:
+   якщо їх немає, відповідні секції на сторінці кейсу просто не показуються.
+
+4. Реальні роботи (`isConcept: false`) автоматично стають першими в портфоліо й на головній
+   (там показуються перші 6). Плашки «Концепт» у них немає.
+5. Зробіть push у `main` — сайт перезбереться.
 
 ### Логотип
 
@@ -113,9 +145,8 @@ HTML, rate-limit — 3 заявки з одного IP за годину.
 - Векторний знак (L + C, орбіта, зірка) відтворено в [`public/brand/logo-mark.svg`](public/brand/logo-mark.svg)
   і [`components/ui/LogoMark.tsx`](components/ui/LogoMark.tsx). Він же використовується для favicon,
   apple-icon, іконок маніфесту й OG-зображення.
-- Контури 3D-версії — у [`components/three/logo-geometry.ts`](components/three/logo-geometry.ts)
-  (ті самі координати, що й у SVG). Коли буде фінальний векторний файл від дизайнера, замініть точки
-  в цих трьох місцях і запустіть `npm run gen:assets`.
+- Коли буде фінальний векторний файл від дизайнера, замініть точки в цих двох місцях
+  і запустіть `npm run gen:assets`.
 
 ---
 
@@ -167,7 +198,6 @@ components/
   sections/             секції сторінок (Hero, Services, Process, Pricing, Faq…)
   ui/                   кнопки, картки, бейджі, модалка, акордеон, іконки, логотип
   form/                 форма заявки, контекст модалки, кнопка «Замовити»
-  three/                3D-логотип (R3F) + fallback
   portfolio/            картка й сітка з фільтром
 content/                ВЕСЬ контент сайту
 lib/                    zod-схема, rate-limit, Telegram, утиліти
@@ -198,19 +228,15 @@ public/                 статичні файли (brand, icons, portfolio)
 - **Кнопка «Замовити»** будь-де відкриває модалку з формою. Якщо послуга відома (пакет, картка),
   вона вже вибрана. На головній і `/contacts` форма також є прямо на сторінці.
 - **Портфоліо:** окрема сторінка `/portfolio/[slug]` (краще для SEO), а не модалка.
-- **3D-логотип** вантажиться окремим чанком лише після завантаження сторінки, у час простою браузера.
-  Спершу показується SVG. 3D не вмикається, якщо:
-  - увімкнено `prefers-reduced-motion`;
-  - WebGL недоступний;
-  - пристрій слабкий (≤ 2 ядра, ≤ 2 ГБ пам'яті або режим економії трафіку).
+- **Hero без 3D:** замість 3D-логотипа — аркуші «з блокнота» (`components/sections/HeroSketches.tsx`).
+  Якщо скана в `public/sketches/` ще немає, показується знак концепту на «паперовому» фоні.
+  Наявність файлів (ескізів і фото команди) перевіряється під час збірки.
 
-  На мобільних сцена полегшена: DPR ≤ 1.5, менше полігонів, без env-карти. Поза екраном рендер
-  ставиться на паузу.
-
-- **Анімації** (Framer Motion через `LazyMotion`) поважають `prefers-reduced-motion`. Hero-текст
-  і заголовки сторінок навмисно без анімації появи, щоб не затримувати LCP.
-- **Рік у футері** задано константою (`siteConfig.copyrightYear`), щоб сторінки лишалися
-  статичними. Оновлюйте його вручну.
+- **Анімації** (Framer Motion через `LazyMotion`) поважають `prefers-reduced-motion`. Плавна поява
+  лише в заголовків секцій і цитати; списки, ціни й FAQ просто стоять на місці. Hero й заголовки
+  сторінок без анімації, щоб не затримувати LCP.
+- **Рік у футері** (`siteConfig.copyrightYear`) береться автоматично з дати збірки. Сторінки статичні,
+  тож новий рік з'явиться після першої збірки в новому році (будь-який push у `main`).
 - **Lighthouse (мобільний, локально):** Performance 94–100, Accessibility / Best Practices / SEO — 100.
 
 ---

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { withBase } from "@/lib/base-path";
+import { publicFileExists } from "@/lib/public-file";
 import { pageMetadata } from "@/lib/metadata";
 import { aboutCopy, team, values, whyUs } from "@/content/about";
 import { CtaSection } from "@/components/sections/CtaSection";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Section } from "@/components/sections/Section";
-import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = pageMetadata({
   title: "Про нас",
@@ -26,15 +27,13 @@ export default function AboutPage() {
           Команда
         </h2>
         <ul className="grid gap-10 md:grid-cols-3 md:gap-8">
-          {team.map((member, i) => (
-            <Reveal
-              as="li"
+          {team.map((member) => (
+            <li
               key={member.name}
-              delay={i * 0.06}
               className="grid grid-cols-[6.5rem_1fr] items-start gap-5 md:block"
             >
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-surface">
-                {member.photo ? (
+                {publicFileExists(member.photo) ? (
                   <Image
                     src={withBase(member.photo)}
                     alt={`${member.name} — ${member.role}`}
@@ -44,7 +43,7 @@ export default function AboutPage() {
                     className="object-cover"
                   />
                 ) : (
-                  // TODO: додайте фото в content/about.ts → team[].photo
+                  // Фото ще немає в public/team/ → плейсхолдер з ініціалом
                   <div
                     className="grid size-full place-items-center"
                     role="img"
@@ -61,7 +60,7 @@ export default function AboutPage() {
                 <p className="mt-1 text-sm text-violet-soft">{member.role}</p>
                 <p className="mt-3 leading-relaxed text-muted">{member.bio}</p>
               </div>
-            </Reveal>
+            </li>
           ))}
         </ul>
       </Section>
@@ -82,13 +81,13 @@ export default function AboutPage() {
           <SectionHeading id="values-title" title="Як ми працюємо" />
           <dl className="border-t border-line">
             {values.map((v) => (
-              <Reveal
+              <div
                 key={v.title}
                 className="grid gap-2 border-b border-line py-6 sm:grid-cols-[10rem_1fr] sm:gap-8"
               >
                 <dt className="font-display text-2xl font-medium">{v.title}</dt>
                 <dd className="leading-relaxed text-muted">{v.description}</dd>
-              </Reveal>
+              </div>
             ))}
           </dl>
         </div>
@@ -98,10 +97,10 @@ export default function AboutPage() {
         <SectionHeading id="why-title" title={whyUs.title} />
         <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
           {whyUs.points.map((p) => (
-            <Reveal as="li" key={p.title}>
+            <li key={p.title}>
               <h3 className="text-lg font-semibold">{p.title}</h3>
               <p className="mt-2 leading-relaxed text-muted">{p.description}</p>
-            </Reveal>
+            </li>
           ))}
         </ul>
       </Section>

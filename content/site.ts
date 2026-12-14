@@ -11,8 +11,8 @@ export const siteConfig = {
   name: "Logo.Craft",
   version: "BETA v0.1",
   tagline: "Створюй • Розвивай • Зростай",
-  /** Рік для копірайту у футері. TODO: оновлюйте щороку (або на рік запуску). */
-  copyrightYear: 2026,
+  /** Рік для копірайту у футері: береться автоматично в момент збірки сайту. */
+  copyrightYear: new Date().getFullYear(),
   locale: "uk_UA",
 
   /** Прапорці функцій */

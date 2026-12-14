@@ -4,13 +4,17 @@ import Image from "next/image";
 import { withBase } from "@/lib/base-path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCategoryLabel, getPortfolioItem, portfolio } from "@/content/portfolio";
+import {
+  getCategoryLabel,
+  getPortfolioItem,
+  portfolio,
+  type PortfolioImage,
+} from "@/content/portfolio";
 import { OrderButton } from "@/components/form/OrderButton";
 import { ConceptBadge } from "@/components/ui/Badge";
 import { LinkButton } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { PortfolioCard } from "@/components/portfolio/PortfolioCard";
-import { Reveal } from "@/components/ui/Reveal";
 import { Watermark } from "@/components/ui/Watermark";
 
 export function generateStaticParams() {
@@ -51,7 +55,7 @@ export default async function PortfolioItemPage({ params }: PageProps<"/portfoli
           <Icon name="arrow-right" size={16} className="rotate-180" />
           Усі роботи
         </Link>
-        <Reveal className="mt-6 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <div className="mb-5 flex flex-wrap items-center gap-3">
               {item.isConcept && <ConceptBadge />}
@@ -75,7 +79,7 @@ export default async function PortfolioItemPage({ params }: PageProps<"/portfoli
               </li>
             ))}
           </ul>
-        </Reveal>
+        </div>
       </header>
 
       <div className="container-site mt-10">
@@ -100,21 +104,21 @@ export default async function PortfolioItemPage({ params }: PageProps<"/portfoli
       </div>
 
       <div className="container-site mt-16 grid gap-10 md:grid-cols-2 md:gap-16">
-        <Reveal>
+        <div>
           <h2 className="mb-4 font-display text-2xl font-medium text-violet-soft italic">Задача</h2>
           <p className="text-lg leading-relaxed">{item.task}</p>
-        </Reveal>
-        <Reveal delay={0.08}>
+        </div>
+        <div>
           <h2 className="mb-4 font-display text-2xl font-medium text-violet-soft italic">
             Рішення
           </h2>
           <p className="text-lg leading-relaxed">{item.solution}</p>
-        </Reveal>
+        </div>
       </div>
 
       <div className="container-site mt-16 grid gap-6 md:grid-cols-2">
         {item.gallery.map((g) => (
-          <Reveal key={g.src}>
+          <div key={g.src}>
             <figure className="relative overflow-hidden rounded-3xl border border-line">
               <Image
                 src={withBase(g.src)}
@@ -127,9 +131,17 @@ export default async function PortfolioItemPage({ params }: PageProps<"/portfoli
               />
               <Watermark />
             </figure>
-          </Reveal>
+          </div>
         ))}
       </div>
+
+      {item.before && <CaseSection title="Що було до" images={[item.before]} columns={1} />}
+      {item.sketches && item.sketches.length > 0 && (
+        <CaseSection title="Ескізи" images={item.sketches} />
+      )}
+      {item.inLife && item.inLife.length > 0 && (
+        <CaseSection title="Логотип у житті" images={item.inLife} />
+      )}
 
       <section className="container-site mt-20">
         <div className="flex flex-col items-start justify-between gap-6 rounded-2xl p-6 card sm:p-8 md:flex-row md:items-center md:p-10">
@@ -168,5 +180,41 @@ export default async function PortfolioItemPage({ params }: PageProps<"/portfoli
         </section>
       )}
     </article>
+  );
+}
+
+/** Необов'язкова секція кейсу з зображеннями. Не рендериться, якщо даних немає. */
+function CaseSection({
+  title,
+  images,
+  columns = 2,
+}: {
+  title: string;
+  images: PortfolioImage[];
+  columns?: 1 | 2;
+}) {
+  return (
+    <section className="container-site mt-20">
+      <h2 className="mb-6 font-display text-2xl font-medium text-violet-soft italic">{title}</h2>
+      <div className={columns === 2 ? "grid gap-6 md:grid-cols-2" : "max-w-4xl"}>
+        {images.map((g) => (
+          <figure key={g.src} className="overflow-hidden rounded-2xl border border-line">
+            <Image
+              src={withBase(g.src)}
+              alt={g.alt}
+              width={g.width}
+              height={g.height}
+              sizes={
+                columns === 2
+                  ? "(min-width: 768px) 50vw, 100vw"
+                  : "(min-width: 1024px) 900px, 100vw"
+              }
+              draggable={false}
+              className="w-full"
+            />
+          </figure>
+        ))}
+      </div>
+    </section>
   );
 }

@@ -6,7 +6,6 @@ import { PageHeader } from "@/components/sections/PageHeader";
 import { ExternalButton } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
-import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = pageMetadata({
   title: "Контакти та заявка",
@@ -28,9 +27,9 @@ export default function ContactsPage() {
       />
 
       <div className="container-site grid gap-6 py-8 lg:grid-cols-[1fr_22rem] lg:items-start">
-        <Reveal className="overflow-hidden rounded-3xl card">
+        <div className="overflow-hidden rounded-3xl card">
           <LeadForm />
-        </Reveal>
+        </div>
 
         <aside className="space-y-4 lg:sticky lg:top-28" aria-label="Інші способи зв'язку">
           <Card className="p-6">
