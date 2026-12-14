@@ -1,0 +1,189 @@
+/**
+ * ПОРТФОЛІО
+ * ─────────
+ * На старті — лише КОНЦЕПТ-проєкти для вигаданих брендів (isConcept: true → бейдж «Концепт»).
+ * Коли з'являться реальні роботи: додайте зображення в /public/portfolio/<slug>/
+ * і новий об'єкт у масив нижче (isConcept: false — лише за згоди клієнта).
+ * Перші 6 робіт показуються на головній.
+ */
+
+export type PortfolioCategory = "logo" | "identity" | "social";
+
+export const portfolioCategories: { id: PortfolioCategory | "all"; label: string }[] = [
+  { id: "all", label: "Усі" },
+  { id: "logo", label: "Логотипи" },
+  { id: "identity", label: "Фірмовий стиль" },
+  { id: "social", label: "Соцмережі" },
+];
+
+export type PortfolioImage = { src: string; alt: string; width: number; height: number };
+
+export type PortfolioItem = {
+  slug: string;
+  title: string;
+  /** Сфера вигаданого бренду */
+  industry: string;
+  category: PortfolioCategory;
+  isConcept: boolean;
+  short: string;
+  task: string;
+  solution: string;
+  /** Кольори концепту (показуються на сторінці проєкту) */
+  palette: string[];
+  cover: PortfolioImage;
+  gallery: PortfolioImage[];
+};
+
+const img = (slug: string, name: string, alt: string): PortfolioImage => ({
+  src: `/portfolio/${slug}/${name}.svg`,
+  alt,
+  width: 1200,
+  height: 900,
+});
+
+export const portfolio: PortfolioItem[] = [
+  {
+    slug: "zerno",
+    title: "Зерно",
+    industry: "Кав'ярня біля дому",
+    category: "logo",
+    isConcept: true,
+    short: "Теплий логотип для маленької кав'ярні",
+    task: "Кав'ярня на 6 столиків у спальному районі хоче виглядати затишно, але сучасно, і щоб знак добре читався на стаканчиках і вивісці.",
+    solution:
+      "Кавове зерно, яке водночас нагадує усмішку. Кремово-коричнева палітра, округлий шрифт і спрощена версія знаку для дрібних носіїв.",
+    palette: ["#3B2418", "#C8875A", "#F3E6D3"],
+    cover: img("zerno", "cover", "Концепт логотипу кав'ярні «Зерно» на кремовому фоні"),
+    gallery: [
+      img("zerno", "mark", "Знак «Зерно» крупним планом"),
+      img("zerno", "palette", "Кольорова палітра концепту «Зерно»"),
+    ],
+  },
+  {
+    slug: "lavanda",
+    title: "Лаванда",
+    industry: "Салон краси",
+    category: "identity",
+    isConcept: true,
+    short: "Ніжний фірмовий стиль для салону краси",
+    task: "Салону потрібен стиль, який відрізнить його від десятків сусідніх студій і буде добре виглядати в Instagram.",
+    solution:
+      "Монограма «Л» у формі гілочки лаванди, пудрово-фіолетова палітра, шаблони візиток, прайсу й сторіс.",
+    palette: ["#4B3A6B", "#B9A3E3", "#F4EFFA"],
+    cover: img("lavanda", "cover", "Концепт фірмового стилю салону «Лаванда»"),
+    gallery: [
+      img("lavanda", "mark", "Монограма «Лаванда»"),
+      img("lavanda", "palette", "Кольори й шрифти концепту «Лаванда»"),
+    ],
+  },
+  {
+    slug: "petlia",
+    title: "Петля",
+    industry: "Instagram-магазин в'язаних речей",
+    category: "social",
+    isConcept: true,
+    short: "Оформлення Instagram для магазину ручної роботи",
+    task: "Майстриня продає в'язані речі через Instagram. Стрічка виглядає хаотично, а пости губляться серед конкурентів.",
+    solution:
+      "Логотип-петелька, єдина сітка постів, шаблони для новинок, відгуків і розпродажів, обкладинки хайлайтів.",
+    palette: ["#7A2E3A", "#E8A0A8", "#FFF4EC"],
+    cover: img("petlia", "cover", "Концепт оформлення Instagram для магазину «Петля»"),
+    gallery: [
+      img("petlia", "mark", "Логотип «Петля»"),
+      img("petlia", "palette", "Палітра концепту «Петля»"),
+    ],
+  },
+  {
+    slug: "khlibna-khata",
+    title: "Хлібна хата",
+    industry: "Сімейна пекарня",
+    category: "identity",
+    isConcept: true,
+    short: "Стиль для сімейної пекарні з традиціями",
+    task: "Пекарня відкриває другу точку й хоче оновити образ: зберегти відчуття домашності, але прибрати «бабусин» вигляд.",
+    solution:
+      "Знак-колосок у формі даху, теплий охристий колір, пакування, наліпки й меню в одному стилі.",
+    palette: ["#5A3A12", "#E0A43A", "#FBF1DE"],
+    cover: img("khlibna-khata", "cover", "Концепт фірмового стилю пекарні «Хлібна хата»"),
+    gallery: [
+      img("khlibna-khata", "mark", "Знак «Хлібна хата»"),
+      img("khlibna-khata", "palette", "Палітра концепту «Хлібна хата»"),
+    ],
+  },
+  {
+    slug: "rytm",
+    title: "Ритм",
+    industry: "Фітнес-блогер",
+    category: "social",
+    isConcept: true,
+    short: "Енергійний стиль для фітнес-блогу",
+    task: "Тренерка веде блог і продає онлайн-марафони. Потрібен впізнаваний стиль для рилс, сторіс і обкладинок.",
+    solution:
+      "Динамічний логотип-пульс, контрастна лаймово-чорна палітра, шаблони обкладинок рилс і сторіс-опитувань.",
+    palette: ["#0E0E10", "#C6F432", "#F2F2F2"],
+    cover: img("rytm", "cover", "Концепт стилю для фітнес-блогу «Ритм»"),
+    gallery: [
+      img("rytm", "mark", "Логотип «Ритм»"),
+      img("rytm", "palette", "Палітра концепту «Ритм»"),
+    ],
+  },
+  {
+    slug: "maister-kliuch",
+    title: "Майстер Ключ",
+    industry: "ФОП: дрібний ремонт",
+    category: "logo",
+    isConcept: true,
+    short: "Надійний логотип для майстра на виклик",
+    task: "Майстер на виклик хоче, щоб його візитки й наліпки викликали довіру і запам'ятовувалися з першого разу.",
+    solution:
+      "Ключ, що утворює літеру «М», упевнений синій колір і простий шрифт, який добре читається на авто й форменому одязі.",
+    palette: ["#0F2A4A", "#2F7DF6", "#EAF2FF"],
+    cover: img("maister-kliuch", "cover", "Концепт логотипу «Майстер Ключ»"),
+    gallery: [
+      img("maister-kliuch", "mark", "Знак «Майстер Ключ»"),
+      img("maister-kliuch", "palette", "Палітра концепту «Майстер Ключ»"),
+    ],
+  },
+  {
+    slug: "kviten",
+    title: "Квітень",
+    industry: "Квіткова крамниця",
+    category: "logo",
+    isConcept: true,
+    short: "Легкий логотип для квіткової крамниці",
+    task: "Невеликій крамниці потрібен знак, який гарно виглядає на крафтовому папері, стрічках і листівках.",
+    solution: "Лінійна квітка з однієї лінії, зелено-рожева палітра, версії для штампа й тиснення.",
+    palette: ["#1F4D3A", "#F28DA8", "#FDF3F5"],
+    cover: img("kviten", "cover", "Концепт логотипу квіткової крамниці «Квітень»"),
+    gallery: [
+      img("kviten", "mark", "Знак «Квітень»"),
+      img("kviten", "palette", "Палітра концепту «Квітень»"),
+    ],
+  },
+  {
+    slug: "medova-pasika",
+    title: "Медова пасіка",
+    industry: "Сімейна пасіка",
+    category: "social",
+    isConcept: true,
+    short: "Instagram і етикетки для меду",
+    task: "Сімейна пасіка продає мед через Instagram і на ярмарках. Потрібні впізнавані етикетки й оформлення сторінки.",
+    solution: "Знак-стільник із бджолою, медова палітра, шаблони етикеток, постів і сторіс.",
+    palette: ["#3D2A05", "#F2B705", "#FFF8E1"],
+    cover: img("medova-pasika", "cover", "Концепт оформлення для «Медової пасіки»"),
+    gallery: [
+      img("medova-pasika", "mark", "Знак «Медова пасіка»"),
+      img("medova-pasika", "palette", "Палітра концепту «Медова пасіка»"),
+    ],
+  },
+];
+
+export const portfolioPreviewCount = 6;
+
+export function getPortfolioItem(slug: string): PortfolioItem | undefined {
+  return portfolio.find((p) => p.slug === slug);
+}
+
+export function getCategoryLabel(id: PortfolioCategory): string {
+  return portfolioCategories.find((c) => c.id === id)?.label ?? "";
+}

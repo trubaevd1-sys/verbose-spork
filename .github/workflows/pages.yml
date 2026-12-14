@@ -1,0 +1,67 @@
+# Публікація статичної версії сайту на GitHub Pages.
+# Запускається при кожному push у main (і вручну з вкладки Actions).
+#
+# ⚠️ GitHub Pages віддає лише статичні файли, сервера немає:
+#   — API заявок (app/api) у цю збірку не потрапляє;
+#   — форма копіює заявку й відкриває Telegram (див. lib/base-path.ts → isStaticExport).
+# Для повноцінної роботи форми (заявки одразу в Telegram-бот) деплойте на Vercel (README, розділ 5).
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAGES: "true"
+      NEXT_PUBLIC_STATIC_EXPORT: "true"
+      NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+      NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+      # Аналітика (необов'язково): Settings → Secrets and variables → Actions → Variables
+      NEXT_PUBLIC_PLAUSIBLE_DOMAIN: ${{ vars.NEXT_PUBLIC_PLAUSIBLE_DOMAIN }}
+      NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Прибирає API-роут і позначає метадані-роути статичними (див. скрипт)
+      - name: Prepare static export
+        run: node scripts/prepare-pages.mjs
+
+      - run: npm run build
+
+      # Вимикає обробку Jekyll (інакше папка _next не публікується)
+      - run: touch out/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

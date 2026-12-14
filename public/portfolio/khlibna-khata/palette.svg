@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect x="0" y="0" width="400" height="900" fill="#5A3A12"/>
+  <text x="40" y="840" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#FBF1DE">#5A3A12</text>
+  <text x="40" y="800" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#FBF1DE" opacity="0.7">Основний</text>
+  <rect x="400" y="0" width="400" height="900" fill="#E0A43A"/>
+  <text x="440" y="840" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#5A3A12">#E0A43A</text>
+  <text x="440" y="800" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#5A3A12" opacity="0.7">Акцент</text>
+  <rect x="800" y="0" width="400" height="900" fill="#FBF1DE"/>
+  <text x="840" y="840" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#5A3A12">#FBF1DE</text>
+  <text x="840" y="800" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#5A3A12" opacity="0.7">Фон</text>
+  <g transform="translate(200 200) scale(0.55)">
+    <path d="M-100 10 L 0 -80 L 100 10" stroke="#FBF1DE" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 95 L 0 -30" stroke="#FBF1DE" stroke-width="10" stroke-linecap="round"/>
+    <ellipse cx="-18" cy="-10" rx="11" ry="22" transform="rotate(-35 -18 -10)" fill="#FBF1DE"/><ellipse cx="18" cy="-10" rx="11" ry="22" transform="rotate(35 18 -10)" fill="#FBF1DE"/><ellipse cx="-18" cy="20" rx="11" ry="22" transform="rotate(-35 -18 20)" fill="#FBF1DE"/><ellipse cx="18" cy="20" rx="11" ry="22" transform="rotate(35 18 20)" fill="#FBF1DE"/><ellipse cx="-18" cy="50" rx="11" ry="22" transform="rotate(-35 -18 50)" fill="#FBF1DE"/><ellipse cx="18" cy="50" rx="11" ry="22" transform="rotate(35 18 50)" fill="#FBF1DE"/></g>
+  <text x="40" y="70" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="22" fill="#FBF1DE" opacity="0.8">Хлібна хата — палітра</text>
+  <text x="1170" y="872" text-anchor="end" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#5A3A12" opacity="0.45" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
+</svg>

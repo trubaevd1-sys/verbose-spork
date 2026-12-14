@@ -1,0 +1,174 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
+import Image from "next/image";
+import { withBase } from "@/lib/base-path";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getCategoryLabel, getPortfolioItem, portfolio } from "@/content/portfolio";
+import { OrderButton } from "@/components/form/OrderButton";
+import { ConceptBadge } from "@/components/ui/Badge";
+import { LinkButton } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
+import { PortfolioCard } from "@/components/portfolio/PortfolioCard";
+import { Reveal } from "@/components/ui/Reveal";
+import { Watermark } from "@/components/ui/Watermark";
+
+export function generateStaticParams() {
+  return portfolio.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/portfolio/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const item = getPortfolioItem(slug);
+  if (!item) return { title: "Роботу не знайдено" };
+  return pageMetadata({
+    title: `${item.title} — ${item.isConcept ? "концепт" : "кейс"}`,
+    description: `${item.short}. ${item.task}`,
+    path: `/portfolio/${item.slug}`,
+  });
+}
+
+export default async function PortfolioItemPage({ params }: PageProps<"/portfolio/[slug]">) {
+  const { slug } = await params;
+  const item = getPortfolioItem(slug);
+  if (!item) notFound();
+
+  const index = portfolio.findIndex((p) => p.slug === item.slug);
+  const next = portfolio[(index + 1) % portfolio.length];
+  const related = portfolio
+    .filter((p) => p.slug !== item.slug && p.category === item.category)
+    .slice(0, 2);
+
+  return (
+    <article>
+      <header className="container-site pt-10 md:pt-16">
+        <Link
+          href="/portfolio"
+          className="inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors hover:text-fg"
+        >
+          <Icon name="arrow-right" size={16} className="rotate-180" />
+          Усі роботи
+        </Link>
+        <Reveal className="mt-6 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div>
+            <div className="mb-5 flex flex-wrap items-center gap-3">
+              {item.isConcept && <ConceptBadge />}
+              <span className="font-mono text-xs tracking-wider text-muted uppercase">
+                {getCategoryLabel(item.category)} · {item.industry}
+              </span>
+            </div>
+            <h1 className="font-display text-4xl leading-tight font-semibold tracking-tight md:text-6xl">
+              {item.title}
+            </h1>
+            <p className="mt-4 max-w-2xl text-lg text-muted">{item.short}</p>
+          </div>
+          <ul className="flex gap-2" aria-label="Палітра">
+            {item.palette.map((c) => (
+              <li key={c} className="flex flex-col items-center gap-2">
+                <span
+                  className="size-12 rounded-2xl border border-line-strong"
+                  style={{ background: c }}
+                />
+                <span className="font-mono text-[0.65rem] text-muted">{c}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </header>
+
+      <div className="container-site mt-10">
+        <figure className="relative overflow-hidden rounded-[2rem] border border-line">
+          <Image
+            src={withBase(item.cover.src)}
+            alt={item.cover.alt}
+            width={item.cover.width}
+            height={item.cover.height}
+            priority
+            sizes="(min-width: 1280px) 1216px, 100vw"
+            draggable={false}
+            className="w-full"
+          />
+          <Watermark />
+        </figure>
+        {item.isConcept && (
+          <p className="mt-3 text-xs text-muted">
+            * Концепт-проєкт для вигаданого бренду. Збіги з реальними компаніями випадкові.
+          </p>
+        )}
+      </div>
+
+      <div className="container-site mt-16 grid gap-10 md:grid-cols-2 md:gap-16">
+        <Reveal>
+          <h2 className="mb-4 font-mono text-xs tracking-[0.2em] text-cyan-soft uppercase">
+            Задача
+          </h2>
+          <p className="text-lg leading-relaxed">{item.task}</p>
+        </Reveal>
+        <Reveal delay={0.08}>
+          <h2 className="mb-4 font-mono text-xs tracking-[0.2em] text-cyan-soft uppercase">
+            Рішення
+          </h2>
+          <p className="text-lg leading-relaxed">{item.solution}</p>
+        </Reveal>
+      </div>
+
+      <div className="container-site mt-16 grid gap-6 md:grid-cols-2">
+        {item.gallery.map((g) => (
+          <Reveal key={g.src}>
+            <figure className="relative overflow-hidden rounded-3xl border border-line">
+              <Image
+                src={withBase(g.src)}
+                alt={g.alt}
+                width={g.width}
+                height={g.height}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                draggable={false}
+                className="w-full"
+              />
+              <Watermark />
+            </figure>
+          </Reveal>
+        ))}
+      </div>
+
+      <section className="container-site mt-20">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl p-6 glass sm:p-8 md:flex-row md:items-center md:p-10">
+          <div>
+            <h2 className="font-display text-2xl font-semibold md:text-3xl">
+              Потрібно щось подібне?
+            </h2>
+            <p className="mt-2 text-muted">
+              Розкажіть про свій бізнес — запропонуємо 2–3 концепти.
+            </p>
+          </div>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <OrderButton service={item.category} size="lg">
+              Замовити
+            </OrderButton>
+            <LinkButton href={`/portfolio/${next.slug}`} variant="secondary" size="lg">
+              Наступна робота
+              <Icon name="arrow-right" size={16} />
+            </LinkButton>
+          </div>
+        </div>
+      </section>
+
+      {related.length > 0 && (
+        <section aria-labelledby="related-title" className="container-site mt-20">
+          <h2 id="related-title" className="font-display text-2xl font-semibold">
+            Схожі роботи
+          </h2>
+          <ul className="mt-8 grid gap-x-6 gap-y-12 md:grid-cols-2">
+            {related.map((r) => (
+              <li key={r.slug}>
+                <PortfolioCard item={r} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </article>
+  );
+}

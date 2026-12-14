@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <radialGradient id="g" cx="0.3" cy="0.2" r="0.9">
+      <stop offset="0" stop-color="#E8A0A8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7A2E3A" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="30" stdDeviation="30" flood-opacity="0.35"/></filter>
+  </defs>
+  <rect width="1200" height="900" fill="#7A2E3A"/>
+  <rect width="1200" height="900" fill="url(#g)"/>
+  <g transform="translate(810 500) rotate(9)" filter="url(#s)">
+    <rect x="-260" y="-160" width="520" height="320" rx="22" fill="#E8A0A8"/>
+    <g transform="translate(-150 0) scale(0.6)">
+    <path d="M-90 40 C -90 -60 0 -60 0 0 C 0 60 90 60 90 -40 C 90 -100 10 -100 0 0 C -10 100 -90 100 -90 40 Z" stroke="#FFF4EC" stroke-width="16" fill="none" stroke-linejoin="round"/></g>
+    <text x="-50" y="-10" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="34" font-weight="700" fill="#FFF4EC">Петля</text>
+    <text x="-50" y="30" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#FFF4EC" opacity="0.8">в'язані речі</text>
+  </g>
+  <g transform="translate(400 410) rotate(-7)" filter="url(#s)">
+    <rect x="-260" y="-160" width="520" height="320" rx="22" fill="#FFF4EC"/>
+    <g transform="translate(0 -25) scale(0.7)">
+    <path d="M-90 40 C -90 -60 0 -60 0 0 C 0 60 90 60 90 -40 C 90 -100 10 -100 0 0 C -10 100 -90 100 -90 40 Z" stroke="#7A2E3A" stroke-width="16" fill="none" stroke-linejoin="round"/></g>
+    <text x="0" y="125" text-anchor="middle" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="36" font-weight="700" fill="#7A2E3A">Петля</text>
+  </g>
+  <text x="1170" y="872" text-anchor="end" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#FFF4EC" opacity="0.45" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
+</svg>

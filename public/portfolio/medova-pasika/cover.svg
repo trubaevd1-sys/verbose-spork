@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <radialGradient id="g" cx="0.3" cy="0.2" r="0.9">
+      <stop offset="0" stop-color="#F2B705" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#3D2A05" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="30" stdDeviation="30" flood-opacity="0.35"/></filter>
+  </defs>
+  <rect width="1200" height="900" fill="#3D2A05"/>
+  <rect width="1200" height="900" fill="url(#g)"/>
+  <g transform="translate(810 500) rotate(9)" filter="url(#s)">
+    <rect x="-260" y="-160" width="520" height="320" rx="22" fill="#F2B705"/>
+    <g transform="translate(-150 0) scale(0.6)">
+    <path d="M0 -100 L 87 -50 L 87 50 L 0 100 L -87 50 L -87 -50 Z" stroke="#FFF8E1" stroke-width="14" fill="none" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="8" rx="30" ry="40" fill="#FFF8E1"/>
+    <path d="M-30 0 H 30 M-28 22 H 28" stroke="#F2B705" stroke-width="8"/>
+    <ellipse cx="-30" cy="-30" rx="22" ry="14" fill="#FFF8E1" opacity="0.5"/>
+    <ellipse cx="30" cy="-30" rx="22" ry="14" fill="#FFF8E1" opacity="0.5"/></g>
+    <text x="-50" y="-10" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="34" font-weight="700" fill="#FFF8E1">Медова пасіка</text>
+    <text x="-50" y="30" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#FFF8E1" opacity="0.8">сімейна пасіка</text>
+  </g>
+  <g transform="translate(400 410) rotate(-7)" filter="url(#s)">
+    <rect x="-260" y="-160" width="520" height="320" rx="22" fill="#FFF8E1"/>
+    <g transform="translate(0 -25) scale(0.7)">
+    <path d="M0 -100 L 87 -50 L 87 50 L 0 100 L -87 50 L -87 -50 Z" stroke="#3D2A05" stroke-width="14" fill="none" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="8" rx="30" ry="40" fill="#3D2A05"/>
+    <path d="M-30 0 H 30 M-28 22 H 28" stroke="#FFF8E1" stroke-width="8"/>
+    <ellipse cx="-30" cy="-30" rx="22" ry="14" fill="#3D2A05" opacity="0.5"/>
+    <ellipse cx="30" cy="-30" rx="22" ry="14" fill="#3D2A05" opacity="0.5"/></g>
+    <text x="0" y="125" text-anchor="middle" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="36" font-weight="700" fill="#3D2A05">Медова пасіка</text>
+  </g>
+  <text x="1170" y="872" text-anchor="end" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#FFF8E1" opacity="0.45" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
+</svg>

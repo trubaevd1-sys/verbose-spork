@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#FBF1DE"/>
+  <g transform="translate(600 380) scale(1.25)">
+    <path d="M-100 10 L 0 -80 L 100 10" stroke="#5A3A12" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 95 L 0 -30" stroke="#5A3A12" stroke-width="10" stroke-linecap="round"/>
+    <ellipse cx="-18" cy="-10" rx="11" ry="22" transform="rotate(-35 -18 -10)" fill="#5A3A12"/><ellipse cx="18" cy="-10" rx="11" ry="22" transform="rotate(35 18 -10)" fill="#5A3A12"/><ellipse cx="-18" cy="20" rx="11" ry="22" transform="rotate(-35 -18 20)" fill="#5A3A12"/><ellipse cx="18" cy="20" rx="11" ry="22" transform="rotate(35 18 20)" fill="#5A3A12"/><ellipse cx="-18" cy="50" rx="11" ry="22" transform="rotate(-35 -18 50)" fill="#5A3A12"/><ellipse cx="18" cy="50" rx="11" ry="22" transform="rotate(35 18 50)" fill="#5A3A12"/></g>
+  <text x="600" y="690" text-anchor="middle" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="64" font-weight="700" fill="#5A3A12">Хлібна хата</text>
+  <text x="600" y="740" text-anchor="middle" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="24" fill="#5A3A12" opacity="0.6">пекарня</text>
+  <text x="1170" y="872" text-anchor="end" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#5A3A12" opacity="0.45" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
+</svg>

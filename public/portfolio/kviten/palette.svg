@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect x="0" y="0" width="400" height="900" fill="#1F4D3A"/>
+  <text x="40" y="840" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#FDF3F5">#1F4D3A</text>
+  <text x="40" y="800" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#FDF3F5" opacity="0.7">Основний</text>
+  <rect x="400" y="0" width="400" height="900" fill="#F28DA8"/>
+  <text x="440" y="840" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#1F4D3A">#F28DA8</text>
+  <text x="440" y="800" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1F4D3A" opacity="0.7">Акцент</text>
+  <rect x="800" y="0" width="400" height="900" fill="#FDF3F5"/>
+  <text x="840" y="840" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#1F4D3A">#FDF3F5</text>
+  <text x="840" y="800" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1F4D3A" opacity="0.7">Фон</text>
+  <g transform="translate(200 200) scale(0.55)">
+    <ellipse cx="0" cy="-48" rx="26" ry="48" transform="rotate(0)" stroke="#FDF3F5" stroke-width="10" fill="none"/><ellipse cx="0" cy="-48" rx="26" ry="48" transform="rotate(72)" stroke="#FDF3F5" stroke-width="10" fill="none"/><ellipse cx="0" cy="-48" rx="26" ry="48" transform="rotate(144)" stroke="#FDF3F5" stroke-width="10" fill="none"/><ellipse cx="0" cy="-48" rx="26" ry="48" transform="rotate(216)" stroke="#FDF3F5" stroke-width="10" fill="none"/><ellipse cx="0" cy="-48" rx="26" ry="48" transform="rotate(288)" stroke="#FDF3F5" stroke-width="10" fill="none"/>
+    <circle r="16" fill="#FDF3F5"/></g>
+  <text x="40" y="70" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="22" fill="#FDF3F5" opacity="0.8">Квітень — палітра</text>
+  <text x="1170" y="872" text-anchor="end" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#1F4D3A" opacity="0.45" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
+</svg>

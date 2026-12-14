@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect x="0" y="0" width="400" height="900" fill="#0F2A4A"/>
+  <text x="40" y="840" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#EAF2FF">#0F2A4A</text>
+  <text x="40" y="800" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#EAF2FF" opacity="0.7">Основний</text>
+  <rect x="400" y="0" width="400" height="900" fill="#2F7DF6"/>
+  <text x="440" y="840" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#EAF2FF">#2F7DF6</text>
+  <text x="440" y="800" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#EAF2FF" opacity="0.7">Акцент</text>
+  <rect x="800" y="0" width="400" height="900" fill="#EAF2FF"/>
+  <text x="840" y="840" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#0F2A4A">#EAF2FF</text>
+  <text x="840" y="800" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#0F2A4A" opacity="0.7">Фон</text>
+  <g transform="translate(200 200) scale(0.55)">
+    <circle cx="0" cy="-55" r="42" stroke="#EAF2FF" stroke-width="16" fill="none"/>
+    <path d="M0 -13 L 0 95 M0 45 L 30 45 M0 75 L 24 75" stroke="#EAF2FF" stroke-width="16" stroke-linecap="round"/>
+    <path d="M-70 95 L -70 10 L -35 50" stroke="#EAF2FF" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/></g>
+  <text x="40" y="70" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="22" fill="#EAF2FF" opacity="0.8">Майстер Ключ — палітра</text>
+  <text x="1170" y="872" text-anchor="end" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#0F2A4A" opacity="0.45" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
+</svg>

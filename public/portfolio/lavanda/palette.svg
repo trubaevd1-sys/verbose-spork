@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect x="0" y="0" width="400" height="900" fill="#4B3A6B"/>
+  <text x="40" y="840" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#F4EFFA">#4B3A6B</text>
+  <text x="40" y="800" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#F4EFFA" opacity="0.7">Основний</text>
+  <rect x="400" y="0" width="400" height="900" fill="#B9A3E3"/>
+  <text x="440" y="840" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#4B3A6B">#B9A3E3</text>
+  <text x="440" y="800" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#4B3A6B" opacity="0.7">Акцент</text>
+  <rect x="800" y="0" width="400" height="900" fill="#F4EFFA"/>
+  <text x="840" y="840" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#4B3A6B">#F4EFFA</text>
+  <text x="840" y="800" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#4B3A6B" opacity="0.7">Фон</text>
+  <g transform="translate(200 200) scale(0.55)">
+    <path d="M-60 90 L 0 -95 L 60 90" stroke="#F4EFFA" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-22" cy="-60" rx="14" ry="24" transform="rotate(-30 -22 -60)" fill="#F4EFFA" opacity="0.75"/><ellipse cx="22" cy="-30" rx="14" ry="24" transform="rotate(30 22 -30)" fill="#F4EFFA" opacity="0.75"/><ellipse cx="-22" cy="0" rx="14" ry="24" transform="rotate(-30 -22 0)" fill="#F4EFFA" opacity="0.75"/><ellipse cx="22" cy="30" rx="14" ry="24" transform="rotate(30 22 30)" fill="#F4EFFA" opacity="0.75"/></g>
+  <text x="40" y="70" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="22" fill="#F4EFFA" opacity="0.8">Лаванда — палітра</text>
+  <text x="1170" y="872" text-anchor="end" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#4B3A6B" opacity="0.45" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
+</svg>

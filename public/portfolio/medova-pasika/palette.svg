@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect x="0" y="0" width="400" height="900" fill="#3D2A05"/>
+  <text x="40" y="840" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#FFF8E1">#3D2A05</text>
+  <text x="40" y="800" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#FFF8E1" opacity="0.7">Основний</text>
+  <rect x="400" y="0" width="400" height="900" fill="#F2B705"/>
+  <text x="440" y="840" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#3D2A05">#F2B705</text>
+  <text x="440" y="800" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#3D2A05" opacity="0.7">Акцент</text>
+  <rect x="800" y="0" width="400" height="900" fill="#FFF8E1"/>
+  <text x="840" y="840" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#3D2A05">#FFF8E1</text>
+  <text x="840" y="800" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#3D2A05" opacity="0.7">Фон</text>
+  <g transform="translate(200 200) scale(0.55)">
+    <path d="M0 -100 L 87 -50 L 87 50 L 0 100 L -87 50 L -87 -50 Z" stroke="#FFF8E1" stroke-width="14" fill="none" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="8" rx="30" ry="40" fill="#FFF8E1"/>
+    <path d="M-30 0 H 30 M-28 22 H 28" stroke="#3D2A05" stroke-width="8"/>
+    <ellipse cx="-30" cy="-30" rx="22" ry="14" fill="#FFF8E1" opacity="0.5"/>
+    <ellipse cx="30" cy="-30" rx="22" ry="14" fill="#FFF8E1" opacity="0.5"/></g>
+  <text x="40" y="70" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="22" fill="#FFF8E1" opacity="0.8">Медова пасіка — палітра</text>
+  <text x="1170" y="872" text-anchor="end" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#3D2A05" opacity="0.45" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
+</svg>
