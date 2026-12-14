@@ -4,6 +4,7 @@ import { withBase } from "@/lib/base-path";
 import { publicFileExists } from "@/lib/public-file";
 import { pageMetadata } from "@/lib/metadata";
 import { aboutCopy, team, values, whyUs } from "@/content/about";
+import { isFilled } from "@/content/placeholders";
 import { CtaSection } from "@/components/sections/CtaSection";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Section } from "@/components/sections/Section";
@@ -59,6 +60,9 @@ export default function AboutPage() {
                 <h3 className="font-display text-3xl font-medium md:mt-5">{member.name}</h3>
                 <p className="mt-1 text-sm text-violet-soft">{member.role}</p>
                 <p className="mt-3 leading-relaxed text-muted">{member.bio}</p>
+                {isFilled(member.says) && (
+                  <p className="mt-4 font-display text-lg leading-snug italic">«{member.says}»</p>
+                )}
               </div>
             </li>
           ))}

@@ -23,6 +23,10 @@ export function Hero() {
             {hero.subtitle}
           </p>
 
+          <p className="mt-5 max-w-xl border-l-2 border-violet-soft/60 pl-4 text-base leading-relaxed text-pretty text-fg md:text-lg">
+            {hero.positioning}
+          </p>
+
           <div className="mt-10 flex flex-col gap-3 md:flex-row">
             <OrderButton service="logo" size="lg">
               {hero.primaryCta}

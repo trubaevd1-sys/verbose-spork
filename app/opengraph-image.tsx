@@ -31,7 +31,9 @@ export default async function OpengraphImage() {
             <span style={{ color: "#8B5CF6" }}>.Craft</span>
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 20, color: "#A1A1AA" }}>{siteConfig.version}</div>
+        <div
+          style={{ display: "flex", fontSize: 20, color: "#A1A1AA" }}
+        >{`Логотип ${siteConfig.seo.priceRange}`}</div>
       </div>
       <div
         style={{
@@ -44,7 +46,7 @@ export default async function OpengraphImage() {
         }}
       >
         <span>{hero.title.before}</span>
-        <span style={{ fontStyle: "italic", color: "#A78BFA" }}>{hero.title.accent}</span>
+        <span style={{ fontStyle: "italic", color: "#C4B5FD" }}>{hero.title.accent}</span>
       </div>
       <div
         style={{

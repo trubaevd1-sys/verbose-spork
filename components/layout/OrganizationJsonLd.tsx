@@ -1,23 +1,33 @@
 import { contacts, siteConfig } from "@/content/site";
 import { siteUrl } from "@/lib/site-url";
 
-/** schema.org Organization — лише реальні дані (порожні/TODO-поля не потрапляють) */
+/**
+ * schema.org ProfessionalService — лише реальні дані:
+ * незаповнені контакти (плейсхолдери) у розмітку не потрапляють.
+ */
 export function OrganizationJsonLd() {
-  const isRealProfile = (url: string) => /^https:\/\/(t\.me|instagram\.com)\/[^/]+/.test(url);
-  const sameAs = [contacts.telegram.url, contacts.instagram.url].filter(isRealProfile);
+  const sameAs = [contacts.telegram.url, contacts.instagram.url].filter(Boolean);
 
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "ProfessionalService",
     name: siteConfig.name,
-    url: siteUrl,
+    url: `${siteUrl}/`,
     logo: `${siteUrl}/brand/logo-mark.svg`,
     description: siteConfig.seo.description,
-    slogan: siteConfig.tagline,
+    priceRange: siteConfig.seo.priceRange,
+    areaServed: { "@type": "Country", name: "Україна" },
+    knowsLanguage: "uk",
   };
   if (sameAs.length) data.sameAs = sameAs;
   if (contacts.email) data.email = contacts.email;
+  if (contacts.phone) data.telephone = contacts.phone;
 
+  return <JsonLd data={data} />;
+}
+
+/** Вставляє JSON-LD безпечно (екранує «<») */
+export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return (
     <script
       type="application/ld+json"

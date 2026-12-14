@@ -14,8 +14,8 @@
     <path d="M-100 10 L 0 -80 L 100 10" stroke="#FBF1DE" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M0 95 L 0 -30" stroke="#FBF1DE" stroke-width="10" stroke-linecap="round"/>
     <ellipse cx="-18" cy="-10" rx="11" ry="22" transform="rotate(-35 -18 -10)" fill="#FBF1DE"/><ellipse cx="18" cy="-10" rx="11" ry="22" transform="rotate(35 18 -10)" fill="#FBF1DE"/><ellipse cx="-18" cy="20" rx="11" ry="22" transform="rotate(-35 -18 20)" fill="#FBF1DE"/><ellipse cx="18" cy="20" rx="11" ry="22" transform="rotate(35 18 20)" fill="#FBF1DE"/><ellipse cx="-18" cy="50" rx="11" ry="22" transform="rotate(-35 -18 50)" fill="#FBF1DE"/><ellipse cx="18" cy="50" rx="11" ry="22" transform="rotate(35 18 50)" fill="#FBF1DE"/></g>
-    <text x="-50" y="-10" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="34" font-weight="700" fill="#FBF1DE">Хлібна хата</text>
-    <text x="-50" y="30" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#FBF1DE" opacity="0.8">пекарня</text>
+    <text x="-50" y="-10" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="34" font-weight="700" fill="#FBF1DE">Хлібна хата</text>
+    <text x="-50" y="30" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#FBF1DE" opacity="0.8">пекарня</text>
   </g>
   <g transform="translate(400 410) rotate(-7)" filter="url(#s)">
     <rect x="-260" y="-160" width="520" height="320" rx="22" fill="#FBF1DE"/>
@@ -23,7 +23,7 @@
     <path d="M-100 10 L 0 -80 L 100 10" stroke="#5A3A12" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M0 95 L 0 -30" stroke="#5A3A12" stroke-width="10" stroke-linecap="round"/>
     <ellipse cx="-18" cy="-10" rx="11" ry="22" transform="rotate(-35 -18 -10)" fill="#5A3A12"/><ellipse cx="18" cy="-10" rx="11" ry="22" transform="rotate(35 18 -10)" fill="#5A3A12"/><ellipse cx="-18" cy="20" rx="11" ry="22" transform="rotate(-35 -18 20)" fill="#5A3A12"/><ellipse cx="18" cy="20" rx="11" ry="22" transform="rotate(35 18 20)" fill="#5A3A12"/><ellipse cx="-18" cy="50" rx="11" ry="22" transform="rotate(-35 -18 50)" fill="#5A3A12"/><ellipse cx="18" cy="50" rx="11" ry="22" transform="rotate(35 18 50)" fill="#5A3A12"/></g>
-    <text x="0" y="125" text-anchor="middle" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="36" font-weight="700" fill="#5A3A12">Хлібна хата</text>
+    <text x="0" y="125" text-anchor="middle" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="36" font-weight="700" fill="#5A3A12">Хлібна хата</text>
   </g>
-  <text x="1170" y="872" text-anchor="end" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#FBF1DE" opacity="0.45" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
+  <text x="1170" y="872" text-anchor="end" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#FBF1DE" opacity="0.45" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
 </svg>

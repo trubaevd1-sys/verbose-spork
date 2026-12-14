@@ -8,8 +8,11 @@ import {
   getCategoryLabel,
   getPortfolioItem,
   portfolio,
+  type CaseStory,
   type PortfolioImage,
+  type PortfolioItem,
 } from "@/content/portfolio";
+import { isFilled } from "@/content/placeholders";
 import { OrderButton } from "@/components/form/OrderButton";
 import { ConceptBadge } from "@/components/ui/Badge";
 import { LinkButton } from "@/components/ui/Button";
@@ -97,41 +100,32 @@ export default async function PortfolioItemPage({ params }: PageProps<"/portfoli
           <Watermark />
         </figure>
         {item.isConcept && (
-          <p className="mt-3 text-xs text-muted">
-            * Концепт-проєкт для вигаданого бренду. Збіги з реальними компаніями випадкові.
+          <p className="mt-3 text-sm text-muted">
+            Це концепт, а не замовлення клієнта: вигаданий бренд, на якому ми показуємо, як
+            працюємо. Збіги з реальними компаніями випадкові.
+            {item.story && isFilled(item.story.duration) && (
+              <> Робота зайняла: {item.story.duration}.</>
+            )}
           </p>
         )}
       </div>
 
-      <div className="container-site mt-16 grid gap-10 md:grid-cols-2 md:gap-16">
-        <div>
-          <h2 className="mb-4 font-display text-2xl font-medium text-violet-soft italic">Задача</h2>
-          <p className="text-lg leading-relaxed">{item.task}</p>
-        </div>
-        <div>
-          <h2 className="mb-4 font-display text-2xl font-medium text-violet-soft italic">
-            Рішення
-          </h2>
-          <p className="text-lg leading-relaxed">{item.solution}</p>
-        </div>
-      </div>
+      {item.story ? <CaseStoryView item={item} story={item.story} /> : <TaskSolution item={item} />}
 
       <div className="container-site mt-16 grid gap-6 md:grid-cols-2">
         {item.gallery.map((g) => (
-          <div key={g.src}>
-            <figure className="relative overflow-hidden rounded-3xl border border-line">
-              <Image
-                src={withBase(g.src)}
-                alt={g.alt}
-                width={g.width}
-                height={g.height}
-                sizes="(min-width: 768px) 50vw, 100vw"
-                draggable={false}
-                className="w-full"
-              />
-              <Watermark />
-            </figure>
-          </div>
+          <figure key={g.src} className="relative overflow-hidden rounded-3xl border border-line">
+            <Image
+              src={withBase(g.src)}
+              alt={g.alt}
+              width={g.width}
+              height={g.height}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              draggable={false}
+              className="w-full"
+            />
+            <Watermark />
+          </figure>
         ))}
       </div>
 
@@ -184,6 +178,17 @@ export default async function PortfolioItemPage({ params }: PageProps<"/portfoli
 }
 
 /** Необов'язкова секція кейсу з зображеннями. Не рендериться, якщо даних немає. */
+const gridCls = {
+  1: "max-w-4xl",
+  2: "grid gap-6 md:grid-cols-2",
+  3: "grid gap-6 md:grid-cols-3",
+} as const;
+const sizes = {
+  1: "(min-width: 1024px) 900px, 100vw",
+  2: "(min-width: 768px) 50vw, 100vw",
+  3: "(min-width: 768px) 33vw, 100vw",
+} as const;
+
 function CaseSection({
   title,
   images,
@@ -191,30 +196,105 @@ function CaseSection({
 }: {
   title: string;
   images: PortfolioImage[];
-  columns?: 1 | 2;
+  columns?: 1 | 2 | 3;
 }) {
   return (
     <section className="container-site mt-20">
-      <h2 className="mb-6 font-display text-2xl font-medium text-violet-soft italic">{title}</h2>
-      <div className={columns === 2 ? "grid gap-6 md:grid-cols-2" : "max-w-4xl"}>
+      <h2 className={h2Cls}>{title}</h2>
+      <div className={gridCls[columns]}>
         {images.map((g) => (
-          <figure key={g.src} className="overflow-hidden rounded-2xl border border-line">
-            <Image
-              src={withBase(g.src)}
-              alt={g.alt}
-              width={g.width}
-              height={g.height}
-              sizes={
-                columns === 2
-                  ? "(min-width: 768px) 50vw, 100vw"
-                  : "(min-width: 1024px) 900px, 100vw"
-              }
-              draggable={false}
-              className="w-full"
-            />
+          <figure key={g.src}>
+            <div className="overflow-hidden rounded-2xl border border-line">
+              <Image
+                src={withBase(g.src)}
+                alt={g.alt}
+                width={g.width}
+                height={g.height}
+                sizes={sizes[columns]}
+                draggable={false}
+                className="w-full"
+              />
+            </div>
+            {g.caption && (
+              <figcaption className="mt-3 text-sm leading-relaxed text-muted">
+                {g.caption}
+              </figcaption>
+            )}
           </figure>
         ))}
       </div>
     </section>
+  );
+}
+
+const h2Cls = "mb-4 font-display text-2xl font-medium text-violet-soft italic";
+
+/** Коротка версія кейсу: задача й рішення */
+function TaskSolution({ item }: { item: PortfolioItem }) {
+  return (
+    <div className="container-site mt-16 grid gap-10 md:grid-cols-2 md:gap-16">
+      <div>
+        <h2 className={h2Cls}>Задача</h2>
+        <p className="text-lg leading-relaxed">{item.task}</p>
+      </div>
+      <div>
+        <h2 className={h2Cls}>Рішення</h2>
+        <p className="text-lg leading-relaxed">{item.solution}</p>
+      </div>
+    </div>
+  );
+}
+
+/** Повна історія: задача → бриф → напрями → обраний варіант і правки → фінал на макетах */
+function CaseStoryView({ item, story }: { item: PortfolioItem; story: CaseStory }) {
+  return (
+    <>
+      <div className="container-site mt-16 grid gap-10 md:grid-cols-2 md:gap-16">
+        <div>
+          <h2 className={h2Cls}>Задача</h2>
+          <p className="text-lg leading-relaxed">{item.task}</p>
+        </div>
+        <div>
+          <h2 className={h2Cls}>Бриф</h2>
+          <ul className="space-y-3 text-lg leading-relaxed">
+            {story.brief.map((b) => (
+              <li key={b} className="flex gap-3">
+                <span aria-hidden="true" className="text-violet-soft">
+                  —
+                </span>
+                {b}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <CaseSection title="Три різні напрями" images={story.directions} columns={3} />
+
+      <section className="container-site mt-20 grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-14">
+        <figure className="overflow-hidden rounded-2xl border border-line">
+          <Image
+            src={withBase(story.chosen.image.src)}
+            alt={story.chosen.image.alt}
+            width={story.chosen.image.width}
+            height={story.chosen.image.height}
+            sizes="(min-width: 1024px) 680px, 100vw"
+            draggable={false}
+            className="w-full"
+          />
+        </figure>
+        <div>
+          <h2 className={h2Cls}>Обраний варіант і правки</h2>
+          <p className="text-lg leading-relaxed">{item.solution}</p>
+          <ul className="mt-6 space-y-3 text-muted">
+            {story.chosen.revisions.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <CaseSection title="Фінал на макетах" images={story.mockups} />
+    </>
   );
 }

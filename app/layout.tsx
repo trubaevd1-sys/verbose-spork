@@ -40,14 +40,12 @@ export const metadata: Metadata = {
   description: siteConfig.seo.description,
   keywords: [...siteConfig.seo.keywords],
   applicationName: siteConfig.name,
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
     siteName: siteConfig.name,
     title: siteConfig.seo.defaultTitle,
     description: siteConfig.seo.description,
-    url: "/",
   },
   twitter: {
     card: "summary_large_image",

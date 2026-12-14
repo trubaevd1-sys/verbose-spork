@@ -1,16 +1,16 @@
 /**
  * ГОЛОВНИЙ КОНФІГ САЙТУ
  * ─────────────────────
- * Тут — назва, прапорці функцій, навігація, соцмережі, документи й SEO.
- * Усе, що позначено TODO, треба заповнити реальними даними.
- * Порожній рядок ("") = дані ще не надані → елемент не показується
- * або замінюється плейсхолдером.
+ * Тут — назва, прапорці функцій, навігація, КОНТАКТИ (одне місце для всього сайту),
+ * юридичні дані й SEO. Значення fill("…") — плейсхолдери: поки їх не заповнено,
+ * відповідні кнопки й посилання на сайті не показуються.
+ * Список усіх плейсхолдерів: npm run placeholders
  */
+
+import { fill, isFilled } from "./placeholders";
 
 export const siteConfig = {
   name: "Logo.Craft",
-  version: "BETA v0.1",
-  tagline: "Створюй • Розвивай • Зростай",
   /** Рік для копірайту у футері: береться автоматично в момент збірки сайту. */
   copyrightYear: new Date().getFullYear(),
   locale: "uk_UA",
@@ -24,19 +24,21 @@ export const siteConfig = {
   },
 
   seo: {
-    defaultTitle: "Logo.Craft — логотипи й фірмовий стиль для малого бізнесу",
+    defaultTitle: "Logo.Craft — логотипи для кав'ярень, салонів і ФОПів від 1 500 грн",
     titleTemplate: "%s — Logo.Craft",
     description:
-      "Українська диджитал-студія: логотипи, фірмовий стиль, дизайн для соцмереж і сайти-візитки для малого бізнесу, ФОПів, кав'ярень, салонів і блогерів. Перший концепт — за 3 дні.",
+      "Студія з трьох людей: логотипи, фірмовий стиль, шаблони для Instagram і сайти-візитки для малого бізнесу. Логотип від 1 500 грн, перші концепти через 3 робочі дні після брифу.",
     keywords: [
       "логотип",
       "розробка логотипу",
       "фірмовий стиль",
-      "брендинг",
+      "логотип для кав'ярні",
+      "логотип для ФОП",
       "дизайн для Instagram",
       "сайт-візитка",
-      "дизайн-студія Україна",
     ],
+    /** Діапазон цін для schema.org (priceRange) */
+    priceRange: "від 1 500 грн",
   },
 } as const;
 
@@ -49,43 +51,73 @@ export const mainNav = [
   { label: "Контакти", href: "/contacts" },
 ] as const;
 
+/** Нік у Telegram без @ (напр. logocraft_ua). Плейсхолдер = кнопки Telegram не показуються. */
+const telegramUsername: string = fill("нік у Telegram без @, напр. logocraft_ua");
+/** Нік в Instagram без @. Плейсхолдер = посилання на Instagram не показуються. */
+const instagramUsername: string = fill("нік в Instagram без @");
+
 /**
- * Соцмережі й контакти.
- * TODO: вкажіть реальні посилання. Поки що стоять загальні адреси без акаунта.
+ * Контакти. Використовуються в кнопках, футері, формі заявки, JSON-LD.
+ * Порожні або незаповнені значення на сайті не показуються.
  */
 export const contacts = {
   telegram: {
     label: "Telegram",
-    /** TODO: https://t.me/<ваш_нік> */
-    url: "https://t.me/",
-    /** TODO: @нік для відображення, напр. "@logocraft". Порожньо = показуємо «Telegram». */
-    handle: "",
+    enabled: isFilled(telegramUsername),
+    url: isFilled(telegramUsername) ? `https://t.me/${telegramUsername}` : "",
+    handle: isFilled(telegramUsername) ? `@${telegramUsername}` : "",
   },
   instagram: {
     label: "Instagram",
-    /** TODO: https://instagram.com/<ваш_нік> */
-    url: "https://instagram.com/",
-    /** TODO: @нік */
-    handle: "",
+    enabled: isFilled(instagramUsername),
+    url: isFilled(instagramUsername) ? `https://instagram.com/${instagramUsername}` : "",
+    handle: isFilled(instagramUsername) ? `@${instagramUsername}` : "",
   },
-  /** TODO: email студії, напр. hello@logocraft.com.ua. Порожньо = не показується. */
-  email: "",
-  /** TODO: телефон у форматі +380…; порожньо = не показується. */
+  email: ifFilled(fill("email студії, напр. hello@logocraft.com.ua")),
+  /** Телефон у форматі +380…; порожньо = не показується. */
   phone: "",
-  /** Графік відповіді (використовується в екрані «Дякуємо»). */
-  responseTime: "Ми відповімо протягом 2 годин у робочий час",
-  /** TODO: уточніть робочі години. */
-  workingHours: "Пн–Пт, 10:00–19:00",
-} as const;
+  /** Хто й коли відповідає (екран «Дякуємо», CTA). */
+  responseTime: "Алона відповість протягом 2 годин у робочий час",
+  workingHours: ifFilled(fill("робочі години, напр. «Пн–Пт, 10:00–19:00»")),
+};
+
+/** Посилання в Telegram на чат з нами; text — готовий текст повідомлення */
+export function telegramLink(text?: string): string {
+  if (!contacts.telegram.enabled) return "";
+  return text ? `${contacts.telegram.url}?text=${encodeURIComponent(text)}` : contacts.telegram.url;
+}
+
+/** mailto: з темою й текстом */
+export function emailLink(subject?: string, body?: string): string {
+  if (!contacts.email) return "";
+  const q = new URLSearchParams();
+  if (subject) q.set("subject", subject);
+  if (body) q.set("body", body);
+  const qs = q.toString().replace(/\+/g, "%20");
+  return `mailto:${contacts.email}${qs ? `?${qs}` : ""}`;
+}
 
 /**
- * Юридичні документи.
- * TODO: створіть сторінки/файли й замініть "#" на реальні посилання.
+ * Дані ФОП для юридичних сторінок (/offer, /privacy, /terms).
+ * На юридичних сторінках плейсхолдери видно навмисно, щоб не опублікувати їх незаповненими.
  */
+export const legalEntity = {
+  fullName: fill("ПІБ ФОП"),
+  taxId: fill("ІПН/РНОКПП"),
+  email: fill("email для звернень щодо персональних даних"),
+  /** Дата, з якої діють документи */
+  effectiveDate: fill("дата набрання чинності, напр. 1 січня 2027 р."),
+};
+
+/** Юридичні документи */
 export const legalLinks = [
-  { label: "Публічна оферта", href: "#" /* TODO */ },
-  { label: "Політика конфіденційності", href: "#" /* TODO */ },
-  { label: "Умови використання", href: "#" /* TODO */ },
+  { label: "Публічна оферта", href: "/offer" },
+  { label: "Політика конфіденційності", href: "/privacy" },
+  { label: "Умови використання", href: "/terms" },
 ] as const;
 
-export const privacyPolicyHref = legalLinks[1].href;
+export const privacyPolicyHref = "/privacy";
+
+function ifFilled(value: string): string {
+  return isFilled(value) ? value : "";
+}

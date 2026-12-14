@@ -7,6 +7,8 @@
  * Перші 6 робіт показуються на головній.
  */
 
+import { fill } from "./placeholders";
+
 export type PortfolioCategory = "logo" | "identity" | "social";
 
 export const portfolioCategories: { id: PortfolioCategory | "all"; label: string }[] = [
@@ -16,7 +18,27 @@ export const portfolioCategories: { id: PortfolioCategory | "all"; label: string
   { id: "social", label: "Соцмережі" },
 ];
 
-export type PortfolioImage = { src: string; alt: string; width: number; height: number };
+export type PortfolioImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** Підпис під зображенням (необов'язково) */
+  caption?: string;
+};
+
+/**
+ * Повна історія кейсу: задача → бриф → напрями → обраний варіант і правки → фінал на макетах.
+ * Якщо поля story немає, сторінка показує коротку версію «Задача / Рішення».
+ */
+export type CaseStory = {
+  brief: string[];
+  directions: PortfolioImage[];
+  chosen: { image: PortfolioImage; revisions: string[] };
+  mockups: PortfolioImage[];
+  /** Скільки днів зайняла робота. Плейсхолдер = рядок не показується. */
+  duration: string;
+};
 
 export type PortfolioItem = {
   slug: string;
@@ -42,13 +64,15 @@ export type PortfolioItem = {
   sketches?: PortfolioImage[];
   /** «Логотип у житті»: фото вивіски, упаковки, Instagram */
   inLife?: PortfolioImage[];
+  story?: CaseStory;
 };
 
-const img = (slug: string, name: string, alt: string): PortfolioImage => ({
+const img = (slug: string, name: string, alt: string, caption?: string): PortfolioImage => ({
   src: `/portfolio/${slug}/${name}.svg`,
   alt,
   width: 1200,
   height: 900,
+  ...(caption ? { caption } : {}),
 });
 
 const portfolioItems: PortfolioItem[] = [
@@ -68,6 +92,62 @@ const portfolioItems: PortfolioItem[] = [
       img("zerno", "mark", "Знак «Зерно» крупним планом"),
       img("zerno", "palette", "Кольорова палітра концепту «Зерно»"),
     ],
+    story: {
+      brief: [
+        "Кав'ярня на 6 столиків у спальному районі. Більшість гостей — сусіди й люди дорогою на роботу.",
+        "Затишно, але сучасно: без вензелів і складних ілюстрацій.",
+        "Знак має читатися і на стаканчику, і на вивісці через дорогу.",
+        "Друк в один-два кольори, щоб стаканчики й наклейки були недорогими.",
+      ],
+      directions: [
+        img(
+          "zerno",
+          "case-direction-1",
+          "Олівцевий ескіз: кавове зерно, борозна якого схожа на усмішку",
+          "А. Зерно-усмішка: кавове зерно, борозна якого нагадує усмішку.",
+        ),
+        img(
+          "zerno",
+          "case-direction-2",
+          "Олівцевий ескіз: чашка під дахом будиночка",
+          "Б. Чашка-будиночок: «кава біля дому» буквально. Читається, але таких знаків багато.",
+        ),
+        img(
+          "zerno",
+          "case-direction-3",
+          "Ескіз шрифтового логотипа «зерно» з маленьким зерном як акцентом",
+          "В. Шрифтовий: назва й одне зерно як акцент. Добре на вивісці, слабше на аватарці.",
+        ),
+      ],
+      chosen: {
+        image: img(
+          "zerno",
+          "case-chosen",
+          "Знак «Зерно»: контурний ескіз і фінальна версія після правок",
+        ),
+        revisions: [
+          "Коло 1: товща лінія борозни, щоб знак не злипався на маленькому стаканчику.",
+          "Коло 2: заливка замість контуру і кремовий фон замість білого.",
+        ],
+      },
+      mockups: [
+        img("zerno", "case-mock-cup", "Паперовий стаканчик зі знаком «Зерно»", "Стаканчик"),
+        img("zerno", "case-mock-sign", "Вивіска кав'ярні «Зерно» над входом", "Вивіска"),
+        img(
+          "zerno",
+          "case-mock-instagram",
+          "Профіль кав'ярні «Зерно» в Instagram: аватарка й сітка постів",
+          "Instagram: аватарка й шаблони постів",
+        ),
+        img(
+          "zerno",
+          "case-mock-card",
+          "Візитки кав'ярні «Зерно», лицьовий і зворотний бік",
+          "Візитки",
+        ),
+      ],
+      duration: fill("скільки днів зайняв концепт «Зерно»"),
+    },
   },
   {
     slug: "lavanda",

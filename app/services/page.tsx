@@ -1,23 +1,36 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
-import { formatPrice, packages } from "@/content/services";
+import {
+  daysLabel,
+  firstConceptsDays,
+  formatPrice,
+  packages,
+  priceLabel,
+  websiteService,
+  type Package,
+} from "@/content/services";
 import { OrderButton } from "@/components/form/OrderButton";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Process } from "@/components/sections/Process";
-import { ExtraServicesList } from "@/components/sections/Pricing";
+import { ComparisonTable, ExtraServicesList, PricingNotes } from "@/components/sections/Pricing";
 import { Icon, type IconKey } from "@/components/ui/Icon";
 
 export const metadata: Metadata = pageMetadata({
   title: "Послуги та ціни",
   description:
-    "Пакети «Старт», «Бізнес» і «Бренд»: логотип, фірмовий стиль, оформлення соцмереж. Що входить, терміни, правки, формати файлів і ціни від 1 500 грн.",
+    "Логотип від 1 500 грн, логотип і шаблони для Instagram від 4 000 грн, фірмовий стиль від 8 000 грн. Скільки концептів і правок, що входить, формати файлів і сайт-візитка.",
   path: "/services",
 });
 
-const facts: { icon: IconKey; label: string; key: "timeline" | "revisions" | "formats" }[] = [
-  { icon: "clock", label: "Терміни", key: "timeline" },
-  { icon: "refresh", label: "Правки", key: "revisions" },
-  { icon: "file", label: "Формати", key: "formats" },
+const facts: { icon: IconKey; label: string; value: (p: Package) => string }[] = [
+  { icon: "clock", label: "Перші концепти", value: () => `через ${firstConceptsDays} робочі дні` },
+  { icon: "clock", label: "Весь пакет", value: (p) => daysLabel(p.totalDays) },
+  {
+    icon: "refresh",
+    label: "Концепти й правки",
+    value: (p) => `${p.concepts} концепти, ${p.revisionRounds} кола правок`,
+  },
+  { icon: "file", label: "Формати", value: (p) => p.formats },
 ];
 
 export default function ServicesPage() {
@@ -38,7 +51,7 @@ export default function ServicesPage() {
           {packages.map((p) => (
             <li key={p.id} className="border-b border-line">
               <section
-                id={p.id}
+                id={p.anchor}
                 aria-labelledby={`${p.id}-title`}
                 className="grid scroll-mt-28 gap-8 py-12 md:py-16 lg:grid-cols-[1fr_1.4fr] lg:gap-16"
               >
@@ -66,14 +79,14 @@ export default function ServicesPage() {
                       </li>
                     ))}
                   </ul>
-                  <dl className="mt-10 grid gap-6 border-t border-line pt-6 sm:grid-cols-3">
+                  <dl className="mt-10 grid gap-6 border-t border-line pt-6 sm:grid-cols-2">
                     {facts.map((f) => (
-                      <div key={f.key}>
+                      <div key={f.label}>
                         <dt className="flex items-center gap-2 text-xs text-muted">
                           <Icon name={f.icon} size={14} />
                           {f.label}
                         </dt>
-                        <dd className="mt-1 text-sm font-semibold">{p[f.key]}</dd>
+                        <dd className="mt-1 text-sm font-semibold">{f.value(p)}</dd>
                       </div>
                     ))}
                   </dl>
@@ -83,10 +96,53 @@ export default function ServicesPage() {
           ))}
         </ul>
 
-        <section id="extras" aria-label="Окремі послуги" className="max-w-3xl scroll-mt-28 pt-16">
+        <section aria-labelledby="compare-title" className="pt-16">
+          <h2 id="compare-title" className="font-display text-3xl font-medium md:text-4xl">
+            Порівняння пакетів
+          </h2>
+          <ComparisonTable className="mt-8" />
+          <PricingNotes className="mt-12" />
+        </section>
+
+        <section
+          id="website"
+          aria-labelledby="website-title"
+          className="mt-16 grid scroll-mt-28 gap-8 border-y border-line py-12 md:py-16 lg:grid-cols-[1fr_1.4fr] lg:gap-16"
+        >
           <div>
-            <ExtraServicesList />
+            <h2
+              id="website-title"
+              className="font-display text-5xl font-medium tracking-tight md:text-6xl"
+            >
+              {websiteService.name}
+            </h2>
+            <p
+              className={
+                typeof websiteService.priceFrom === "number"
+                  ? "mt-8 font-mono text-2xl"
+                  : "mt-8 text-lg text-muted"
+              }
+            >
+              {priceLabel(websiteService.priceFrom)}
+            </p>
+            <OrderButton service="website" size="lg" className="mt-8">
+              Замовити сайт
+            </OrderButton>
           </div>
+          <div>
+            <p className="text-lg leading-relaxed">{websiteService.summary}</p>
+            <dl className="mt-10 border-t border-line pt-6">
+              <dt className="flex items-center gap-2 text-xs text-muted">
+                <Icon name="clock" size={14} />
+                Термін
+              </dt>
+              <dd className="mt-1 text-sm font-semibold">{daysLabel(websiteService.timeline)}</dd>
+            </dl>
+          </div>
+        </section>
+
+        <section id="extras" aria-label="Окремі послуги" className="max-w-3xl scroll-mt-28 pt-16">
+          <ExtraServicesList />
         </section>
       </div>
 

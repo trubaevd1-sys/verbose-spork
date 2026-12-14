@@ -11,7 +11,7 @@ import {
   type ContactMethod,
 } from "@/content/form";
 import { getServiceLabel, serviceOptions, type ServiceId } from "@/content/services";
-import { contacts, privacyPolicyHref } from "@/content/site";
+import { contacts, emailLink, privacyPolicyHref, telegramLink } from "@/content/site";
 import { Button, ExternalButton } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { isStaticExport, withBase } from "@/lib/base-path";
@@ -39,7 +39,8 @@ type FormState = {
   website: string;
 };
 
-type Status = "idle" | "submitting" | "success" | "error" | "rate_limited" | "copied";
+type Status =
+  "idle" | "submitting" | "success" | "error" | "rate_limited" | "sent_telegram" | "manual";
 
 /** Текст заявки для ручної відправки в Telegram (статичний режим, GitHub Pages) */
 function leadToText(lead: Lead): string {
@@ -80,6 +81,9 @@ export function LeadForm({ defaultService, titleId, compact = false, onClose }: 
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>("idle");
+  /** Текст заявки для ручної відправки (статичний режим) */
+  const [leadText, setLeadText] = useState("");
+  const [copied, setCopied] = useState(false);
 
   const payload = (v: FormState) => ({ ...v, page: pathname || "/" });
 
@@ -114,14 +118,23 @@ export function LeadForm({ defaultService, titleId, compact = false, onClose }: 
     }
     setErrors({});
     if (isStaticExport) {
-      // GitHub Pages: сервера немає → копіюємо заявку, клієнт надсилає її в Telegram сам
+      // GitHub Pages: сервера немає → відкриваємо Telegram з готовим текстом заявки
       if (res.data.website) return;
-      try {
-        await navigator.clipboard.writeText(leadToText(res.data));
-      } catch {
-        // буфер обміну недоступний — кнопка Telegram однаково спрацює
+      const text = leadToText(res.data);
+      setLeadText(text);
+      if (contacts.telegram.enabled) {
+        // Відкриваємо синхронно, у межах натискання кнопки, інакше браузер заблокує вікно
+        window.open(telegramLink(text), "_blank", "noopener,noreferrer");
+        setStatus("sent_telegram");
+      } else {
+        setStatus("manual");
       }
-      setStatus("copied");
+      try {
+        await navigator.clipboard.writeText(text);
+        setCopied(true);
+      } catch {
+        // буфер обміну недоступний — текст видно на екрані
+      }
       return;
     }
     setStatus("submitting");
@@ -161,24 +174,84 @@ export function LeadForm({ defaultService, titleId, compact = false, onClose }: 
 
   const pad = compact ? "p-6 pt-8 sm:p-8" : "p-6 sm:p-8 md:p-10";
 
-  if (status === "copied") {
+  const mailSubject = "Заявка з сайту Logo.Craft";
+
+  if (status === "sent_telegram") {
     return (
       <div className={cn(pad, "py-14 text-center")} role="status" aria-live="polite">
         <div className="mx-auto mb-6 grid size-16 place-items-center rounded-full bg-telegram text-bg">
           <Icon name="telegram" size={28} />
         </div>
         <h2 id={titleId} className="font-display text-2xl font-semibold md:text-3xl">
-          Майже готово!
+          Дякуємо, {contacts.responseTime}
         </h2>
         <p className="mx-auto mt-3 max-w-sm text-muted">
-          Ми скопіювали вашу заявку. Відкрийте Telegram і вставте її в чат з нами — відповімо
-          протягом 2 годин у робочий час.
+          Ми відкрили Telegram з текстом заявки: залишилося натиснути «Надіслати».
+          {copied && " Текст також скопійовано, на випадок якщо чат відкрився порожнім."}
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <ExternalButton href={contacts.telegram.url} variant="telegram">
+          <ExternalButton href={telegramLink(leadText)} variant="telegram">
             <Icon name="telegram" size={18} />
-            Відкрити Telegram
+            Відкрити Telegram ще раз
           </ExternalButton>
+          {onClose && (
+            <Button variant="secondary" onClick={onClose}>
+              Закрити
+            </Button>
+          )}
+        </div>
+        {contacts.email && (
+          <p className="mt-6 text-sm text-muted">
+            Немає Telegram?{" "}
+            <a
+              href={emailLink(mailSubject, leadText)}
+              className="text-fg underline decoration-line-strong underline-offset-4"
+            >
+              Надішліть заявку на {contacts.email}
+            </a>
+          </p>
+        )}
+      </div>
+    );
+  }
+
+  if (status === "manual") {
+    return (
+      <div className={cn(pad, "py-10")} role="status" aria-live="polite">
+        <h2 id={titleId} className="font-display text-2xl font-semibold md:text-3xl">
+          Заявку підготовлено
+        </h2>
+        <p className="mt-3 max-w-md text-muted">
+          {contacts.email
+            ? "Надішліть її нам на email — лист уже заповнено."
+            : "Скопіюйте текст і надішліть нам будь-яким зручним способом."}{" "}
+          {contacts.responseTime}.
+        </p>
+        <textarea
+          readOnly
+          value={leadText}
+          rows={6}
+          aria-label="Текст заявки"
+          className={cn(inputCls, "mt-6 min-h-36 font-mono text-sm")}
+        />
+        <div className="mt-6 flex flex-wrap gap-3">
+          {contacts.email && (
+            <ExternalButton href={emailLink(mailSubject, leadText)}>
+              <Icon name="mail" size={18} />
+              Надіслати на email
+            </ExternalButton>
+          )}
+          <Button
+            variant="secondary"
+            onClick={() => {
+              navigator.clipboard?.writeText(leadText).then(
+                () => setCopied(true),
+                () => setCopied(false),
+              );
+            }}
+          >
+            {copied ? "Скопійовано" : "Скопіювати текст"}
+          </Button>
           {onClose && (
             <Button variant="secondary" onClick={onClose}>
               Закрити
@@ -221,10 +294,18 @@ export function LeadForm({ defaultService, titleId, compact = false, onClose }: 
           {status === "rate_limited" ? formCopy.rateLimited : formCopy.errorText}
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <ExternalButton href={contacts.telegram.url} variant="telegram">
-            <Icon name="telegram" size={18} />
-            Написати в Telegram
-          </ExternalButton>
+          {contacts.telegram.enabled && (
+            <ExternalButton href={contacts.telegram.url} variant="telegram">
+              <Icon name="telegram" size={18} />
+              Написати в Telegram
+            </ExternalButton>
+          )}
+          {contacts.email && (
+            <ExternalButton href={emailLink(mailSubject)} variant="secondary">
+              <Icon name="mail" size={18} />
+              {contacts.email}
+            </ExternalButton>
+          )}
           {status === "error" && (
             <Button variant="secondary" onClick={() => setStatus("idle")}>
               <Icon name="refresh" size={18} />
@@ -307,7 +388,7 @@ export function LeadForm({ defaultService, titleId, compact = false, onClose }: 
                 <label
                   key={m.id}
                   className={cn(
-                    "flex min-h-10 flex-1 cursor-pointer items-center justify-center rounded-xl px-3 text-sm font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-cyan-soft sm:flex-none",
+                    "flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-xl px-3 text-sm font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-cyan-soft sm:flex-none",
                     values.contactMethod === m.id
                       ? "bg-white/10 text-fg"
                       : "text-muted hover:text-fg",
@@ -350,56 +431,68 @@ export function LeadForm({ defaultService, titleId, compact = false, onClose }: 
           <FieldError id={`${fid("contact")}-err`} message={errors.contact} />
         </fieldset>
 
-        <Field
-          id={fid("business")}
-          label="Назва та сфера бізнесу"
-          error={errors.business}
-          className="md:col-span-2"
-        >
-          <input
-            id={fid("business")}
-            className={inputCls}
-            autoComplete="organization"
-            maxLength={LIMITS.business}
-            value={values.business}
-            onChange={(e) => set("business", e.target.value)}
-            aria-invalid={!!errors.business}
-            placeholder="Напр.: кав'ярня «Ранок», Київ"
-          />
-        </Field>
+        <details className="group md:col-span-2">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-semibold select-none [&::-webkit-details-marker]:hidden">
+            <Icon
+              name="arrow-right"
+              size={16}
+              className="text-muted transition-transform group-open:rotate-90"
+            />
+            {formCopy.moreLabel}
+          </summary>
+          <div className="mt-4 grid gap-5 md:grid-cols-2">
+            <Field
+              id={fid("business")}
+              label="Назва та сфера бізнесу"
+              error={errors.business}
+              className="md:col-span-2"
+            >
+              <input
+                id={fid("business")}
+                className={inputCls}
+                autoComplete="organization"
+                maxLength={LIMITS.business}
+                value={values.business}
+                onChange={(e) => set("business", e.target.value)}
+                aria-invalid={!!errors.business}
+                placeholder="Напр.: кав'ярня «Ранок», Київ"
+              />
+            </Field>
 
-        <ChipGroup
-          label="Бюджет"
-          name={fid("budget")}
-          options={budgetOptions}
-          value={values.budget}
-          onChange={(v) => set("budget", v)}
-        />
-        <ChipGroup
-          label="Бажані терміни"
-          name={fid("deadline")}
-          options={deadlineOptions}
-          value={values.deadline}
-          onChange={(v) => set("deadline", v)}
-        />
+            <ChipGroup
+              label="Бюджет"
+              name={fid("budget")}
+              options={budgetOptions}
+              value={values.budget}
+              onChange={(v) => set("budget", v)}
+            />
+            <ChipGroup
+              label="Бажані терміни"
+              name={fid("deadline")}
+              options={deadlineOptions}
+              value={values.deadline}
+              onChange={(v) => set("deadline", v)}
+            />
 
-        <Field
-          id={fid("comment")}
-          label="Коментар"
-          error={errors.comment}
-          className="md:col-span-2"
-        >
-          <textarea
-            id={fid("comment")}
-            className={cn(inputCls, "min-h-28 resize-y")}
-            maxLength={LIMITS.comment}
-            value={values.comment}
-            onChange={(e) => set("comment", e.target.value)}
-            aria-invalid={!!errors.comment}
-            placeholder="Що важливо врахувати? Посилання на референси, побажання щодо стилю…"
-            rows={4}
-          />
-        </Field>
+            <Field
+              id={fid("comment")}
+              label="Коментар"
+              error={errors.comment}
+              className="md:col-span-2"
+            >
+              <textarea
+                id={fid("comment")}
+                className={cn(inputCls, "min-h-28 resize-y")}
+                maxLength={LIMITS.comment}
+                value={values.comment}
+                onChange={(e) => set("comment", e.target.value)}
+                aria-invalid={!!errors.comment}
+                placeholder="Що важливо врахувати? Посилання на референси, побажання щодо стилю…"
+                rows={4}
+              />
+            </Field>
+          </div>
+        </details>
 
         {/* Honeypot — приховано від людей і скрінрідерів */}
         <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -452,22 +545,26 @@ export function LeadForm({ defaultService, titleId, compact = false, onClose }: 
             </>
           ) : (
             <>
-              {isStaticExport ? "Надіслати через Telegram" : formCopy.submit}
+              {isStaticExport && contacts.telegram.enabled
+                ? "Надіслати через Telegram"
+                : formCopy.submit}
               <Icon name="arrow-right" size={18} />
             </>
           )}
         </Button>
-        <p className="text-xs text-muted">
-          Або напишіть одразу в{" "}
-          <a
-            href={contacts.telegram.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold text-telegram hover:underline"
-          >
-            Telegram
-          </a>
-        </p>
+        {contacts.telegram.enabled && (
+          <p className="text-xs text-muted">
+            Або напишіть одразу в{" "}
+            <a
+              href={contacts.telegram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-telegram hover:underline"
+            >
+              Telegram
+            </a>
+          </p>
+        )}
       </div>
       <p className="sr-only" aria-live="polite">
         {submitting ? formCopy.submitting : ""}
@@ -533,7 +630,7 @@ function ChipGroup({
           <label
             key={o}
             className={cn(
-              "flex min-h-10 cursor-pointer items-center rounded-full border px-3.5 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-cyan-soft",
+              "flex min-h-11 cursor-pointer items-center rounded-full border px-3.5 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-cyan-soft",
               value === o
                 ? "border-transparent bg-fg font-semibold text-bg"
                 : "border-line-strong text-muted hover:border-white/30 hover:text-fg",

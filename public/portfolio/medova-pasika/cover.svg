@@ -16,8 +16,8 @@
     <path d="M-30 0 H 30 M-28 22 H 28" stroke="#F2B705" stroke-width="8"/>
     <ellipse cx="-30" cy="-30" rx="22" ry="14" fill="#FFF8E1" opacity="0.5"/>
     <ellipse cx="30" cy="-30" rx="22" ry="14" fill="#FFF8E1" opacity="0.5"/></g>
-    <text x="-50" y="-10" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="34" font-weight="700" fill="#FFF8E1">Медова пасіка</text>
-    <text x="-50" y="30" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#FFF8E1" opacity="0.8">сімейна пасіка</text>
+    <text x="-50" y="-10" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="34" font-weight="700" fill="#FFF8E1">Медова пасіка</text>
+    <text x="-50" y="30" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#FFF8E1" opacity="0.8">сімейна пасіка</text>
   </g>
   <g transform="translate(400 410) rotate(-7)" filter="url(#s)">
     <rect x="-260" y="-160" width="520" height="320" rx="22" fill="#FFF8E1"/>
@@ -27,7 +27,7 @@
     <path d="M-30 0 H 30 M-28 22 H 28" stroke="#FFF8E1" stroke-width="8"/>
     <ellipse cx="-30" cy="-30" rx="22" ry="14" fill="#3D2A05" opacity="0.5"/>
     <ellipse cx="30" cy="-30" rx="22" ry="14" fill="#3D2A05" opacity="0.5"/></g>
-    <text x="0" y="125" text-anchor="middle" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="36" font-weight="700" fill="#3D2A05">Медова пасіка</text>
+    <text x="0" y="125" text-anchor="middle" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="36" font-weight="700" fill="#3D2A05">Медова пасіка</text>
   </g>
-  <text x="1170" y="872" text-anchor="end" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#FFF8E1" opacity="0.45" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
+  <text x="1170" y="872" text-anchor="end" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#FFF8E1" opacity="0.45" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
 </svg>

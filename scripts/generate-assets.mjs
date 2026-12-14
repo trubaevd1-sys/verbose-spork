@@ -2,6 +2,7 @@
  * Генерує статичні ассети:
  *  — PNG-іконки для manifest (public/icons/*)
  *  — SVG-мокапи концептів портфоліо (public/portfolio/<slug>/{cover,mark,palette}.svg)
+ *  — сторінку-кейс концепту «Зерно»: напрями, обраний варіант, макети (public/portfolio/zerno/case-*.svg)
  *
  * Запуск: npm run gen:assets
  * Коли з'являться реальні роботи — просто покладіть свої зображення в public/portfolio/
@@ -33,7 +34,8 @@ async function icons() {
 }
 
 /* ── 2. Концепти портфоліо ─────────────────────────────────── */
-const FONT = "Unbounded, Manrope, 'Segoe UI', Arial, sans-serif";
+const FONT = "Manrope, 'Segoe UI', Arial, sans-serif";
+const SERIF = "Piazzolla, Georgia, 'Times New Roman', serif";
 
 /** Знаки вигаданих брендів (центр 0,0; розмір ≈ 200) */
 const marks = {
@@ -195,5 +197,150 @@ async function portfolioMockups() {
   console.log(`✓ portfolio (${items.length} концептів)`);
 }
 
+/* ── 3. Кейс «Зерно»: напрями ескізів, правки, макети ───────── */
+async function zernoCase() {
+  const dark = "#3B2418";
+  const accent = "#C8875A";
+  const light = "#F3E6D3";
+  const paper = "#F3EFE6";
+  const dir = join(pub, "portfolio", "zerno");
+  const svg = (body, bg = paper, w = 1200, h = 900) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+  <rect width="${w}" height="${h}" fill="${bg}"/>
+  ${body}
+  <text x="${w - 30}" y="${h - 28}" text-anchor="end" font-family="${FONT}" font-size="20" fill="${dark}" opacity="0.4" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
+</svg>`;
+  // «Олівцевий» штрих: лінія двічі з невеликим зсувом
+  const pencil = (d, w = 6) =>
+    `<path d="${d}" stroke="${dark}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path d="${d}" transform="translate(3 -2)" stroke="${dark}" stroke-width="${w / 2}" fill="none" stroke-linecap="round" opacity="0.35"/>`;
+  const grid = `<g stroke="${dark}" opacity="0.06">${Array.from({ length: 30 }, (_, i) => `<path d="M0 ${i * 32} H1200"/>`).join("")}</g>`;
+  const bean = (c, bg) => markSvg("zerno", c, bg);
+
+  const files = {
+    // Напрям А: зерно-усмішка
+    "case-direction-1.svg": svg(`${grid}
+  <g transform="translate(600 430) scale(1.5)">
+    ${pencil("M -6 -101 C 60 -95 92 -30 70 40 C 50 100 -30 120 -68 70 C -100 25 -80 -95 -6 -101 Z")}
+    ${pencil("M -32 -70 C 28 -40 -36 18 26 78", 5)}
+  </g>
+  <text x="80" y="110" font-family="${SERIF}" font-style="italic" font-size="48" fill="${dark}">А. Зерно-усмішка</text>`),
+    // Напрям Б: чашка-будиночок
+    "case-direction-2.svg": svg(`${grid}
+  <g transform="translate(600 470) scale(1.4)">
+    ${pencil("M -110 -20 L 0 -120 L 110 -20")}
+    ${pencil("M -80 -20 L -70 110 C -66 130 66 130 70 110 L 80 -20 Z")}
+    ${pencil("M 80 10 C 130 10 130 80 74 80", 5)}
+    ${pencil("M -20 -60 C -30 -80 -10 -90 -20 -110 M 20 -60 C 10 -80 30 -90 20 -110", 4)}
+  </g>
+  <text x="80" y="110" font-family="${SERIF}" font-style="italic" font-size="48" fill="${dark}">Б. Чашка-будиночок</text>`),
+    // Напрям В: шрифтовий логотип
+    "case-direction-3.svg": svg(`${grid}
+  <text x="600" y="500" text-anchor="middle" font-family="${SERIF}" font-size="190" fill="${dark}" opacity="0.88" letter-spacing="6">зерно</text>
+  ${pencil("M 330 540 C 500 575 700 575 870 540", 5)}
+  <ellipse cx="905" cy="392" rx="16" ry="24" transform="rotate(-28 905 392)" fill="${accent}"/>
+  <text x="80" y="110" font-family="${SERIF}" font-style="italic" font-size="48" fill="${dark}">В. Шрифтовий</text>`),
+    // Обраний варіант: до і після правок
+    "case-chosen.svg": svg(`
+  <g transform="translate(300 400) scale(1.05)">
+    <ellipse cx="0" cy="0" rx="70" ry="98" transform="rotate(-28)" fill="none" stroke="${dark}" stroke-width="6"/>
+    <path d="M-30 -78 C 30 -40 -40 20 25 82" transform="rotate(-28)" stroke="${dark}" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  <text x="300" y="610" text-anchor="middle" font-family="${FONT}" font-size="26" fill="${dark}" opacity="0.7">ескіз</text>
+  <path d="M 470 400 H 720" stroke="${accent}" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 700 380 L 724 400 L 700 420" stroke="${accent}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="595" y="370" text-anchor="middle" font-family="${FONT}" font-size="22" fill="${dark}" opacity="0.7">2 кола правок</text>
+  <g transform="translate(900 400) scale(1.05)">${bean(dark, paper)}</g>
+  <text x="900" y="610" text-anchor="middle" font-family="${FONT}" font-size="26" fill="${dark}" opacity="0.7">фінал</text>
+  <text x="600" y="760" text-anchor="middle" font-family="${FONT}" font-size="24" fill="${dark}" opacity="0.8">товща лінія для дрібних носіїв · заливка замість контуру · кремовий фон</text>`),
+    // Макет: паперовий стаканчик
+    "case-mock-cup.svg": svg(
+      `
+  <defs><filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="28" stdDeviation="26" flood-opacity="0.25"/></filter></defs>
+  <ellipse cx="600" cy="800" rx="230" ry="26" fill="${dark}" opacity="0.15"/>
+  <g filter="url(#sh)">
+    <path d="M 420 210 L 780 210 L 735 790 Q 600 812 465 790 Z" fill="${light}"/>
+    <path d="M 420 210 L 780 210 L 775 270 L 425 270 Z" fill="${dark}"/>
+    <rect x="400" y="170" width="400" height="48" rx="14" fill="${dark}"/>
+    <rect x="452" y="400" width="296" height="200" fill="${accent}" opacity="0.25"/>
+  </g>
+  <g transform="translate(600 470) scale(0.62)">${bean(dark, light)}</g>
+  <text x="600" y="580" text-anchor="middle" font-family="${FONT}" font-size="40" font-weight="700" fill="${dark}">Зерно</text>`,
+      "#E6DCCB",
+    ),
+    // Макет: вивіска
+    "case-mock-sign.svg": svg(
+      `
+  <rect width="1200" height="900" fill="#D9CFBF"/>
+  ${Array.from({ length: 14 }, (_, i) => `<path d="M0 ${i * 64 + 20} H1200" stroke="#C4B8A5" stroke-width="3"/>`).join("")}
+  <rect x="250" y="210" width="700" height="250" rx="18" fill="${dark}"/>
+  <g transform="translate(420 335) scale(0.75)">${bean(light, dark)}</g>
+  <text x="520" y="335" font-family="${FONT}" font-size="86" font-weight="700" fill="${light}">Зерно</text>
+  <text x="524" y="385" font-family="${FONT}" font-size="28" fill="${light}" opacity="0.75">кава біля дому</text>
+  <path d="M 230 520 H 970 L 930 590 H 270 Z" fill="${accent}"/>
+  ${Array.from({ length: 7 }, (_, i) => `<path d="M ${290 + i * 100} 520 L ${280 + i * 100} 590" stroke="${light}" stroke-width="14" opacity="0.6"/>`).join("")}
+  <rect x="300" y="590" width="600" height="310" fill="#2A1A12" opacity="0.85"/>
+  <rect x="320" y="610" width="270" height="290" fill="#5B4033" opacity="0.6"/>
+  <rect x="610" y="610" width="270" height="290" fill="#5B4033" opacity="0.6"/>`,
+      "#D9CFBF",
+    ),
+    // Макет: Instagram (аватарка й пост)
+    "case-mock-instagram.svg": svg(
+      `
+  <rect x="380" y="60" width="440" height="790" rx="56" fill="#121212"/>
+  <rect x="398" y="78" width="404" height="754" rx="42" fill="#FAFAFA"/>
+  <circle cx="470" cy="190" r="48" fill="${light}" stroke="${accent}" stroke-width="5"/>
+  <g transform="translate(470 190) scale(0.3)">${bean(dark, light)}</g>
+  <text x="540" y="180" font-family="${FONT}" font-size="24" font-weight="700" fill="#111">zerno.coffee</text>
+  <text x="540" y="212" font-family="${FONT}" font-size="18" fill="#555">Кава біля дому</text>
+  ${[0, 1, 2]
+    .map((r) =>
+      [0, 1, 2]
+        .map((c) => {
+          const x = 410 + c * 128;
+          const y = 270 + r * 128;
+          const fills = [dark, light, accent, light, dark, light, accent, dark, light];
+          const f = fills[r * 3 + c];
+          const inner =
+            (r * 3 + c) % 4 === 0
+              ? `<g transform="translate(${x + 62} ${y + 62}) scale(0.32)">${bean(f === dark ? light : dark, f)}</g>`
+              : (r * 3 + c) % 4 === 2
+                ? `<text x="${x + 62}" y="${y + 58}" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="20" fill="${f === dark ? light : dark}"><tspan x="${x + 62}">нова</tspan><tspan x="${x + 62}" dy="24">обсмажка</tspan></text>`
+                : "";
+          return `<rect x="${x}" y="${y}" width="124" height="124" fill="${f}"/>${inner}`;
+        })
+        .join(""),
+    )
+    .join("")}
+  <text x="600" y="700" text-anchor="middle" font-family="${FONT}" font-size="18" fill="#777">аватарка й шаблони постів</text>`,
+      "#EDE6DA",
+    ),
+    // Макет: візитки
+    "case-mock-card.svg": svg(
+      `
+  <defs><filter id="cs" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="22" stdDeviation="20" flood-opacity="0.3"/></filter></defs>
+  <g transform="translate(450 380) rotate(-8)" filter="url(#cs)">
+    <rect x="-260" y="-150" width="520" height="300" rx="14" fill="${dark}"/>
+    <g transform="translate(0 -20) scale(0.55)">${bean(light, dark)}</g>
+    <text x="0" y="100" text-anchor="middle" font-family="${FONT}" font-size="38" font-weight="700" fill="${light}">Зерно</text>
+  </g>
+  <g transform="translate(760 560) rotate(6)" filter="url(#cs)">
+    <rect x="-260" y="-150" width="520" height="300" rx="14" fill="${light}"/>
+    <text x="-210" y="-70" font-family="${FONT}" font-size="32" font-weight="700" fill="${dark}">Зерно</text>
+    <text x="-210" y="-30" font-family="${FONT}" font-size="20" fill="${dark}" opacity="0.7">кава біля дому</text>
+    <text x="-210" y="60" font-family="${FONT}" font-size="20" fill="${dark}">вул. Прикладна, 1</text>
+    <text x="-210" y="92" font-family="${FONT}" font-size="20" fill="${dark}">@zerno.coffee</text>
+    <g transform="translate(170 40) scale(0.4)">${bean(dark, light)}</g>
+  </g>`,
+      "#CDBFA9",
+    ),
+  };
+  for (const [name, content] of Object.entries(files)) {
+    await writeFile(join(dir, name), content);
+  }
+  console.log(`✓ кейс «Зерно» (${Object.keys(files).length} файлів)`);
+}
+
 await icons();
 await portfolioMockups();
+await zernoCase();

@@ -1,4 +1,4 @@
-# Logo.Craft — сайт-візитка студії (BETA v0.1)
+# Logo.Craft — сайт-візитка студії
 
 Багатосторінковий сайт студії Logo.Craft: головна, послуги, портфоліо, про нас, контакти, 404.
 Заявки з форми надходять у Telegram.
@@ -73,27 +73,42 @@ HTML, rate-limit — 3 заявки з одного IP за годину.
 
 Увесь текст лежить у папці [`content/`](content/):
 
-| Файл                                                 | Що там                                                                                            |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| [`content/site.ts`](content/site.ts)                 | Назва, версія (BETA v0.1), прапорці, меню, **соцмережі, email, телефон**, юридичні документи, SEO |
-| [`content/services.ts`](content/services.ts)         | **Пакети й ціни**, окремі послуги, 4 картки послуг, список послуг у формі                         |
-| [`content/home.ts`](content/home.ts)                 | Тексти головної, 6 кроків процесу, **FAQ**                                                        |
-| [`content/portfolio.ts`](content/portfolio.ts)       | Роботи портфоліо, категорії фільтра                                                               |
-| [`content/about.ts`](content/about.ts)               | «Про нас», місія, цінності, **команда**, «Чому ми»                                                |
-| [`content/form.ts`](content/form.ts)                 | Варіанти бюджету й термінів, тексти форми                                                         |
-| [`content/testimonials.ts`](content/testimonials.ts) | Відгуки (зараз порожньо)                                                                          |
+| Файл                                                 | Що там                                                                                               |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| [`content/site.ts`](content/site.ts)                 | Назва, прапорці, меню, **контакти (одне місце для всього сайту)**, дані ФОП, юридичні документи, SEO |
+| [`content/services.ts`](content/services.ts)         | **Пакети й ціни**, окремі послуги, 4 картки послуг, список послуг у формі                            |
+| [`content/home.ts`](content/home.ts)                 | Тексти головної, 6 кроків процесу, **FAQ**                                                           |
+| [`content/portfolio.ts`](content/portfolio.ts)       | Роботи портфоліо, категорії фільтра                                                                  |
+| [`content/about.ts`](content/about.ts)               | «Про нас», місія, цінності, **команда**, «Чому ми»                                                   |
+| [`content/form.ts`](content/form.ts)                 | Варіанти бюджету й термінів, тексти форми                                                            |
+| [`content/testimonials.ts`](content/testimonials.ts) | Відгуки (зараз порожньо)                                                                             |
 
-### Що потрібно заповнити (пошук по проєкту: `TODO`)
+### Що потрібно заповнити: `npm run placeholders`
 
-- [ ] Telegram, Instagram (посилання й @нік), email, телефон — `content/site.ts`
-- [ ] Посилання на «Публічну оферту», «Політику конфіденційності», «Умови використання» — `content/site.ts → legalLinks` (зараз `#`)
-- [ ] Точні терміни й формати пакетів, ціни окремих послуг (зараз «від 300 грн») — `content/services.ts`
-- [ ] Способи оплати у FAQ — `content/home.ts`
-- [ ] Фото команди — `public/team/denys.jpg`, `alona.jpg`, `inna.jpg` (вимоги: [`public/team/README.md`](public/team/README.md))
-- [ ] Опис команди — `content/about.ts`
-- [ ] Скани ескізів для головної — `public/sketches/sketch-1.jpg` … `sketch-4.jpg` (підписи: `content/home.ts → heroSketches`)
-- [ ] Робочі години — `content/site.ts → contacts.workingHours`
-- [ ] Домен — `NEXT_PUBLIC_SITE_URL`
+Дані, яких ще немає, записані як `fill("…")` або `[ЗАПОВНИТИ: …]` (рішення — `decide("…")` /
+`[ВИРІШИТИ: …]`). Команда `npm run placeholders` виводить їх усі з номерами рядків.
+
+Поки значення не заповнене, сайт його **не показує**: кнопки Telegram та Instagram ховаються,
+замість ціни пишеться «ціну назвемо після брифу», замість терміну — «уточнимо на брифі»,
+питання FAQ без відповіді не виводиться. Виняток — юридичні сторінки (`/offer`, `/privacy`,
+`/terms`): там плейсхолдери видно навмисно, і вгорі стоїть позначка «Чернетка».
+
+Головне:
+
+- [ ] Нік у Telegram та Instagram, email, робочі години — `content/site.ts`
+      (вписуйте нік без `@`: `const telegramUsername = "logocraft_ua";`)
+- [ ] Дані ФОП для юридичних сторінок — `content/site.ts → legalEntity`; тексти сторінок
+      перевірте з юристом (`app/offer`, `app/privacy`, `app/terms`)
+- [ ] Ціна й термін сайту-візитки, ціна анімованого логотипа, доплата за терміновість,
+      термін кожного пакета — `content/services.ts`
+- [ ] Гарантія («ще одне коло концептів») — вирішити, `content/services.ts → guarantee`
+- [ ] Способи оплати, відповідь про торговельну марку — `content/home.ts`
+- [ ] Фото команди — `public/team/denys.jpg`, `alona.jpg`, `inna.jpg`
+      (вимоги: [`public/team/README.md`](public/team/README.md)) і по одному реченню від кожного —
+      `content/about.ts → team[].says`
+- [ ] Скани ескізів для головної — `public/sketches/sketch-1.jpg` … `sketch-4.jpg`
+- [ ] Скільки днів зайняв концепт «Зерно» — `content/portfolio.ts`
+- [ ] Власний домен — див. «Власний домен на GitHub Pages» нижче
 
 ### Прапорці (`content/site.ts → features`)
 
@@ -177,11 +192,28 @@ HTML, rate-limit — 3 заявки з одного IP за годину.
 
 Обмеження Pages: це статичний хостинг без сервера.
 
-- API заявок (`app/api`) у збірку не потрапляє. Форма замість відправки **копіює заявку й відкриває
-  Telegram**, а клієнт вставляє її в чат. Щоб заявки самі приходили в бот, потрібен Vercel.
+- API заявок (`app/api`) у збірку не потрапляє. Форма замість відправки **відкриває Telegram
+  з готовим текстом заявки** (`t.me/<нік>?text=…`) і копіює його в буфер. Клієнт натискає
+  «Надіслати». Якщо Telegram немає, є запасне посилання на email (коли email заповнено).
+  Щоб заявки самі приходили в бот, потрібен Vercel.
 - Немає оптимізації зображень, заголовків безпеки й rate-limit.
 - Збірку для Pages готує [`scripts/prepare-pages.mjs`](scripts/prepare-pages.mjs) (тільки в CI).
   Режим вмикається змінними `GITHUB_PAGES`, `NEXT_PUBLIC_STATIC_EXPORT`, `NEXT_PUBLIC_BASE_PATH`.
+
+### Власний домен на GitHub Pages
+
+1. Купіть домен і в DNS додайте записи для GitHub Pages
+   ([інструкція GitHub](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site)):
+   для кореня — 4 записи `A` на `185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
+   `185.199.111.153`; для `www` — `CNAME` на `<користувач>.github.io`.
+2. У репозиторії: **Settings → Secrets and variables → Actions → Variables → New variable**:
+   `CUSTOM_DOMAIN` = ваш домен без `https://` (напр. `logocraft.com.ua`).
+3. Зробіть push у `main` (або запустіть workflow вручну). Збірка сама:
+   - прибере префікс `/<репозиторій>` з адрес;
+   - підставить `https://<домен>` у canonical, `og:url`, sitemap і JSON-LD (одна змінна
+     `NEXT_PUBLIC_SITE_URL`, див. [`lib/site-url.ts`](lib/site-url.ts));
+   - додасть файл `CNAME`.
+4. **Settings → Pages → Custom domain** — впишіть той самий домен і ввімкніть **Enforce HTTPS**.
 
 ---
 
@@ -198,6 +230,7 @@ components/
   sections/             секції сторінок (Hero, Services, Process, Pricing, Faq…)
   ui/                   кнопки, картки, бейджі, модалка, акордеон, іконки, логотип
   form/                 форма заявки, контекст модалки, кнопка «Замовити»
+  legal/                каркас юридичних сторінок
   portfolio/            картка й сітка з фільтром
 content/                ВЕСЬ контент сайту
 lib/                    zod-схема, rate-limit, Telegram, утиліти

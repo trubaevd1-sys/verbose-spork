@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { mainNav, siteConfig } from "@/content/site";
 import { OrderButton } from "@/components/form/OrderButton";
-import { BetaBadge } from "@/components/ui/BetaBadge";
 import { Icon } from "@/components/ui/Icon";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { SocialButtons } from "@/components/ui/SocialLinks";
@@ -60,10 +59,7 @@ export function Header() {
         )}
       >
         <div className="container-site flex h-[var(--header-h)] items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <Wordmark onClick={close} />
-            <BetaBadge className="hidden xs:inline-flex" />
-          </div>
+          <Wordmark onClick={close} />
 
           <nav aria-label="Головне меню" className="hidden lg:block">
             <ul className="flex items-center gap-1">
@@ -166,7 +162,6 @@ export function Header() {
                   Замовити
                 </OrderButton>
                 <SocialButtons className="[&>a]:flex-1" />
-                <BetaBadge className="self-start" />
               </div>
             </div>
           </m.div>

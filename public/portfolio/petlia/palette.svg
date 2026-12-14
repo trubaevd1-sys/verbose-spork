@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
   <rect x="0" y="0" width="400" height="900" fill="#7A2E3A"/>
-  <text x="40" y="840" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#FFF4EC">#7A2E3A</text>
-  <text x="40" y="800" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#FFF4EC" opacity="0.7">Основний</text>
+  <text x="40" y="840" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#FFF4EC">#7A2E3A</text>
+  <text x="40" y="800" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#FFF4EC" opacity="0.7">Основний</text>
   <rect x="400" y="0" width="400" height="900" fill="#E8A0A8"/>
-  <text x="440" y="840" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#7A2E3A">#E8A0A8</text>
-  <text x="440" y="800" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#7A2E3A" opacity="0.7">Акцент</text>
+  <text x="440" y="840" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#7A2E3A">#E8A0A8</text>
+  <text x="440" y="800" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#7A2E3A" opacity="0.7">Акцент</text>
   <rect x="800" y="0" width="400" height="900" fill="#FFF4EC"/>
-  <text x="840" y="840" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#7A2E3A">#FFF4EC</text>
-  <text x="840" y="800" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#7A2E3A" opacity="0.7">Фон</text>
+  <text x="840" y="840" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#7A2E3A">#FFF4EC</text>
+  <text x="840" y="800" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#7A2E3A" opacity="0.7">Фон</text>
   <g transform="translate(200 200) scale(0.55)">
     <path d="M-90 40 C -90 -60 0 -60 0 0 C 0 60 90 60 90 -40 C 90 -100 10 -100 0 0 C -10 100 -90 100 -90 40 Z" stroke="#FFF4EC" stroke-width="16" fill="none" stroke-linejoin="round"/></g>
-  <text x="40" y="70" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="22" fill="#FFF4EC" opacity="0.8">Петля — палітра</text>
-  <text x="1170" y="872" text-anchor="end" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#7A2E3A" opacity="0.45" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
+  <text x="40" y="70" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="22" fill="#FFF4EC" opacity="0.8">Петля — палітра</text>
+  <text x="1170" y="872" text-anchor="end" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#7A2E3A" opacity="0.45" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
 </svg>

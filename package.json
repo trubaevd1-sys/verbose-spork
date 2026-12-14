@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "gen:assets": "node scripts/generate-assets.mjs"
+    "gen:assets": "node scripts/generate-assets.mjs",
+    "placeholders": "node scripts/list-placeholders.mjs"
   },
   "dependencies": {
     "framer-motion": "^15.0.2",

@@ -22,6 +22,18 @@ export function Process() {
               <p className="mt-2 text-sm leading-relaxed text-muted md:text-base">
                 {step.description}
               </p>
+              {step.details && (
+                <ul className="mt-3 space-y-1.5 text-sm text-muted md:text-base">
+                  {step.details.map((d) => (
+                    <li key={d} className="flex gap-2">
+                      <span aria-hidden="true" className="text-violet-soft">
+                        —
+                      </span>
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </li>
         ))}

@@ -28,8 +28,11 @@ jobs:
     env:
       GITHUB_PAGES: "true"
       NEXT_PUBLIC_STATIC_EXPORT: "true"
-      NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
-      NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+      # Власний домен: Settings → Secrets and variables → Actions → Variables → CUSTOM_DOMAIN
+      # (напр. logocraft.com.ua). Якщо задано, сайт збирається для кореня домену й отримує файл CNAME.
+      CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
+      NEXT_PUBLIC_BASE_PATH: ${{ vars.CUSTOM_DOMAIN == '' && format('/{0}', github.event.repository.name) || '' }}
+      NEXT_PUBLIC_SITE_URL: ${{ vars.CUSTOM_DOMAIN != '' && format('https://{0}', vars.CUSTOM_DOMAIN) || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
       # Аналітика (необов'язково): Settings → Secrets and variables → Actions → Variables
       NEXT_PUBLIC_PLAUSIBLE_DOMAIN: ${{ vars.NEXT_PUBLIC_PLAUSIBLE_DOMAIN }}
       NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
@@ -51,6 +54,11 @@ jobs:
 
       # Вимикає обробку Jekyll (інакше папка _next не публікується)
       - run: touch out/.nojekyll
+
+      # Файл CNAME для власного домену (лише якщо задано CUSTOM_DOMAIN)
+      - name: Add CNAME
+        if: ${{ vars.CUSTOM_DOMAIN != '' }}
+        run: echo "$CUSTOM_DOMAIN" > out/CNAME
 
       - uses: actions/upload-pages-artifact@v3
         with:

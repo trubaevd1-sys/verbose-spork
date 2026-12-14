@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#F3EFE6"/>
+  <g stroke="#3B2418" opacity="0.06"><path d="M0 0 H1200"/><path d="M0 32 H1200"/><path d="M0 64 H1200"/><path d="M0 96 H1200"/><path d="M0 128 H1200"/><path d="M0 160 H1200"/><path d="M0 192 H1200"/><path d="M0 224 H1200"/><path d="M0 256 H1200"/><path d="M0 288 H1200"/><path d="M0 320 H1200"/><path d="M0 352 H1200"/><path d="M0 384 H1200"/><path d="M0 416 H1200"/><path d="M0 448 H1200"/><path d="M0 480 H1200"/><path d="M0 512 H1200"/><path d="M0 544 H1200"/><path d="M0 576 H1200"/><path d="M0 608 H1200"/><path d="M0 640 H1200"/><path d="M0 672 H1200"/><path d="M0 704 H1200"/><path d="M0 736 H1200"/><path d="M0 768 H1200"/><path d="M0 800 H1200"/><path d="M0 832 H1200"/><path d="M0 864 H1200"/><path d="M0 896 H1200"/><path d="M0 928 H1200"/></g>
+  <g transform="translate(600 470) scale(1.4)">
+    <path d="M -110 -20 L 0 -120 L 110 -20" stroke="#3B2418" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path d="M -110 -20 L 0 -120 L 110 -20" transform="translate(3 -2)" stroke="#3B2418" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.35"/>
+    <path d="M -80 -20 L -70 110 C -66 130 66 130 70 110 L 80 -20 Z" stroke="#3B2418" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path d="M -80 -20 L -70 110 C -66 130 66 130 70 110 L 80 -20 Z" transform="translate(3 -2)" stroke="#3B2418" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.35"/>
+    <path d="M 80 10 C 130 10 130 80 74 80" stroke="#3B2418" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path d="M 80 10 C 130 10 130 80 74 80" transform="translate(3 -2)" stroke="#3B2418" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.35"/>
+    <path d="M -20 -60 C -30 -80 -10 -90 -20 -110 M 20 -60 C 10 -80 30 -90 20 -110" stroke="#3B2418" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path d="M -20 -60 C -30 -80 -10 -90 -20 -110 M 20 -60 C 10 -80 30 -90 20 -110" transform="translate(3 -2)" stroke="#3B2418" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.35"/>
+  </g>
+  <text x="80" y="110" font-family="Piazzolla, Georgia, 'Times New Roman', serif" font-style="italic" font-size="48" fill="#3B2418">Б. Чашка-будиночок</text>
+  <text x="1170" y="872" text-anchor="end" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#3B2418" opacity="0.4" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
+</svg>

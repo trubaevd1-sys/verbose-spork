@@ -12,14 +12,14 @@
     <rect x="-260" y="-160" width="520" height="320" rx="22" fill="#E8A0A8"/>
     <g transform="translate(-150 0) scale(0.6)">
     <path d="M-90 40 C -90 -60 0 -60 0 0 C 0 60 90 60 90 -40 C 90 -100 10 -100 0 0 C -10 100 -90 100 -90 40 Z" stroke="#FFF4EC" stroke-width="16" fill="none" stroke-linejoin="round"/></g>
-    <text x="-50" y="-10" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="34" font-weight="700" fill="#FFF4EC">Петля</text>
-    <text x="-50" y="30" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#FFF4EC" opacity="0.8">в'язані речі</text>
+    <text x="-50" y="-10" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="34" font-weight="700" fill="#FFF4EC">Петля</text>
+    <text x="-50" y="30" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#FFF4EC" opacity="0.8">в'язані речі</text>
   </g>
   <g transform="translate(400 410) rotate(-7)" filter="url(#s)">
     <rect x="-260" y="-160" width="520" height="320" rx="22" fill="#FFF4EC"/>
     <g transform="translate(0 -25) scale(0.7)">
     <path d="M-90 40 C -90 -60 0 -60 0 0 C 0 60 90 60 90 -40 C 90 -100 10 -100 0 0 C -10 100 -90 100 -90 40 Z" stroke="#7A2E3A" stroke-width="16" fill="none" stroke-linejoin="round"/></g>
-    <text x="0" y="125" text-anchor="middle" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="36" font-weight="700" fill="#7A2E3A">Петля</text>
+    <text x="0" y="125" text-anchor="middle" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="36" font-weight="700" fill="#7A2E3A">Петля</text>
   </g>
-  <text x="1170" y="872" text-anchor="end" font-family="Unbounded, Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#FFF4EC" opacity="0.45" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
+  <text x="1170" y="872" text-anchor="end" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#FFF4EC" opacity="0.45" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
 </svg>
