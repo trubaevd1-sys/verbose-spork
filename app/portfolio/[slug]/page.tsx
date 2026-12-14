@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import {
   getCategoryLabel,
   getPortfolioItem,
+  lifeImages,
   portfolio,
   type CaseStory,
   type PortfolioImage,
@@ -17,6 +18,7 @@ import { OrderButton } from "@/components/form/OrderButton";
 import { ConceptBadge } from "@/components/ui/Badge";
 import { LinkButton } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { MockupGallery } from "@/components/portfolio/MockupGallery";
 import { PortfolioCard } from "@/components/portfolio/PortfolioCard";
 import { Watermark } from "@/components/ui/Watermark";
 
@@ -31,7 +33,7 @@ export async function generateMetadata({
   const item = getPortfolioItem(slug);
   if (!item) return { title: "Роботу не знайдено" };
   return pageMetadata({
-    title: `${item.title} — ${item.isConcept ? "концепт" : "кейс"}`,
+    title: `${item.isConcept ? "Концепт" : "Кейс"} «${item.title}»: ${item.industry.toLowerCase()}`,
     description: `${item.short}. ${item.task}`,
     path: `/portfolio/${item.slug}`,
   });
@@ -133,8 +135,16 @@ export default async function PortfolioItemPage({ params }: PageProps<"/portfoli
       {item.sketches && item.sketches.length > 0 && (
         <CaseSection title="Ескізи" images={item.sketches} />
       )}
-      {item.inLife && item.inLife.length > 0 && (
-        <CaseSection title="Логотип у житті" images={item.inLife} />
+      {!item.story && (
+        <MockupGallery
+          title="Логотип у житті"
+          lead={
+            item.isConcept
+              ? "Макети: так знак виглядатиме на стаканчику, вивісці, візитці й у сторіс."
+              : undefined
+          }
+          images={lifeImages(item)}
+        />
       )}
 
       <section className="container-site mt-20">
@@ -294,7 +304,11 @@ function CaseStoryView({ item, story }: { item: PortfolioItem; story: CaseStory 
         </div>
       </section>
 
-      <CaseSection title="Фінал на макетах" images={story.mockups} />
+      <MockupGallery
+        title="Фінал на макетах"
+        lead="Так знак виглядатиме на стаканчику, вивісці, в Instagram і на візитках."
+        images={story.mockups}
+      />
     </>
   );
 }

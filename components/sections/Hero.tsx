@@ -1,4 +1,6 @@
 import { hero } from "@/content/home";
+import { isFilled } from "@/content/placeholders";
+import { guarantee } from "@/content/services";
 import { OrderButton } from "@/components/form/OrderButton";
 import { LinkButton } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -36,6 +38,7 @@ export function Hero() {
               {hero.secondaryCta}
             </LinkButton>
           </div>
+          {isFilled(guarantee) && <p className="mt-5 text-sm text-muted">{guarantee}</p>}
         </div>
 
         <HeroSketches className="mx-auto w-full max-w-[30rem] px-2 pb-6" />

@@ -1,4 +1,4 @@
-import { contacts, siteConfig } from "@/content/site";
+import { contacts, profiles, siteConfig } from "@/content/site";
 import { siteUrl } from "@/lib/site-url";
 
 /**
@@ -6,7 +6,11 @@ import { siteUrl } from "@/lib/site-url";
  * незаповнені контакти (плейсхолдери) у розмітку не потрапляють.
  */
 export function OrganizationJsonLd() {
-  const sameAs = [contacts.telegram.url, contacts.instagram.url].filter(Boolean);
+  const sameAs = [
+    contacts.telegram.url,
+    contacts.instagram.url,
+    ...profiles.map((p) => p.url),
+  ].filter(Boolean);
 
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",

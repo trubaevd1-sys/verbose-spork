@@ -2,6 +2,7 @@
  * Генерує статичні ассети:
  *  — PNG-іконки для manifest (public/icons/*)
  *  — SVG-мокапи концептів портфоліо (public/portfolio/<slug>/{cover,mark,palette}.svg)
+ *  — «примірку» кожного концепту: стаканчик, вивіска, візитка, сторіс (public/portfolio/<slug>/mock-*.svg)
  *  — сторінку-кейс концепту «Зерно»: напрями, обраний варіант, макети (public/portfolio/zerno/case-*.svg)
  *
  * Запуск: npm run gen:assets
@@ -135,6 +136,86 @@ function palette({ slug, title, palette: colors }) {
 </svg>`;
 }
 
+/**
+ * «Примірка»: знак на стаканчику, вивісці, візитці й у сторіс.
+ * Файли: public/portfolio/<slug>/mock-{cup,sign,card,story}.svg
+ */
+function lifeMockups({ slug, title, industry, palette: [dark, accent, light] }) {
+  const sub = industry.charAt(0).toLowerCase() + industry.slice(1);
+  const long = title.length > 8;
+  const wrap = (body, bg) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="${bg}"/>
+  ${body}
+  <text x="1170" y="872" text-anchor="end" font-family="${FONT}" font-size="20" fill="#000" opacity="0.35" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
+</svg>`;
+  const m = (color, bg, x, y, scale) =>
+    `<g transform="translate(${x} ${y}) scale(${scale})">${markSvg(slug, color, bg)}</g>`;
+  const shadow = (id, dy = 26) =>
+    `<filter id="${id}" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="${dy}" stdDeviation="24" flood-opacity="0.28"/></filter>`;
+  return {
+    "mock-cup.svg": wrap(
+      `<defs>${shadow("sh")}</defs>
+  <ellipse cx="600" cy="800" rx="230" ry="26" fill="#000" opacity="0.12"/>
+  <g filter="url(#sh)">
+    <path d="M 420 210 L 780 210 L 735 790 Q 600 812 465 790 Z" fill="${light}"/>
+    <path d="M 420 210 L 780 210 L 775 270 L 425 270 Z" fill="${dark}"/>
+    <rect x="400" y="170" width="400" height="48" rx="14" fill="${dark}"/>
+  </g>
+  ${m(dark, light, 600, 470, 0.62)}
+  <text x="600" y="600" text-anchor="middle" font-family="${FONT}" font-size="${long ? 30 : 40}" font-weight="700" fill="${dark}">${title}</text>`,
+      "#E7E2DA",
+    ),
+    "mock-sign.svg": wrap(
+      `<rect width="1200" height="900" fill="#D9D3C8"/>
+  ${Array.from({ length: 14 }, (_, i) => `<path d="M0 ${i * 64 + 20} H1200" stroke="#C6BFB2" stroke-width="3"/>`).join("")}
+  <rect x="230" y="210" width="740" height="250" rx="18" fill="${dark}"/>
+  ${m(light, dark, 390, 335, 0.72)}
+  <text x="500" y="335" font-family="${FONT}" font-size="${long ? 52 : 78}" font-weight="700" fill="${light}">${title}</text>
+  <text x="504" y="385" font-family="${FONT}" font-size="28" fill="${light}" opacity="0.75">${sub}</text>
+  <path d="M 210 520 H 990 L 950 590 H 250 Z" fill="${accent}"/>
+  <rect x="300" y="590" width="600" height="310" fill="#2B2723" opacity="0.85"/>
+  <rect x="320" y="610" width="270" height="290" fill="#55504A" opacity="0.6"/>
+  <rect x="610" y="610" width="270" height="290" fill="#55504A" opacity="0.6"/>`,
+      "#D9D3C8",
+    ),
+    "mock-card.svg": wrap(
+      `<defs>${shadow("cs", 22)}</defs>
+  <g transform="translate(450 380) rotate(-8)" filter="url(#cs)">
+    <rect x="-260" y="-150" width="520" height="300" rx="14" fill="${dark}"/>
+    ${m(light, dark, 0, -20, 0.55)}
+    <text x="0" y="105" text-anchor="middle" font-family="${FONT}" font-size="${long ? 28 : 38}" font-weight="700" fill="${light}">${title}</text>
+  </g>
+  <g transform="translate(760 560) rotate(6)" filter="url(#cs)">
+    <rect x="-260" y="-150" width="520" height="300" rx="14" fill="${light}"/>
+    <text x="-210" y="-70" font-family="${FONT}" font-size="32" font-weight="700" fill="${dark}">${title}</text>
+    <text x="-210" y="-30" font-family="${FONT}" font-size="20" fill="${dark}" opacity="0.7">${sub}</text>
+    <rect x="-210" y="40" width="200" height="12" rx="6" fill="${dark}" opacity="0.25"/>
+    <rect x="-210" y="72" width="150" height="12" rx="6" fill="${dark}" opacity="0.25"/>
+    ${m(dark, light, 170, 40, 0.4)}
+  </g>`,
+      "#CFC8BC",
+    ),
+    "mock-story.svg": wrap(
+      `<defs>${shadow("ps", 24)}</defs>
+  <g filter="url(#ps)">
+    <rect x="430" y="40" width="340" height="820" rx="52" fill="#111"/>
+  </g>
+  <rect x="446" y="56" width="308" height="788" rx="40" fill="${dark}"/>
+  ${[0, 1, 2].map((i) => `<rect x="${466 + i * 92}" y="78" width="84" height="5" rx="2.5" fill="${light}" opacity="${i === 0 ? 0.95 : 0.35}"/>`).join("")}
+  <circle cx="486" cy="118" r="20" fill="${light}"/>
+  ${m(dark, light, 486, 118, 0.14)}
+  <text x="516" y="124" font-family="${FONT}" font-size="18" font-weight="700" fill="${light}">${title}</text>
+  <circle cx="600" cy="420" r="150" fill="${accent}" opacity="0.35"/>
+  ${m(light, dark, 600, 420, 0.9)}
+  <text x="600" y="660" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="40" fill="${light}">${title}</text>
+  <text x="600" y="702" text-anchor="middle" font-family="${FONT}" font-size="20" fill="${light}" opacity="0.75">${sub}</text>
+  <rect x="490" y="770" width="220" height="44" rx="22" fill="none" stroke="${light}" stroke-opacity="0.6" stroke-width="2"/>`,
+      "#E9E4DC",
+    ),
+  };
+}
+
 async function portfolioMockups() {
   // Дані дублюються з content/portfolio.ts навмисно, щоб скрипт працював без TS-компіляції
   const items = [
@@ -193,6 +274,9 @@ async function portfolioMockups() {
     await writeFile(join(dir, "cover.svg"), cover(item));
     await writeFile(join(dir, "mark.svg"), mark(item));
     await writeFile(join(dir, "palette.svg"), palette(item));
+    for (const [name, content] of Object.entries(lifeMockups(item))) {
+      await writeFile(join(dir, name), content);
+    }
   }
   console.log(`✓ portfolio (${items.length} концептів)`);
 }

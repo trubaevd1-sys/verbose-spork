@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#CFC8BC"/>
+  <defs><filter id="cs" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="24" flood-opacity="0.28"/></filter></defs>
+  <g transform="translate(450 380) rotate(-8)" filter="url(#cs)">
+    <rect x="-260" y="-150" width="520" height="300" rx="14" fill="#1F4D3A"/>
+    <g transform="translate(0 -20) scale(0.55)">
+    <ellipse cx="0" cy="-48" rx="26" ry="48" transform="rotate(0)" stroke="#FDF3F5" stroke-width="10" fill="none"/><ellipse cx="0" cy="-48" rx="26" ry="48" transform="rotate(72)" stroke="#FDF3F5" stroke-width="10" fill="none"/><ellipse cx="0" cy="-48" rx="26" ry="48" transform="rotate(144)" stroke="#FDF3F5" stroke-width="10" fill="none"/><ellipse cx="0" cy="-48" rx="26" ry="48" transform="rotate(216)" stroke="#FDF3F5" stroke-width="10" fill="none"/><ellipse cx="0" cy="-48" rx="26" ry="48" transform="rotate(288)" stroke="#FDF3F5" stroke-width="10" fill="none"/>
+    <circle r="16" fill="#FDF3F5"/></g>
+    <text x="0" y="105" text-anchor="middle" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="38" font-weight="700" fill="#FDF3F5">Квітень</text>
+  </g>
+  <g transform="translate(760 560) rotate(6)" filter="url(#cs)">
+    <rect x="-260" y="-150" width="520" height="300" rx="14" fill="#FDF3F5"/>
+    <text x="-210" y="-70" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="32" font-weight="700" fill="#1F4D3A">Квітень</text>
+    <text x="-210" y="-30" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#1F4D3A" opacity="0.7">квіткова крамниця</text>
+    <rect x="-210" y="40" width="200" height="12" rx="6" fill="#1F4D3A" opacity="0.25"/>
+    <rect x="-210" y="72" width="150" height="12" rx="6" fill="#1F4D3A" opacity="0.25"/>
+    <g transform="translate(170 40) scale(0.4)">
+    <ellipse cx="0" cy="-48" rx="26" ry="48" transform="rotate(0)" stroke="#1F4D3A" stroke-width="10" fill="none"/><ellipse cx="0" cy="-48" rx="26" ry="48" transform="rotate(72)" stroke="#1F4D3A" stroke-width="10" fill="none"/><ellipse cx="0" cy="-48" rx="26" ry="48" transform="rotate(144)" stroke="#1F4D3A" stroke-width="10" fill="none"/><ellipse cx="0" cy="-48" rx="26" ry="48" transform="rotate(216)" stroke="#1F4D3A" stroke-width="10" fill="none"/><ellipse cx="0" cy="-48" rx="26" ry="48" transform="rotate(288)" stroke="#1F4D3A" stroke-width="10" fill="none"/>
+    <circle r="16" fill="#1F4D3A"/></g>
+  </g>
+  <text x="1170" y="872" text-anchor="end" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#000" opacity="0.35" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
+</svg>

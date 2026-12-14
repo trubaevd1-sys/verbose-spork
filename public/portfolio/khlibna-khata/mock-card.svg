@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#CFC8BC"/>
+  <defs><filter id="cs" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="24" flood-opacity="0.28"/></filter></defs>
+  <g transform="translate(450 380) rotate(-8)" filter="url(#cs)">
+    <rect x="-260" y="-150" width="520" height="300" rx="14" fill="#5A3A12"/>
+    <g transform="translate(0 -20) scale(0.55)">
+    <path d="M-100 10 L 0 -80 L 100 10" stroke="#FBF1DE" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 95 L 0 -30" stroke="#FBF1DE" stroke-width="10" stroke-linecap="round"/>
+    <ellipse cx="-18" cy="-10" rx="11" ry="22" transform="rotate(-35 -18 -10)" fill="#FBF1DE"/><ellipse cx="18" cy="-10" rx="11" ry="22" transform="rotate(35 18 -10)" fill="#FBF1DE"/><ellipse cx="-18" cy="20" rx="11" ry="22" transform="rotate(-35 -18 20)" fill="#FBF1DE"/><ellipse cx="18" cy="20" rx="11" ry="22" transform="rotate(35 18 20)" fill="#FBF1DE"/><ellipse cx="-18" cy="50" rx="11" ry="22" transform="rotate(-35 -18 50)" fill="#FBF1DE"/><ellipse cx="18" cy="50" rx="11" ry="22" transform="rotate(35 18 50)" fill="#FBF1DE"/></g>
+    <text x="0" y="105" text-anchor="middle" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700" fill="#FBF1DE">Хлібна хата</text>
+  </g>
+  <g transform="translate(760 560) rotate(6)" filter="url(#cs)">
+    <rect x="-260" y="-150" width="520" height="300" rx="14" fill="#FBF1DE"/>
+    <text x="-210" y="-70" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="32" font-weight="700" fill="#5A3A12">Хлібна хата</text>
+    <text x="-210" y="-30" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#5A3A12" opacity="0.7">пекарня</text>
+    <rect x="-210" y="40" width="200" height="12" rx="6" fill="#5A3A12" opacity="0.25"/>
+    <rect x="-210" y="72" width="150" height="12" rx="6" fill="#5A3A12" opacity="0.25"/>
+    <g transform="translate(170 40) scale(0.4)">
+    <path d="M-100 10 L 0 -80 L 100 10" stroke="#5A3A12" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 95 L 0 -30" stroke="#5A3A12" stroke-width="10" stroke-linecap="round"/>
+    <ellipse cx="-18" cy="-10" rx="11" ry="22" transform="rotate(-35 -18 -10)" fill="#5A3A12"/><ellipse cx="18" cy="-10" rx="11" ry="22" transform="rotate(35 18 -10)" fill="#5A3A12"/><ellipse cx="-18" cy="20" rx="11" ry="22" transform="rotate(-35 -18 20)" fill="#5A3A12"/><ellipse cx="18" cy="20" rx="11" ry="22" transform="rotate(35 18 20)" fill="#5A3A12"/><ellipse cx="-18" cy="50" rx="11" ry="22" transform="rotate(-35 -18 50)" fill="#5A3A12"/><ellipse cx="18" cy="50" rx="11" ry="22" transform="rotate(35 18 50)" fill="#5A3A12"/></g>
+  </g>
+  <text x="1170" y="872" text-anchor="end" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#000" opacity="0.35" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
+</svg>

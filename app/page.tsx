@@ -4,6 +4,8 @@ import { pageMetadata } from "@/lib/metadata";
 import { CtaSection } from "@/components/sections/CtaSection";
 import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
+import { HumanMade } from "@/components/sections/HumanMade";
+import { MiniAudit } from "@/components/sections/MiniAudit";
 import { PortfolioPreview } from "@/components/sections/PortfolioPreview";
 import { Pricing } from "@/components/sections/Pricing";
 import { Process } from "@/components/sections/Process";
@@ -23,12 +25,14 @@ export default function HomePage() {
     <>
       <Hero />
       <Services />
+      <HumanMade />
       <Process />
       <PortfolioPreview />
       <Quote />
       <Pricing />
       <Testimonials />
       <Faq />
+      <MiniAudit />
       <CtaSection />
     </>
   );

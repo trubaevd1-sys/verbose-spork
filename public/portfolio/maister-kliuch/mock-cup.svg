@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#E7E2DA"/>
+  <defs><filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="26" stdDeviation="24" flood-opacity="0.28"/></filter></defs>
+  <ellipse cx="600" cy="800" rx="230" ry="26" fill="#000" opacity="0.12"/>
+  <g filter="url(#sh)">
+    <path d="M 420 210 L 780 210 L 735 790 Q 600 812 465 790 Z" fill="#EAF2FF"/>
+    <path d="M 420 210 L 780 210 L 775 270 L 425 270 Z" fill="#0F2A4A"/>
+    <rect x="400" y="170" width="400" height="48" rx="14" fill="#0F2A4A"/>
+  </g>
+  <g transform="translate(600 470) scale(0.62)">
+    <circle cx="0" cy="-55" r="42" stroke="#0F2A4A" stroke-width="16" fill="none"/>
+    <path d="M0 -13 L 0 95 M0 45 L 30 45 M0 75 L 24 75" stroke="#0F2A4A" stroke-width="16" stroke-linecap="round"/>
+    <path d="M-70 95 L -70 10 L -35 50" stroke="#0F2A4A" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/></g>
+  <text x="600" y="600" text-anchor="middle" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#0F2A4A">Майстер Ключ</text>
+  <text x="1170" y="872" text-anchor="end" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#000" opacity="0.35" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
+</svg>

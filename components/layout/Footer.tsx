@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { contacts, legalLinks, mainNav, siteConfig } from "@/content/site";
+import { landings } from "@/content/landings";
+import { contacts, legalLinks, mainNav, profiles, siteConfig } from "@/content/site";
 import { SocialIcons } from "@/components/ui/SocialLinks";
 import { Wordmark } from "@/components/ui/Wordmark";
 
@@ -14,6 +15,20 @@ export function Footer() {
             малого бізнесу.
           </p>
           <SocialIcons className="mt-6" />
+          <p className="mt-6 text-sm text-muted">
+            Логотип для{" "}
+            {landings.map((l, i) => (
+              <span key={l.path}>
+                {i > 0 && (i === landings.length - 1 ? " і " : ", ")}
+                <Link
+                  href={l.path}
+                  className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg"
+                >
+                  {l.navLabel}
+                </Link>
+              </span>
+            ))}
+          </p>
         </div>
 
         <nav aria-label="Навігація у футері">
@@ -69,6 +84,18 @@ export function Footer() {
                 </a>
               </li>
             )}
+            {profiles.map((p) => (
+              <li key={p.label}>
+                <a
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center hover:text-fg md:min-h-9"
+                >
+                  {p.label}
+                </a>
+              </li>
+            ))}
             {contacts.workingHours && <li className="pt-2">{contacts.workingHours}</li>}
             <li className="pt-2">
               <Link

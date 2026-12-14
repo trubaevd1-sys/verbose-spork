@@ -81,6 +81,7 @@ HTML, rate-limit — 3 заявки з одного IP за годину.
 | [`content/portfolio.ts`](content/portfolio.ts)       | Роботи портфоліо, категорії фільтра                                                                  |
 | [`content/about.ts`](content/about.ts)               | «Про нас», місія, цінності, **команда**, «Чому ми»                                                   |
 | [`content/form.ts`](content/form.ts)                 | Варіанти бюджету й термінів, тексти форми                                                            |
+| [`content/landings.ts`](content/landings.ts)         | Лендинги `/logo-dlia-kaviarni`, `/logo-dlia-salonu`, `/logo-dlia-fop`                                |
 | [`content/testimonials.ts`](content/testimonials.ts) | Відгуки (зараз порожньо)                                                                             |
 
 ### Що потрібно заповнити: `npm run placeholders`
@@ -122,11 +123,16 @@ HTML, rate-limit — 3 заявки з одного IP за годину.
 
 ### Як додати реальний кейс
 
-1. Отримайте згоду клієнта на публікацію.
-2. Створіть папку `public/portfolio/<slug>/` (slug — латиницею, напр. `kavarnia-ranok`) і покладіть туди:
-   - `cover.jpg` — головне зображення (бажано 1200×900);
-   - за бажанням: `before.jpg` (що було до), `sketch-1.jpg`… (ескізи), `life-1.jpg`… (вивіска, упаковка, Instagram).
-3. Додайте об'єкт у масив у [`content/portfolio.ts`](content/portfolio.ts):
+1. **Згода.** Попросіть клієнта письмово (у месенджері достатньо) дозволити показати роботу
+   й, за бажанням, його відгук.
+2. **Файли.** Створіть папку `public/portfolio/<slug>/` (slug — латиницею, напр. `kavarnia-ranok`):
+   - `cover.jpg` — головне зображення, бажано 1200×900;
+   - `before.jpg` — що було до (стара вивіска, аватарка);
+   - `sketch-1.jpg`, `sketch-2.jpg`… — скани чи фото ескізів;
+   - `life-1.jpg`, `life-2.jpg`… — логотип у житті: вивіска, стаканчик, упаковка, Instagram.
+     Якщо реальних фото ще немає, можна покласти макети (так, як для концептів).
+     Стисніть зображення (напр. на squoosh.app) до ~300 КБ.
+3. **Дані.** Додайте об'єкт у масив у [`content/portfolio.ts`](content/portfolio.ts):
 
    ```ts
    {
@@ -136,23 +142,48 @@ HTML, rate-limit — 3 заявки з одного IP за годину.
      category: "logo",
      isConcept: false,
      short: "Логотип і вивіска для кав'ярні",
-     task: "…",
-     solution: "…",
+     task: "Що хотів клієнт",
+     solution: "Що ми зробили й чому",
      palette: ["#2B2118", "#E8C07D"],
      cover: { src: "/portfolio/kavarnia-ranok/cover.jpg", alt: "…", width: 1200, height: 900 },
      gallery: [],
      before: { src: "/portfolio/kavarnia-ranok/before.jpg", alt: "Стара вивіска", width: 1200, height: 900 },
-     sketches: [{ src: "/portfolio/kavarnia-ranok/sketch-1.jpg", alt: "…", width: 1200, height: 1500 }],
-     inLife: [{ src: "/portfolio/kavarnia-ranok/life-1.jpg", alt: "Вивіска на фасаді", width: 1200, height: 900 }],
+     sketches: [
+       { src: "/portfolio/kavarnia-ranok/sketch-1.jpg", alt: "…", width: 1200, height: 1500, caption: "Перші ескізи" },
+     ],
+     inLife: [
+       { src: "/portfolio/kavarnia-ranok/life-1.jpg", alt: "Вивіска на фасаді", width: 1200, height: 900, caption: "Вивіска" },
+     ],
    },
    ```
 
-   `width`/`height` — реальні розміри файлу. Поля `before`, `sketches`, `inLife` необов'язкові:
-   якщо їх немає, відповідні секції на сторінці кейсу просто не показуються.
+   `width`/`height` — реальні розміри файлу. Поля `before`, `sketches`, `inLife` (і повна історія
+   `story`, як у концепту «Зерно») необов'язкові: якщо їх немає, секції не показуються.
+   `inLife` показується в галереї «Логотип у житті» й при наведенні на картку.
 
-4. Реальні роботи (`isConcept: false`) автоматично стають першими в портфоліо й на головній
-   (там показуються перші 6). Плашки «Концепт» у них немає.
-5. Зробіть push у `main` — сайт перезбереться.
+4. **Відгук.** Додайте його в [`content/testimonials.ts`](content/testimonials.ts):
+
+   ```ts
+   {
+     name: "Олена",
+     role: "власниця кав'ярні «Ранок»",
+     text: "Текст відгуку дослівно, як його написав клієнт",
+     sourceUrl: "https://instagram.com/…/p/…", // де відгук опубліковано (необов'язково)
+   },
+   ```
+
+   Блок відгуків з'являється на головній сам, щойно в масиві є хоча б один відгук.
+   Не редагуйте сенс відгуку й не додавайте відгуків без згоди автора.
+
+5. **Що зміниться на сайті.** Реальні роботи (`isConcept: false`) йдуть першими, без плашки
+   «Концепт». На головній з'являються дві групи: «Для клієнтів» і під нею «Концепти».
+6. **Публікація.** `npm run lint && npm run typecheck`, потім push у `main` — сайт перезбереться.
+
+### Макети «Логотип у житті»
+
+Для кожного концепту `npm run gen:assets` генерує макети: стаканчик, вивіска, візитки, сторіс
+(`public/portfolio/<slug>/mock-*.svg`). Вони показуються на сторінці кейсу й при наведенні на
+картку. Для реальних кейсів замість них беруться фото з `inLife`.
 
 ### Логотип
 
@@ -199,6 +230,10 @@ HTML, rate-limit — 3 заявки з одного IP за годину.
 - Немає оптимізації зображень, заголовків безпеки й rate-limit.
 - Збірку для Pages готує [`scripts/prepare-pages.mjs`](scripts/prepare-pages.mjs) (тільки в CI).
   Режим вмикається змінними `GITHUB_PAGES`, `NEXT_PUBLIC_STATIC_EXPORT`, `NEXT_PUBLIC_BASE_PATH`.
+
+**Без контактів збірка падає.** На GitHub Pages заявка йде через Telegram або email, тож якщо
+в `content/site.ts` не заповнено ні нік у Telegram, ні email, збірка зупиняється з помилкою
+(див. [`lib/assert-contacts.ts`](lib/assert-contacts.ts)). Поки це так, сайт на Pages не оновлюється.
 
 ### Власний домен на GitHub Pages
 

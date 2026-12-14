@@ -7,6 +7,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, Requisites } from "@/components/legal/LegalPage";
 import { pageMetadata } from "@/lib/metadata";
+import { isFilled } from "@/content/placeholders";
+import { guarantee } from "@/content/services";
 
 export const metadata: Metadata = pageMetadata({
   title: "Публічна оферта",
@@ -63,6 +65,12 @@ export default function OfferPage() {
           за згодою Замовника.
         </p>
       </section>
+      {isFilled(guarantee) && (
+        <section>
+          <h2>Гарантія</h2>
+          <p>{guarantee}</p>
+        </section>
+      )}
       <section>
         <h2>7. Повернення коштів</h2>
         <p>[ЗАПОВНИТИ: умови повернення передоплати, якщо Замовник відмовився від роботи]</p>

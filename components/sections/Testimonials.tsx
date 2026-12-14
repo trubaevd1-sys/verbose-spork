@@ -5,8 +5,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Section } from "./Section";
 
 /**
- * Блок відгуків. Вимкнено прапорцем siteConfig.features.showTestimonials.
- * Показується лише якщо прапорець увімкнено І є хоча б один реальний відгук.
+ * Блок відгуків. Показується, лише якщо в content/testimonials.ts є хоча б один відгук
+ * (і прапорець siteConfig.features.showTestimonials не вимкнено).
  */
 export function Testimonials() {
   if (!siteConfig.features.showTestimonials || testimonials.length === 0) return null;
@@ -20,6 +20,16 @@ export function Testimonials() {
               <blockquote className="leading-relaxed">«{t.text}»</blockquote>
               <p className="mt-6 text-sm font-semibold">{t.name}</p>
               <p className="text-sm text-muted">{t.role}</p>
+              {t.sourceUrl && (
+                <a
+                  href={t.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex min-h-11 items-center text-sm text-fg underline decoration-line-strong underline-offset-4"
+                >
+                  Джерело відгуку
+                </a>
+              )}
             </Card>
           </li>
         ))}

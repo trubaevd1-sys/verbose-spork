@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#CFC8BC"/>
+  <defs><filter id="cs" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="24" flood-opacity="0.28"/></filter></defs>
+  <g transform="translate(450 380) rotate(-8)" filter="url(#cs)">
+    <rect x="-260" y="-150" width="520" height="300" rx="14" fill="#3D2A05"/>
+    <g transform="translate(0 -20) scale(0.55)">
+    <path d="M0 -100 L 87 -50 L 87 50 L 0 100 L -87 50 L -87 -50 Z" stroke="#FFF8E1" stroke-width="14" fill="none" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="8" rx="30" ry="40" fill="#FFF8E1"/>
+    <path d="M-30 0 H 30 M-28 22 H 28" stroke="#3D2A05" stroke-width="8"/>
+    <ellipse cx="-30" cy="-30" rx="22" ry="14" fill="#FFF8E1" opacity="0.5"/>
+    <ellipse cx="30" cy="-30" rx="22" ry="14" fill="#FFF8E1" opacity="0.5"/></g>
+    <text x="0" y="105" text-anchor="middle" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700" fill="#FFF8E1">Медова пасіка</text>
+  </g>
+  <g transform="translate(760 560) rotate(6)" filter="url(#cs)">
+    <rect x="-260" y="-150" width="520" height="300" rx="14" fill="#FFF8E1"/>
+    <text x="-210" y="-70" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="32" font-weight="700" fill="#3D2A05">Медова пасіка</text>
+    <text x="-210" y="-30" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#3D2A05" opacity="0.7">сімейна пасіка</text>
+    <rect x="-210" y="40" width="200" height="12" rx="6" fill="#3D2A05" opacity="0.25"/>
+    <rect x="-210" y="72" width="150" height="12" rx="6" fill="#3D2A05" opacity="0.25"/>
+    <g transform="translate(170 40) scale(0.4)">
+    <path d="M0 -100 L 87 -50 L 87 50 L 0 100 L -87 50 L -87 -50 Z" stroke="#3D2A05" stroke-width="14" fill="none" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="8" rx="30" ry="40" fill="#3D2A05"/>
+    <path d="M-30 0 H 30 M-28 22 H 28" stroke="#FFF8E1" stroke-width="8"/>
+    <ellipse cx="-30" cy="-30" rx="22" ry="14" fill="#3D2A05" opacity="0.5"/>
+    <ellipse cx="30" cy="-30" rx="22" ry="14" fill="#3D2A05" opacity="0.5"/></g>
+  </g>
+  <text x="1170" y="872" text-anchor="end" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#000" opacity="0.35" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
+</svg>

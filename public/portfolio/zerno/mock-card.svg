@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#CFC8BC"/>
+  <defs><filter id="cs" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="24" flood-opacity="0.28"/></filter></defs>
+  <g transform="translate(450 380) rotate(-8)" filter="url(#cs)">
+    <rect x="-260" y="-150" width="520" height="300" rx="14" fill="#3B2418"/>
+    <g transform="translate(0 -20) scale(0.55)">
+    <ellipse cx="0" cy="0" rx="70" ry="98" transform="rotate(-28)" fill="#F3E6D3"/>
+    <path d="M-30 -78 C 30 -40 -40 20 25 82" transform="rotate(-28)" stroke="#3B2418" stroke-width="12" fill="none" stroke-linecap="round"/></g>
+    <text x="0" y="105" text-anchor="middle" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="38" font-weight="700" fill="#F3E6D3">Зерно</text>
+  </g>
+  <g transform="translate(760 560) rotate(6)" filter="url(#cs)">
+    <rect x="-260" y="-150" width="520" height="300" rx="14" fill="#F3E6D3"/>
+    <text x="-210" y="-70" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="32" font-weight="700" fill="#3B2418">Зерно</text>
+    <text x="-210" y="-30" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#3B2418" opacity="0.7">кав'ярня</text>
+    <rect x="-210" y="40" width="200" height="12" rx="6" fill="#3B2418" opacity="0.25"/>
+    <rect x="-210" y="72" width="150" height="12" rx="6" fill="#3B2418" opacity="0.25"/>
+    <g transform="translate(170 40) scale(0.4)">
+    <ellipse cx="0" cy="0" rx="70" ry="98" transform="rotate(-28)" fill="#3B2418"/>
+    <path d="M-30 -78 C 30 -40 -40 20 25 82" transform="rotate(-28)" stroke="#F3E6D3" stroke-width="12" fill="none" stroke-linecap="round"/></g>
+  </g>
+  <text x="1170" y="872" text-anchor="end" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#000" opacity="0.35" letter-spacing="2">Logo.Craft · КОНЦЕПТ</text>
+</svg>

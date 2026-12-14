@@ -6,7 +6,7 @@
  * Значення fill("…") — плейсхолдери: на сайті замість них «уточнимо на брифі».
  */
 
-import { decide, fill, isFilled, type Placeholder } from "./placeholders";
+import { fill, isFilled, type Placeholder } from "./placeholders";
 
 export type IconName =
   "logo" | "identity" | "social" | "website" | "posts" | "banner" | "presentation";
@@ -24,6 +24,8 @@ export type ServiceId =
   | "banners"
   | "presentations"
   | "animated-logo"
+  | "instagram-pack"
+  | "audit"
   | "unknown";
 
 /** Скільки робочих днів від брифу й передоплати до перших концептів (однаково для всіх пакетів) */
@@ -44,6 +46,8 @@ export type Package = {
   /** Скільки робочих днів займає весь пакет (з правками) */
   totalDays: string;
   formats: string;
+  /** «Що ви отримаєте на руки»: конкретні файли й шаблони */
+  handover: string[];
   priceFrom: number;
 };
 
@@ -72,6 +76,13 @@ export const packages: Package[] = [
     revisionRounds: 2,
     totalDays: fill("скільки робочих днів займає пакет «Старт»"),
     formats: "SVG, PDF, PNG",
+    handover: [
+      "Логотип у SVG і PDF (вектор)",
+      "PNG з прозорим фоном у кількох розмірах",
+      "Кольорова, чорно-біла й інверсна версії",
+      "Коди кольорів і назви шрифтів",
+      "Документ про передачу майнових прав",
+    ],
     priceFrom: 1500,
   },
   {
@@ -91,6 +102,12 @@ export const packages: Package[] = [
     totalDays: fill("скільки робочих днів займає пакет «Бізнес»"),
     // [ЗАПОВНИТИ: перевірте, у якому форматі віддаєте шаблони постів]
     formats: "SVG, PDF, PNG + шаблони для Canva/Figma",
+    handover: [
+      "Усе з пакета «Старт»",
+      "Аркуш з фірмовими кольорами (HEX, RGB, CMYK) і шрифтами",
+      "Аватарка для соцмереж (PNG)",
+      "3 шаблони постів, які ви редагуєте самі",
+    ],
     priceFrom: 4000,
   },
   {
@@ -110,6 +127,13 @@ export const packages: Package[] = [
     totalDays: fill("скільки робочих днів займає пакет «Бренд»"),
     // [ЗАПОВНИТИ: перевірте, які джерела віддаєте]
     formats: "SVG, PDF, PNG + джерела AI/Figma",
+    handover: [
+      "Усе з пакета «Бізнес»",
+      "Мінібрендбук у PDF: як використовувати знак, кольори й шрифти",
+      "Макет візитки, готовий до друку (PDF)",
+      "Оформлення соцмереж",
+      "Джерела файлів для подальшої роботи",
+    ],
     priceFrom: 8000,
   },
 ];
@@ -125,15 +149,19 @@ export const revisionRules = {
 };
 
 /**
- * Гарантія біля цін і у FAQ. Плейсхолдер = не показується.
- * Приклад: «Якщо жоден концепт не підійде, зробимо ще одне коло концептів безкоштовно.»
+ * Гарантія: показується в hero (під кнопками), біля цін, у FAQ і в публічній оферті.
+ * Плейсхолдер = ніде не показується. Впишіть свої умови, напр.:
+ * "Якщо жоден з концептів не підійде, повертаємо передоплату."
  */
-export const guarantee: string = decide(
-  "чи даємо гарантію «ще одне коло концептів безкоштовно, якщо жоден не підійде»",
+export const guarantee: string = fill(
+  "умови гарантії, напр. «Якщо жоден з концептів не підійде, повертаємо передоплату.»",
 );
 
 export type ExtraService = {
-  id: Extract<ServiceId, "posts" | "banners" | "presentations" | "animated-logo">;
+  id: Extract<
+    ServiceId,
+    "posts" | "banners" | "presentations" | "animated-logo" | "instagram-pack"
+  >;
   name: string;
   description: string;
   icon: IconName;
@@ -142,6 +170,13 @@ export type ExtraService = {
 };
 
 export const extraServices: ExtraService[] = [
+  {
+    id: "instagram-pack",
+    name: "Пакет для Instagram",
+    description: "Аватарка, обкладинки хайлайтів, 3 шаблони сторіс і 3 шаблони постів у Canva",
+    icon: "social",
+    priceFrom: fill("ціна пакета для Instagram або «входить у пакет Бізнес/Бренд»"),
+  },
   {
     id: "posts",
     name: "Дизайн постів",
@@ -245,6 +280,7 @@ export const serviceOptions: { id: ServiceId; label: string }[] = [
   { id: "social", label: "Дизайн для соцмереж" },
   { id: "website", label: websiteService.name },
   ...extraServices.map((s) => ({ id: s.id, label: s.name })),
+  { id: "audit", label: "Безкоштовний міні-аудит Instagram" },
   { id: "unknown", label: "Ще не знаю — потрібна порада" },
 ];
 
@@ -268,3 +304,12 @@ export function daysLabel(value: string): string {
 export function getServiceLabel(id: string): string {
   return serviceOptions.find((o) => o.id === id)?.label ?? "Не вказано";
 }
+
+/** Безкоштовний міні-аудит (секція перед формою на головній) */
+export const miniAudit = {
+  title: "Безкоштовний міні-аудит Instagram",
+  text: "Надішліть посилання на ваш Instagram. За 1 робочий день скажемо 3 речі, які варто покращити. Без зобов'язань що-небудь замовляти.",
+  cta: "Надіслати посилання",
+  /** Текст повідомлення, яке відкриється в Telegram */
+  message: "Привіт! Хочу безкоштовний міні-аудит Instagram. Ось посилання на профіль: ",
+};

@@ -12,7 +12,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Про нас",
+  title: "Про нас: Інна, Алона й Денис",
   description:
     "Logo.Craft — українська студія з трьох людей: Денис, Алона та Інна. Робимо логотипи, фірмовий стиль і дизайн для малого бізнесу.",
   path: "/about",

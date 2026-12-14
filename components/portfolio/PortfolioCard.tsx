@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { withBase } from "@/lib/base-path";
 import Link from "next/link";
-import { getCategoryLabel, type PortfolioItem } from "@/content/portfolio";
+import { getCategoryLabel, hoverImage, type PortfolioItem } from "@/content/portfolio";
 import { ConceptBadge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/Icon";
 import { Watermark } from "@/components/ui/Watermark";
@@ -16,6 +16,7 @@ export function PortfolioCard({
   /** Велика картка (перша робота на головній) */
   large?: boolean;
 }) {
+  const hover = hoverImage(item);
   return (
     <article className="group relative">
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-surface">
@@ -33,6 +34,20 @@ export function PortfolioCard({
           draggable={false}
           className="size-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.04]"
         />
+        {hover && (
+          // «Примірка» при наведенні: знак на вивісці (лише на пристроях з мишею)
+          <Image
+            src={withBase(hover.src)}
+            alt=""
+            aria-hidden="true"
+            width={hover.width}
+            height={hover.height}
+            sizes={large ? "(min-width: 1280px) 820px, 100vw" : "(min-width: 1280px) 400px, 50vw"}
+            loading="lazy"
+            draggable={false}
+            className="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-500 [@media(hover:hover)]:group-hover:opacity-100"
+          />
+        )}
         <Watermark />
         <div className="absolute top-4 left-4 flex gap-2">{item.isConcept && <ConceptBadge />}</div>
         <span

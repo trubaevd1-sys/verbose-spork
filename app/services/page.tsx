@@ -16,7 +16,7 @@ import { ComparisonTable, ExtraServicesList, PricingNotes } from "@/components/s
 import { Icon, type IconKey } from "@/components/ui/Icon";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Послуги та ціни",
+  title: "Ціни на логотип і фірмовий стиль — від 1 500 грн",
   description:
     "Логотип від 1 500 грн, логотип і шаблони для Instagram від 4 000 грн, фірмовий стиль від 8 000 грн. Скільки концептів і правок, що входить, формати файлів і сайт-візитка.",
   path: "/services",
@@ -76,6 +76,17 @@ export default function ServicesPage() {
                       <li key={inc} className="flex gap-3 text-lg">
                         <Icon name="check" size={20} className="mt-1 shrink-0 text-violet-soft" />
                         {inc}
+                      </li>
+                    ))}
+                  </ul>
+                  <h3 className="mt-10 mb-4 text-sm font-semibold text-muted">
+                    Що ви отримаєте на руки
+                  </h3>
+                  <ul className="space-y-2 text-muted">
+                    {p.handover.map((h) => (
+                      <li key={h} className="flex gap-3">
+                        <Icon name="file" size={18} className="mt-0.5 shrink-0" />
+                        {h}
                       </li>
                     ))}
                   </ul>

@@ -282,3 +282,29 @@ export function getPortfolioItem(slug: string): PortfolioItem | undefined {
 export function getCategoryLabel(id: PortfolioCategory): string {
   return portfolioCategories.find((c) => c.id === id)?.label ?? "";
 }
+
+/** Згенеровані макети «примірки» для концептів (scripts/generate-assets.mjs → mock-*.svg) */
+function conceptMockups(item: PortfolioItem): PortfolioImage[] {
+  const m = (name: string, what: string, caption: string) =>
+    img(item.slug, name, `Знак «${item.title}» ${what} (макет)`, caption);
+  return [
+    m("mock-cup", "на паперовому стаканчику", "Стаканчик"),
+    m("mock-sign", "на вивісці над входом", "Вивіска"),
+    m("mock-card", "на візитках", "Візитки"),
+    m("mock-story", "у сторіс в Instagram", "Сторіс"),
+  ];
+}
+
+/**
+ * «Логотип у житті»: для реального кейсу — фото з inLife, для концепту — згенеровані макети.
+ */
+export function lifeImages(item: PortfolioItem): PortfolioImage[] {
+  if (item.inLife && item.inLife.length > 0) return item.inLife;
+  return item.isConcept ? conceptMockups(item) : [];
+}
+
+/** Зображення, яке картка портфоліо показує при наведенні (вивіска або перше фото «у житті») */
+export function hoverImage(item: PortfolioItem): PortfolioImage | null {
+  const life = lifeImages(item);
+  return life.find((i) => i.src.endsWith("mock-sign.svg")) ?? life[0] ?? null;
+}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
-import { contacts } from "@/content/site";
+import { contacts, profiles } from "@/content/site";
 import { LeadForm } from "@/components/form/LeadForm";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { ExternalButton } from "@/components/ui/Button";
@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Контакти та заявка",
+  title: "Замовити логотип: заявка й контакти",
   description:
     "Заявка на логотип, фірмовий стиль, шаблони для Instagram чи сайт-візитку: ім'я, що потрібно і контакт. Відповідаємо протягом 2 годин у робочий час.",
   path: "/contacts",
@@ -90,6 +90,26 @@ export default function ContactsPage() {
                   </a>
                 </div>
               </div>
+            </Card>
+          )}
+
+          {profiles.length > 0 && (
+            <Card className="p-6">
+              <h2 className="font-semibold">Наші профілі</h2>
+              <ul className="mt-3 space-y-1">
+                {profiles.map((p) => (
+                  <li key={p.label}>
+                    <a
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center text-sm text-cyan-soft hover:underline"
+                    >
+                      {p.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </Card>
           )}
 

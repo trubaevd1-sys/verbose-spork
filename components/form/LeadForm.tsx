@@ -175,6 +175,12 @@ export function LeadForm({ defaultService, titleId, compact = false, onClose }: 
   const pad = compact ? "p-6 pt-8 sm:p-8" : "p-6 sm:p-8 md:p-10";
 
   const mailSubject = "Заявка з сайту Logo.Craft";
+  const copyLead = () => {
+    navigator.clipboard?.writeText(leadText).then(
+      () => setCopied(true),
+      () => setCopied(false),
+    );
+  };
 
   if (status === "sent_telegram") {
     return (
@@ -200,17 +206,20 @@ export function LeadForm({ defaultService, titleId, compact = false, onClose }: 
             </Button>
           )}
         </div>
-        {contacts.email && (
-          <p className="mt-6 text-sm text-muted">
-            Немає Telegram?{" "}
-            <a
-              href={emailLink(mailSubject, leadText)}
-              className="text-fg underline decoration-line-strong underline-offset-4"
-            >
-              Надішліть заявку на {contacts.email}
-            </a>
-          </p>
-        )}
+        <div className="mx-auto mt-8 max-w-md border-t border-line pt-6">
+          <p className="text-sm text-muted">Telegram не відкрився?</p>
+          <div className="mt-4 flex flex-wrap justify-center gap-3">
+            {contacts.email && (
+              <ExternalButton href={emailLink(mailSubject, leadText)} variant="secondary">
+                <Icon name="mail" size={18} />
+                Надіслати на email
+              </ExternalButton>
+            )}
+            <Button variant="secondary" onClick={copyLead}>
+              {copied ? "Текст скопійовано" : "Скопіювати текст"}
+            </Button>
+          </div>
+        </div>
       </div>
     );
   }
@@ -241,16 +250,8 @@ export function LeadForm({ defaultService, titleId, compact = false, onClose }: 
               Надіслати на email
             </ExternalButton>
           )}
-          <Button
-            variant="secondary"
-            onClick={() => {
-              navigator.clipboard?.writeText(leadText).then(
-                () => setCopied(true),
-                () => setCopied(false),
-              );
-            }}
-          >
-            {copied ? "Скопійовано" : "Скопіювати текст"}
+          <Button variant="secondary" onClick={copyLead}>
+            {copied ? "Текст скопійовано" : "Скопіювати текст"}
           </Button>
           {onClose && (
             <Button variant="secondary" onClick={onClose}>

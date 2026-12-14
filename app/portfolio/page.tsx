@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/sections/PageHeader";
 import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Портфоліо",
+  title: "Портфоліо: концепти логотипів для кав'ярень, салонів і ФОП",
   description:
     "Концепт-проєкти студії Logo.Craft: логотипи, фірмовий стиль і оформлення соцмереж для кав'ярень, салонів, Instagram-магазинів і блогерів.",
   path: "/portfolio",

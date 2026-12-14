@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { legalLinks, mainNav } from "@/content/site";
+import { landings } from "@/content/landings";
 import { portfolio } from "@/content/portfolio";
 import { absoluteUrl } from "@/lib/site-url";
 
@@ -19,5 +20,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "yearly" as const,
     priority: 0.2,
   }));
-  return [...pages, ...works, ...legal];
+  const landingPages = landings.map((l) => ({
+    url: absoluteUrl(l.path),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+  return [...pages, ...landingPages, ...works, ...legal];
 }

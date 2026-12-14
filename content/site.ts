@@ -17,15 +17,15 @@ export const siteConfig = {
 
   /** Прапорці функцій */
   features: {
-    /** Блок відгуків. Вмикайте лише коли з'являться РЕАЛЬНІ відгуки (content/testimonials.ts). */
-    showTestimonials: false,
+    /** Блок відгуків. Показується, лише коли в content/testimonials.ts є хоча б один РЕАЛЬНИЙ відгук. */
+    showTestimonials: true,
     /** Кнопка «Увійти» в header — для етапу 2 (кабінети). */
     showAuth: false,
   },
 
   seo: {
-    defaultTitle: "Logo.Craft — логотипи для кав'ярень, салонів і ФОПів від 1 500 грн",
-    titleTemplate: "%s — Logo.Craft",
+    defaultTitle: "Логотип для кав'ярні, салону чи ФОП — від 1 500 грн | Logo.Craft",
+    titleTemplate: "%s | Logo.Craft",
     description:
       "Студія з трьох людей: логотипи, фірмовий стиль, шаблони для Instagram і сайти-візитки для малого бізнесу. Логотип від 1 500 грн, перші концепти через 3 робочі дні після брифу.",
     keywords: [
@@ -80,6 +80,17 @@ export const contacts = {
   responseTime: "Алона відповість протягом 2 годин у робочий час",
   workingHours: ifFilled(fill("робочі години, напр. «Пн–Пт, 10:00–19:00»")),
 };
+
+/**
+ * Профілі на інших майданчиках (футер, /contacts, JSON-LD sameAs).
+ * Повне посилання; плейсхолдер = не показується.
+ */
+export const profiles: { label: string; url: string }[] = [
+  { label: "Behance", url: fill("посилання на профіль Behance") },
+  { label: "Freelancehunt", url: fill("посилання на профіль Freelancehunt") },
+]
+  .filter((p) => isFilled(p.url))
+  .map((p) => ({ label: p.label, url: p.url }));
 
 /** Посилання в Telegram на чат з нами; text — готовий текст повідомлення */
 export function telegramLink(text?: string): string {

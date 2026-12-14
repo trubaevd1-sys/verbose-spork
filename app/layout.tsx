@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/Header";
 import { OrganizationJsonLd } from "@/components/layout/OrganizationJsonLd";
 import { Providers } from "@/components/layout/Providers";
 import { siteUrl } from "@/lib/site-url";
+import { assertContactsForStaticExport } from "@/lib/assert-contacts";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -62,6 +63,8 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  // GitHub Pages: без Telegram і email збірка падає (див. lib/assert-contacts.ts)
+  assertContactsForStaticExport();
   return (
     <html lang="uk" className={`${manrope.variable} ${piazzolla.variable} ${plexMono.variable}`}>
       <body>
