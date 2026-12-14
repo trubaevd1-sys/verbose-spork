@@ -10,13 +10,13 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   // Темний текст на градієнті — контраст AA
-  primary:
-    "bg-brand text-bg shadow-[0_8px_30px_-8px_rgb(139_92_246/0.6)] hover:shadow-[0_10px_40px_-6px_rgb(6_182_212/0.7)] hover:-translate-y-0.5",
-  secondary: "glass text-fg hover:border-line-strong hover:bg-white/10",
+  // Світла кнопка з темним текстом — максимальний контраст, без градієнтів
+  primary: "bg-fg text-bg hover:bg-violet-soft",
+  secondary: "border border-line-strong text-fg hover:border-fg/60 hover:bg-white/5",
   ghost: "text-fg hover:bg-white/5",
-  telegram: "bg-telegram text-bg hover:-translate-y-0.5 hover:brightness-110",
+  telegram: "bg-telegram text-bg hover:brightness-110",
   instagram:
-    "border border-transparent text-fg [background:linear-gradient(var(--color-bg),var(--color-bg))_padding-box,var(--grad-instagram)_border-box] hover:-translate-y-0.5",
+    "border border-transparent text-fg [background:linear-gradient(var(--color-bg),var(--color-bg))_padding-box,var(--grad-instagram)_border-box]",
 };
 
 const sizes: Record<ButtonSize, string> = {

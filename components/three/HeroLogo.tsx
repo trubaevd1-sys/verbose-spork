@@ -96,11 +96,6 @@ export function HeroLogo({ className }: { className?: string }) {
 
   return (
     <div ref={wrapper} className={cn("relative", className)}>
-      {/* Світіння під знаком */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-[12%] rounded-full bg-[radial-gradient(circle,rgb(139_92_246/0.35),rgb(6_182_212/0.15)_45%,transparent_70%)] blur-2xl"
-      />
       <div
         className={cn(
           "absolute inset-0 grid place-items-center transition-opacity duration-700",

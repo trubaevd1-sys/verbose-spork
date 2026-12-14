@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Unbounded } from "next/font/google";
+import { IBM_Plex_Mono, Manrope, Piazzolla } from "next/font/google";
 import { siteConfig } from "@/content/site";
 import { Analytics } from "@/components/layout/Analytics";
-import { Backdrop } from "@/components/layout/Backdrop";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { OrganizationJsonLd } from "@/components/layout/OrganizationJsonLd";
@@ -16,9 +15,19 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const unbounded = Unbounded({
-  variable: "--font-unbounded",
+// Заголовки: сучасна антиква з добре опрацьованою кирилицею (є курсив)
+const piazzolla = Piazzolla({
+  variable: "--font-piazzolla",
   subsets: ["latin", "cyrillic"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+// Дрібні позначки й ціни
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -56,9 +65,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="uk" className={`${manrope.variable} ${unbounded.variable}`}>
+    <html lang="uk" className={`${manrope.variable} ${piazzolla.variable} ${plexMono.variable}`}>
       <body>
-        <Backdrop />
         <Providers>
           <Header />
           <main id="main" className="pt-[calc(var(--header-h)+env(safe-area-inset-top))]">

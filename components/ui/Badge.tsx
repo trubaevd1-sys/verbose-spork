@@ -13,9 +13,9 @@ export function Badge({ children, tone = "default", className }: Props) {
       className={cn(
         "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold",
         tone === "default" && "border border-line-strong bg-white/5 text-fg",
-        tone === "brand" && "bg-brand text-bg",
+        tone === "brand" && "bg-fg text-bg",
         tone === "concept" &&
-          "border border-violet-soft/40 bg-bg/80 font-mono tracking-wide text-violet-soft backdrop-blur",
+          "border border-line-strong bg-bg/85 font-mono font-medium tracking-wide text-fg",
         className,
       )}
     >

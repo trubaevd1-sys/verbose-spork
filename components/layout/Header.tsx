@@ -82,7 +82,7 @@ export function Header() {
                       {item.label}
                       {active && (
                         <span
-                          className="absolute inset-x-4 -bottom-0.5 h-px bg-gradient-to-r from-cyan to-violet"
+                          className="absolute inset-x-4 -bottom-0.5 h-px bg-fg"
                           aria-hidden="true"
                         />
                       )}
@@ -149,8 +149,8 @@ export function Header() {
                           onClick={close}
                           aria-current={active ? "page" : undefined}
                           className={cn(
-                            "flex min-h-16 items-center justify-between font-display text-2xl font-semibold xs:text-3xl",
-                            active ? "text-gradient" : "text-fg",
+                            "flex min-h-16 items-center justify-between font-display text-3xl font-medium xs:text-4xl",
+                            active ? "text-violet-soft italic" : "text-fg",
                           )}
                         >
                           {item.label}

@@ -192,7 +192,7 @@ export function LeadForm({ defaultService, titleId, compact = false, onClose }: 
   if (status === "success") {
     return (
       <div className={cn(pad, "py-14 text-center")} role="status" aria-live="polite">
-        <div className="mx-auto mb-6 grid size-16 place-items-center rounded-full bg-brand text-bg">
+        <div className="mx-auto mb-6 grid size-16 place-items-center rounded-full bg-fg text-bg">
           <Icon name="check" size={30} />
         </div>
         <h2 id={titleId} className="font-display text-2xl font-semibold md:text-3xl">
@@ -535,7 +535,7 @@ function ChipGroup({
             className={cn(
               "flex min-h-10 cursor-pointer items-center rounded-full border px-3.5 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-cyan-soft",
               value === o
-                ? "border-transparent bg-brand font-semibold text-bg"
+                ? "border-transparent bg-fg font-semibold text-bg"
                 : "border-line-strong text-muted hover:border-white/30 hover:text-fg",
             )}
           >

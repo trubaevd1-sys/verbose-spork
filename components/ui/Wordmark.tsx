@@ -12,7 +12,7 @@ export function Wordmark({ className, onClick }: { className?: string; onClick?:
       aria-label={`${siteConfig.name} — на головну`}
     >
       <LogoMark className="h-7 w-auto transition-transform duration-500 group-hover:-rotate-6" />
-      <span className="font-display text-[1.05rem] font-semibold tracking-tight">
+      <span className="text-[1.1rem] font-bold tracking-tight">
         Logo<span className="text-gradient">.Craft</span>
       </span>
     </Link>

@@ -15,10 +15,7 @@ export function Watermark() {
             style={{ marginLeft: row % 2 ? "-6rem" : 0 }}
           >
             {[0, 1, 2, 3].map((i) => (
-              <span
-                key={i}
-                className="font-display text-lg font-semibold text-white mix-blend-overlay"
-              >
+              <span key={i} className="text-lg font-bold text-white mix-blend-overlay">
                 {siteConfig.name}
               </span>
             ))}

@@ -1,91 +1,53 @@
 import { sectionsCopy } from "@/content/home";
 import { extraServices, formatPrice, packages } from "@/content/services";
 import { OrderButton } from "@/components/form/OrderButton";
-import { Badge } from "@/components/ui/Badge";
-import { GlassCard } from "@/components/ui/GlassCard";
-import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { cn } from "@/lib/cn";
 import { Section } from "./Section";
 
-export function PricingCards() {
+/** Пакети — простим прайс-листом: назва, що входить, ціна. Без «Популярного». */
+export function PriceList() {
   return (
-    <div className="grid gap-5 lg:grid-cols-3 lg:items-stretch">
-      {packages.map((p, i) => (
-        <Reveal key={p.id} delay={i * 0.08} className={cn(p.popular && "lg:-my-4")}>
-          <div
-            className={cn(
-              "h-full rounded-[1.6rem]",
-              p.popular && "bg-brand p-px shadow-[0_30px_80px_-30px_rgb(139_92_246/0.6)]",
-            )}
-          >
-            <GlassCard
-              className={cn(
-                "flex h-full flex-col p-6 md:p-8",
-                p.popular &&
-                  "rounded-[calc(1.6rem-1px)] border-transparent [background:var(--color-surface)]",
-              )}
-            >
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="font-display text-2xl font-semibold">{p.name}</h3>
-                {p.popular && <Badge tone="brand">Популярний</Badge>}
-              </div>
-              <p className="mt-2 text-sm text-muted">{p.summary}</p>
-              <p className="mt-8 flex items-baseline gap-2">
-                <span className="text-sm text-muted">від</span>
-                <span className="font-display text-4xl font-semibold tracking-tight">
-                  {formatPrice(p.priceFrom).replace(/ грн$/, "")}
-                </span>
-                <span className="text-sm text-muted">грн</span>
-              </p>
-              <ul className="mt-8 flex-1 space-y-3 border-t border-line pt-6 text-sm">
-                {p.includes.map((inc) => (
-                  <li key={inc} className="flex gap-3">
-                    <Icon name="check" size={18} className="mt-px shrink-0 text-cyan-soft" />
-                    {inc}
-                  </li>
-                ))}
-              </ul>
-              <OrderButton
-                service={p.id}
-                variant={p.popular ? "primary" : "secondary"}
-                className="mt-8 w-full"
-              >
-                Замовити «{p.name}»
+    <ul className="border-t border-line">
+      {packages.map((p) => (
+        <Reveal as="li" key={p.id} className="border-b border-line">
+          <div className="grid gap-x-8 gap-y-4 py-8 md:grid-cols-[12rem_1fr_auto] md:items-baseline md:py-10">
+            <h3 className="font-display text-3xl font-medium md:text-4xl">{p.name}</h3>
+            <div>
+              <p className="text-fg">{p.summary}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{p.includes.join(" · ")}</p>
+            </div>
+            <div className="flex items-center justify-between gap-6 md:flex-col md:items-end md:gap-3">
+              <p className="font-mono text-lg whitespace-nowrap">від {formatPrice(p.priceFrom)}</p>
+              <OrderButton service={p.id} variant="secondary">
+                Замовити
               </OrderButton>
-            </GlassCard>
+            </div>
           </div>
         </Reveal>
       ))}
-    </div>
+    </ul>
   );
 }
 
 export function ExtraServicesList() {
   return (
-    <div className="rounded-3xl p-6 glass md:p-8">
-      <div className="flex flex-col justify-between gap-2 md:flex-row md:items-baseline">
-        <h3 className="font-display text-xl font-semibold">Окремі послуги</h3>
-        <p className="text-sm text-muted">Ціна залежить від обсягу — уточнимо після брифу</p>
-      </div>
-      <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <h3 className="text-lg font-semibold">Окремо</h3>
+      <p className="mt-1 text-sm text-muted">Ціна залежить від обсягу — уточнимо після брифу.</p>
+      <ul className="mt-6 divide-y divide-line border-y border-line">
         {extraServices.map((s) => (
           <li key={s.id}>
             <OrderButton
               service={s.id}
               variant="ghost"
-              className="h-full w-full justify-start! rounded-2xl! border border-line p-4! text-left whitespace-normal! hover:border-line-strong"
+              className="flex min-h-14 w-full justify-between rounded-none px-0 py-4 text-left hover:bg-transparent hover:text-violet-soft"
             >
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/5">
-                <Icon name={s.icon} size={20} />
+              <span className="flex flex-col items-start gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
+                <span className="text-base font-semibold">{s.name}</span>
+                <span className="text-sm font-normal text-muted">{s.description}</span>
               </span>
-              <span className="flex flex-col">
-                <span className="text-sm font-semibold">{s.name}</span>
-                <span className="text-xs font-normal text-muted">
-                  від {formatPrice(s.priceFrom)}
-                </span>
-              </span>
+              <span className="font-mono text-sm font-normal">від {formatPrice(s.priceFrom)}</span>
             </OrderButton>
           </li>
         ))}
@@ -98,17 +60,11 @@ export function Pricing() {
   const copy = sectionsCopy.pricing;
   return (
     <Section id="pricing" labelledBy="pricing-title">
-      <SectionHeading
-        id="pricing-title"
-        index="04"
-        eyebrow={copy.eyebrow}
-        title={copy.title}
-        lead={copy.lead}
-      />
-      <div className="mt-14">
-        <PricingCards />
+      <SectionHeading id="pricing-title" title={copy.title} lead={copy.lead} />
+      <div className="mt-12">
+        <PriceList />
       </div>
-      <Reveal className="mt-8">
+      <Reveal className="mt-14 max-w-3xl">
         <ExtraServicesList />
       </Reveal>
     </Section>

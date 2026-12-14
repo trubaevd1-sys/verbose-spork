@@ -4,7 +4,7 @@ import { contacts } from "@/content/site";
 import { LeadForm } from "@/components/form/LeadForm";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { ExternalButton } from "@/components/ui/Button";
-import { GlassCard } from "@/components/ui/GlassCard";
+import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -19,22 +19,21 @@ export default function ContactsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Контакти"
         title={
           <>
-            Почнімо <span className="text-gradient">ваш проєкт</span>
+            Напишіть нам, <em className="font-normal text-violet-soft italic">як вам зручно</em>
           </>
         }
-        lead="Заповніть бриф нижче або напишіть нам у месенджер — як вам зручніше."
+        lead="Форма нижче — це короткий бриф. Можна й одразу в Telegram: Алона відповість протягом 2 годин у робочий час."
       />
 
       <div className="container-site grid gap-6 py-8 lg:grid-cols-[1fr_22rem] lg:items-start">
-        <Reveal className="overflow-hidden rounded-[2rem] border border-line-strong bg-surface">
+        <Reveal className="overflow-hidden rounded-3xl card">
           <LeadForm />
         </Reveal>
 
         <aside className="space-y-4 lg:sticky lg:top-28" aria-label="Інші способи зв'язку">
-          <GlassCard className="p-6">
+          <Card className="p-6">
             <div className="flex items-center gap-3">
               <span className="grid size-11 place-items-center rounded-xl bg-telegram text-bg">
                 <Icon name="telegram" size={22} />
@@ -47,9 +46,9 @@ export default function ContactsPage() {
             <ExternalButton href={contacts.telegram.url} variant="telegram" className="mt-5 w-full">
               {contacts.telegram.handle || "Написати в Telegram"}
             </ExternalButton>
-          </GlassCard>
+          </Card>
 
-          <GlassCard className="p-6">
+          <Card className="p-6">
             <div className="flex items-center gap-3">
               <span className="grid size-11 place-items-center rounded-xl bg-instagram text-white">
                 <Icon name="instagram" size={22} />
@@ -66,9 +65,9 @@ export default function ContactsPage() {
             >
               {contacts.instagram.handle || "Відкрити Instagram"}
             </ExternalButton>
-          </GlassCard>
+          </Card>
 
-          <GlassCard className="p-6">
+          <Card className="p-6">
             <div className="flex items-center gap-3">
               <span className="grid size-11 place-items-center rounded-xl border border-line-strong">
                 <Icon name="mail" size={20} />
@@ -88,7 +87,7 @@ export default function ContactsPage() {
                 )}
               </div>
             </div>
-          </GlassCard>
+          </Card>
 
           <div className="flex items-center gap-3 px-2 pt-2 text-sm text-muted">
             <Icon name="clock" size={18} className="text-cyan-soft" />

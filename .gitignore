@@ -41,3 +41,6 @@ yarn-error.log*
 next-env.d.ts
 
 !.env.example
+
+# Генерується Next.js (next dev) — інструкції для ШІ-агентів, у репозиторій не комітимо
+AGENTS.md

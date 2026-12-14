@@ -9,19 +9,26 @@ import { Watermark } from "@/components/ui/Watermark";
 export function PortfolioCard({
   item,
   priority = false,
+  large = false,
 }: {
   item: PortfolioItem;
   priority?: boolean;
+  /** Велика картка (перша робота на головній) */
+  large?: boolean;
 }) {
   return (
     <article className="group relative">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-line bg-surface">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-surface">
         <Image
           src={withBase(item.cover.src)}
           alt={item.cover.alt}
           width={item.cover.width}
           height={item.cover.height}
-          sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw"
+          sizes={
+            large
+              ? "(min-width: 1280px) 820px, 100vw"
+              : "(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw"
+          }
           priority={priority}
           draggable={false}
           className="size-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.04]"
@@ -37,10 +44,14 @@ export function PortfolioCard({
       </div>
       <div className="mt-4 flex items-start justify-between gap-4 px-1">
         <div>
-          <h3 className="font-display text-lg font-semibold">
+          <h3
+            className={
+              large ? "font-display text-3xl font-medium" : "font-display text-2xl font-medium"
+            }
+          >
             <Link
               href={`/portfolio/${item.slug}`}
-              className="after:absolute after:inset-0 after:rounded-3xl"
+              className="after:absolute after:inset-0 after:rounded-2xl"
             >
               {item.title}
             </Link>

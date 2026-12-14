@@ -9,16 +9,11 @@ import { Section } from "./Section";
 
 export function PortfolioPreview() {
   const copy = sectionsCopy.portfolio;
+  const [first, ...rest] = portfolio.slice(0, portfolioPreviewCount);
   return (
     <Section id="portfolio" labelledBy="portfolio-title">
       <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-        <SectionHeading
-          id="portfolio-title"
-          index="03"
-          eyebrow={copy.eyebrow}
-          title={copy.title}
-          lead={copy.lead}
-        />
+        <SectionHeading id="portfolio-title" title={copy.title} lead={copy.lead} />
         <LinkButton
           href="/portfolio"
           variant="secondary"
@@ -28,9 +23,13 @@ export function PortfolioPreview() {
           <Icon name="arrow-right" size={16} />
         </LinkButton>
       </div>
+      {/* Перша робота — велика, решта — сіткою: нерівний ритм замість однакових плиток */}
       <ul className="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-2 xl:grid-cols-3">
-        {portfolio.slice(0, portfolioPreviewCount).map((item, i) => (
-          <Reveal as="li" key={item.slug} delay={(i % 3) * 0.08}>
+        <Reveal as="li" className="md:col-span-2 xl:col-span-2 xl:row-span-2">
+          <PortfolioCard item={first} large />
+        </Reveal>
+        {rest.map((item, i) => (
+          <Reveal as="li" key={item.slug} delay={(i % 2) * 0.06}>
             <PortfolioCard item={item} />
           </Reveal>
         ))}

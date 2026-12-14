@@ -1,49 +1,45 @@
 import Link from "next/link";
 import { sectionsCopy } from "@/content/home";
 import { serviceAreas } from "@/content/services";
-import { GlassCard } from "@/components/ui/GlassCard";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Section } from "./Section";
 
+/** Послуги — редакційним списком з рядками, а не сіткою однакових карток */
 export function Services() {
   const copy = sectionsCopy.services;
   return (
     <Section id="services" labelledBy="services-title">
-      <SectionHeading
-        id="services-title"
-        index="01"
-        eyebrow={copy.eyebrow}
-        title={copy.title}
-        lead={copy.lead}
-      />
-      <div className="mt-12 grid gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-4">
-        {serviceAreas.map((s, i) => (
-          <Reveal key={s.id} delay={i * 0.08}>
-            <GlassCard className="group flex h-full flex-col p-6 md:p-7">
-              <div className="mb-10 flex items-start justify-between">
-                <span className="grid size-14 place-items-center rounded-2xl border border-line-strong bg-gradient-to-br from-cyan/20 to-violet/20 text-fg">
-                  <Icon name={s.icon} size={26} />
-                </span>
-                <span className="font-mono text-xs text-muted">0{i + 1}</span>
-              </div>
-              <h3 className="font-display text-xl font-semibold">{s.title}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{s.description}</p>
+      <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <SectionHeading
+          id="services-title"
+          title={copy.title}
+          lead={copy.lead}
+          className="lg:sticky lg:top-28 lg:self-start"
+        />
+        <ul className="border-t border-line">
+          {serviceAreas.map((s, i) => (
+            <Reveal as="li" key={s.id} delay={i * 0.05} className="border-b border-line">
               <Link
                 href={s.href}
-                className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-soft after:absolute after:inset-0 after:rounded-3xl"
+                className="group grid grid-cols-[1fr_auto] items-start gap-x-6 gap-y-2 py-7 md:py-8"
               >
-                Детальніше
+                <h3 className="font-display text-2xl font-medium transition-colors group-hover:text-violet-soft md:text-3xl">
+                  {s.title}
+                </h3>
                 <Icon
-                  name="arrow-right"
-                  size={16}
-                  className="transition-transform group-hover:translate-x-1"
+                  name="arrow-up-right"
+                  size={22}
+                  className="mt-1 text-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-fg"
                 />
+                <p className="col-span-2 max-w-lg text-sm leading-relaxed text-muted md:text-base">
+                  {s.description}
+                </p>
               </Link>
-            </GlassCard>
-          </Reveal>
-        ))}
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </Section>
   );

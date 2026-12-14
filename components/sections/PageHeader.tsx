@@ -1,26 +1,19 @@
 import type { ReactNode } from "react";
 
-/** Заголовок внутрішньої сторінки */
+/** Заголовок внутрішньої сторінки (без анімації появи: це LCP-елемент) */
 export function PageHeader({
-  eyebrow,
   title,
   lead,
   children,
 }: {
-  eyebrow: string;
   title: ReactNode;
   lead?: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <header className="container-site pt-12 pb-6 md:pt-20 md:pb-10">
-      {/* Без анімації появи: заголовок — LCP-елемент */}
+    <header className="container-site pt-14 pb-8 md:pt-24 md:pb-12">
       <div className="max-w-4xl">
-        <p className="mb-5 flex items-center gap-3 font-mono text-xs tracking-[0.2em] text-cyan-soft uppercase">
-          <span className="h-px w-8 bg-gradient-to-r from-cyan to-violet" aria-hidden="true" />
-          {eyebrow}
-        </p>
-        <h1 className="font-display text-[2rem] leading-[1.08] font-semibold tracking-tight text-balance xs:text-[2.3rem] md:text-6xl">
+        <h1 className="font-display text-[2.4rem] leading-[1.03] font-medium tracking-tight text-balance xs:text-[2.7rem] md:text-7xl">
           {title}
         </h1>
         {lead && (

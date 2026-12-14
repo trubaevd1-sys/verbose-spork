@@ -5,19 +5,23 @@ import { join } from "node:path";
 /**
  * Шрифти з кирилицею для next/og (стандартний шрифт ImageResponse її не має).
  * Кириличні файли мають окремі назви: satori бере лише перший файл з однаковою назвою.
- * Використовуйте fontFamily: "Unbounded Cyr, Unbounded" / "Manrope Cyr, Manrope".
+ * Використовуйте fontFamily: "Piazzolla Cyr, Piazzolla" / "Manrope Cyr, Manrope".
  */
 export async function loadOgFonts() {
   const dir = join(process.cwd(), "assets/fonts");
-  const [uLat, uCyr, mLat, mCyr] = await Promise.all([
-    readFile(join(dir, "unbounded-latin-600-normal.woff")),
-    readFile(join(dir, "unbounded-cyrillic-600-normal.woff")),
+  const [pLat, pCyr, piLat, piCyr, mLat, mCyr] = await Promise.all([
+    readFile(join(dir, "piazzolla-latin-500-normal.woff")),
+    readFile(join(dir, "piazzolla-cyrillic-500-normal.woff")),
+    readFile(join(dir, "piazzolla-latin-500-italic.woff")),
+    readFile(join(dir, "piazzolla-cyrillic-500-italic.woff")),
     readFile(join(dir, "manrope-latin-500-normal.woff")),
     readFile(join(dir, "manrope-cyrillic-500-normal.woff")),
   ]);
   return [
-    { name: "Unbounded", data: uLat, weight: 600 as const, style: "normal" as const },
-    { name: "Unbounded Cyr", data: uCyr, weight: 600 as const, style: "normal" as const },
+    { name: "Piazzolla", data: pLat, weight: 500 as const, style: "normal" as const },
+    { name: "Piazzolla Cyr", data: pCyr, weight: 500 as const, style: "normal" as const },
+    { name: "Piazzolla", data: piLat, weight: 500 as const, style: "italic" as const },
+    { name: "Piazzolla Cyr", data: piCyr, weight: 500 as const, style: "italic" as const },
     { name: "Manrope", data: mLat, weight: 500 as const, style: "normal" as const },
     { name: "Manrope Cyr", data: mCyr, weight: 500 as const, style: "normal" as const },
   ];

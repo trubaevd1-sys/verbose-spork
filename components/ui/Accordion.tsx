@@ -13,7 +13,7 @@ export function Accordion({ items }: { items: Item[] }) {
   const baseId = useId();
 
   return (
-    <div className="divide-y divide-line overflow-hidden rounded-3xl border border-line glass">
+    <div className="divide-y divide-line border-y border-line">
       {items.map((item, i) => {
         const isOpen = open === i;
         const btnId = `${baseId}-btn-${i}`;
@@ -27,16 +27,13 @@ export function Accordion({ items }: { items: Item[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="flex min-h-14 w-full items-center gap-4 px-5 py-4 text-left transition-colors hover:bg-white/[0.03] md:px-7 md:py-5"
+                className="flex min-h-14 w-full items-center gap-4 py-5 text-left transition-colors hover:text-violet-soft md:py-6"
               >
-                <span className="font-mono text-xs text-muted">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="flex-1 text-base font-semibold md:text-lg">{item.q}</span>
+                <span className="flex-1 text-base font-semibold md:text-xl">{item.q}</span>
                 <span
                   className={cn(
                     "grid size-8 shrink-0 place-items-center rounded-full border border-line-strong transition-transform duration-300",
-                    isOpen && "rotate-45 border-transparent bg-brand text-bg",
+                    isOpen && "rotate-45 border-transparent bg-fg text-bg",
                   )}
                   aria-hidden="true"
                 >
@@ -56,9 +53,7 @@ export function Accordion({ items }: { items: Item[] }) {
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="px-5 pb-6 pl-[3.25rem] leading-relaxed text-muted md:px-7 md:pl-[4.1rem]">
-                    {item.a}
-                  </p>
+                  <p className="max-w-2xl pr-12 pb-6 leading-relaxed text-muted">{item.a}</p>
                 </m.div>
               )}
             </AnimatePresence>

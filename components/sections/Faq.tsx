@@ -9,13 +9,7 @@ export function Faq() {
   return (
     <Section id="faq" labelledBy="faq-title">
       <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-        <SectionHeading
-          id="faq-title"
-          index="05"
-          eyebrow={copy.eyebrow}
-          title={copy.title}
-          lead="Не знайшли відповіді? Напишіть нам — відповімо особисто."
-        />
+        <SectionHeading id="faq-title" title={copy.title} lead={copy.lead} />
         <Reveal>
           <Accordion items={faq} />
         </Reveal>

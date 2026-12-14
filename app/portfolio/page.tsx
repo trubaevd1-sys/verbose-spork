@@ -16,10 +16,9 @@ export default function PortfolioPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Портфоліо"
         title={
           <>
-            Наші <span className="text-gradient">концепти</span>
+            Наші <em className="font-normal text-violet-soft italic">концепти</em>
           </>
         }
         lead={sectionsCopy.portfolio.lead}

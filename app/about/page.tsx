@@ -1,112 +1,109 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import { withBase } from "@/lib/base-path";
+import { pageMetadata } from "@/lib/metadata";
 import { aboutCopy, team, values, whyUs } from "@/content/about";
 import { CtaSection } from "@/components/sections/CtaSection";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Section } from "@/components/sections/Section";
-import { GlassCard } from "@/components/ui/GlassCard";
-import { LogoMark } from "@/components/ui/LogoMark";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { siteConfig } from "@/content/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Про нас",
   description:
-    "Logo.Craft — українська диджитал-студія для малого бізнесу. Хто ми, наша місія, цінності та команда.",
+    "Logo.Craft — українська студія з трьох людей: Денис, Алона та Інна. Робимо логотипи, фірмовий стиль і дизайн для малого бізнесу.",
   path: "/about",
 });
 
 export default function AboutPage() {
   return (
     <>
-      <PageHeader eyebrow={aboutCopy.eyebrow} title={aboutCopy.title} lead={aboutCopy.intro} />
+      <PageHeader title={aboutCopy.title} lead={aboutCopy.intro} />
 
-      <Section labelledBy="mission-title" className="pt-10 md:pt-14">
-        <Reveal className="relative overflow-hidden rounded-[2rem] border border-line-strong bg-surface p-8 md:p-14">
-          <LogoMark className="pointer-events-none absolute -right-16 -bottom-10 w-[26rem] max-w-none opacity-[0.07]" />
-          <p
-            id="mission-title"
-            className="font-mono text-xs tracking-[0.2em] text-cyan-soft uppercase"
-          >
+      <Section labelledBy="team-title" className="pt-6 md:pt-10">
+        <h2 id="team-title" className="sr-only">
+          Команда
+        </h2>
+        <ul className="grid gap-10 md:grid-cols-3 md:gap-8">
+          {team.map((member, i) => (
+            <Reveal
+              as="li"
+              key={member.name}
+              delay={i * 0.06}
+              className="grid grid-cols-[6.5rem_1fr] items-start gap-5 md:block"
+            >
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-surface">
+                {member.photo ? (
+                  <Image
+                    src={withBase(member.photo)}
+                    alt={`${member.name} — ${member.role}`}
+                    fill
+                    sizes="(min-width: 768px) 33vw, 104px"
+                    draggable={false}
+                    className="object-cover"
+                  />
+                ) : (
+                  // TODO: додайте фото в content/about.ts → team[].photo
+                  <div
+                    className="grid size-full place-items-center"
+                    role="img"
+                    aria-label={`Тут буде фото: ${member.name}`}
+                  >
+                    <span className="font-display text-5xl leading-none font-normal text-white/15 italic md:text-[7rem]">
+                      {member.name[0]}
+                    </span>
+                  </div>
+                )}
+              </div>
+              <div>
+                <h3 className="font-display text-3xl font-medium md:mt-5">{member.name}</h3>
+                <p className="mt-1 text-sm text-violet-soft">{member.role}</p>
+                <p className="mt-3 leading-relaxed text-muted">{member.bio}</p>
+              </div>
+            </Reveal>
+          ))}
+        </ul>
+      </Section>
+
+      <section aria-labelledby="mission-title" className="border-y border-line py-20 md:py-28">
+        <Reveal className="container-site">
+          <h2 id="mission-title" className="text-sm text-muted">
             {aboutCopy.missionTitle}
-          </p>
-          <p className="relative mt-6 max-w-4xl font-display text-2xl leading-snug font-medium text-balance md:text-4xl">
+          </h2>
+          <p className="mt-6 max-w-5xl font-display text-[1.9rem] leading-[1.15] font-normal text-balance italic md:text-5xl">
             {aboutCopy.mission}
           </p>
-          <p className="relative mt-8 font-mono text-xs tracking-[0.3em] text-muted uppercase">
-            {siteConfig.tagline}
-          </p>
         </Reveal>
-      </Section>
+      </section>
 
       <Section labelledBy="values-title">
-        <SectionHeading id="values-title" eyebrow="Цінності" title="На чому ми стоїмо" />
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          {values.map((v, i) => (
-            <Reveal as="li" key={v.title} delay={i * 0.06}>
-              <GlassCard className="h-full p-7">
-                <span className="font-mono text-xs text-muted">0{i + 1}</span>
-                <h3 className="mt-8 text-gradient font-display text-2xl font-semibold">
-                  {v.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{v.description}</p>
-              </GlassCard>
-            </Reveal>
-          ))}
-        </ul>
-      </Section>
-
-      <Section labelledBy="team-title">
-        <SectionHeading id="team-title" eyebrow="Команда" title="Хто за цим стоїть" />
-        <ul className="mt-12 grid gap-5 md:grid-cols-3">
-          {team.map((member, i) => (
-            <Reveal as="li" key={member.name} delay={i * 0.08}>
-              <GlassCard className="h-full p-7">
-                <div className="relative mb-8 aspect-square w-24 overflow-hidden rounded-3xl bg-brand p-px">
-                  {member.photo ? (
-                    <Image
-                      src={withBase(member.photo)}
-                      alt={`${member.name} — ${member.role}`}
-                      fill
-                      sizes="96px"
-                      draggable={false}
-                      className="rounded-3xl object-cover"
-                    />
-                  ) : (
-                    // TODO: додайте фото в content/about.ts → team[].photo
-                    <div
-                      className="grid size-full place-items-center rounded-[calc(1.5rem-1px)] bg-surface-2 font-display text-4xl font-semibold"
-                      role="img"
-                      aria-label={`Аватар: ${member.name}`}
-                    >
-                      <span className="text-gradient">{member.name[0]}</span>
-                    </div>
-                  )}
-                </div>
-                <h3 className="font-display text-xl font-semibold">{member.name}</h3>
-                <p className="mt-1 text-sm text-cyan-soft">{member.role}</p>
-                <p className="mt-4 text-sm leading-relaxed text-muted">{member.bio}</p>
-              </GlassCard>
-            </Reveal>
-          ))}
-        </ul>
-      </Section>
-
-      <Section labelledBy="why-title">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <SectionHeading id="why-title" eyebrow="Чому ми" title={whyUs.title} />
-          <ul className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2">
-            {whyUs.points.map((p) => (
-              <li key={p.title} className="bg-bg p-7">
-                <h3 className="font-display text-lg font-semibold">{p.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{p.description}</p>
-              </li>
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <SectionHeading id="values-title" title="Як ми працюємо" />
+          <dl className="border-t border-line">
+            {values.map((v) => (
+              <Reveal
+                key={v.title}
+                className="grid gap-2 border-b border-line py-6 sm:grid-cols-[10rem_1fr] sm:gap-8"
+              >
+                <dt className="font-display text-2xl font-medium">{v.title}</dt>
+                <dd className="leading-relaxed text-muted">{v.description}</dd>
+              </Reveal>
             ))}
-          </ul>
+          </dl>
         </div>
+      </Section>
+
+      <Section labelledBy="why-title" className="pt-0 md:pt-0">
+        <SectionHeading id="why-title" title={whyUs.title} />
+        <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
+          {whyUs.points.map((p) => (
+            <Reveal as="li" key={p.title}>
+              <h3 className="text-lg font-semibold">{p.title}</h3>
+              <p className="mt-2 leading-relaxed text-muted">{p.description}</p>
+            </Reveal>
+          ))}
+        </ul>
       </Section>
 
       <CtaSection />

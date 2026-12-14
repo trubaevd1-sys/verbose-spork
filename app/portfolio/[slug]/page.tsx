@@ -59,7 +59,7 @@ export default async function PortfolioItemPage({ params }: PageProps<"/portfoli
                 {getCategoryLabel(item.category)} · {item.industry}
               </span>
             </div>
-            <h1 className="font-display text-4xl leading-tight font-semibold tracking-tight md:text-6xl">
+            <h1 className="font-display text-5xl leading-tight font-medium tracking-tight md:text-7xl">
               {item.title}
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-muted">{item.short}</p>
@@ -79,7 +79,7 @@ export default async function PortfolioItemPage({ params }: PageProps<"/portfoli
       </header>
 
       <div className="container-site mt-10">
-        <figure className="relative overflow-hidden rounded-[2rem] border border-line">
+        <figure className="relative overflow-hidden rounded-2xl border border-line">
           <Image
             src={withBase(item.cover.src)}
             alt={item.cover.alt}
@@ -101,13 +101,11 @@ export default async function PortfolioItemPage({ params }: PageProps<"/portfoli
 
       <div className="container-site mt-16 grid gap-10 md:grid-cols-2 md:gap-16">
         <Reveal>
-          <h2 className="mb-4 font-mono text-xs tracking-[0.2em] text-cyan-soft uppercase">
-            Задача
-          </h2>
+          <h2 className="mb-4 font-display text-2xl font-medium text-violet-soft italic">Задача</h2>
           <p className="text-lg leading-relaxed">{item.task}</p>
         </Reveal>
         <Reveal delay={0.08}>
-          <h2 className="mb-4 font-mono text-xs tracking-[0.2em] text-cyan-soft uppercase">
+          <h2 className="mb-4 font-display text-2xl font-medium text-violet-soft italic">
             Рішення
           </h2>
           <p className="text-lg leading-relaxed">{item.solution}</p>
@@ -134,7 +132,7 @@ export default async function PortfolioItemPage({ params }: PageProps<"/portfoli
       </div>
 
       <section className="container-site mt-20">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl p-6 glass sm:p-8 md:flex-row md:items-center md:p-10">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-2xl p-6 card sm:p-8 md:flex-row md:items-center md:p-10">
           <div>
             <h2 className="font-display text-2xl font-semibold md:text-3xl">
               Потрібно щось подібне?

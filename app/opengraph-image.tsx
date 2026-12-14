@@ -19,52 +19,45 @@ export default async function OpengraphImage() {
         justifyContent: "space-between",
         padding: 72,
         background: "#0A0A0F",
-        backgroundImage:
-          "radial-gradient(circle at 0% 0%, rgba(139,92,246,0.45), transparent 45%), radial-gradient(circle at 100% 100%, rgba(6,182,212,0.4), transparent 45%)",
         color: "#F5F5F7",
         fontFamily: "Manrope Cyr, Manrope",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <img src={mark} width={118} height={80} alt="" />
-          <div style={{ display: "flex", fontFamily: "Unbounded Cyr, Unbounded", fontSize: 44 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+          <img src={mark} width={104} height={71} alt="" />
+          <div style={{ display: "flex", fontSize: 38 }}>
             <span>Logo</span>
             <span style={{ color: "#8B5CF6" }}>.Craft</span>
           </div>
         </div>
-        <div
-          style={{
-            display: "flex",
-            fontSize: 20,
-            padding: "8px 18px",
-            border: "1px solid rgba(255,255,255,0.2)",
-            borderRadius: 999,
-            color: "#A1A1AA",
-          }}
-        >
-          {siteConfig.version}
-        </div>
+        <div style={{ display: "flex", fontSize: 20, color: "#A1A1AA" }}>{siteConfig.version}</div>
       </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            fontFamily: "Unbounded Cyr, Unbounded",
-            fontSize: 64,
-            lineHeight: 1.1,
-            maxWidth: 1000,
-          }}
-        >
-          {hero.title.before} {hero.title.accent}
-        </div>
-        <div style={{ display: "flex", fontSize: 28, color: "#A1A1AA" }}>
-          Для малого бізнесу · Перший концепт — за 3 дні
-        </div>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          fontFamily: "Piazzolla Cyr, Piazzolla",
+          fontSize: 68,
+          lineHeight: 1.08,
+          maxWidth: 1020,
+        }}
+      >
+        <span>{hero.title.before}</span>
+        <span style={{ fontStyle: "italic", color: "#A78BFA" }}>{hero.title.accent}</span>
       </div>
-      <div style={{ display: "flex", fontSize: 18, letterSpacing: 6, color: "#A1A1AA" }}>
-        {siteConfig.tagline.toUpperCase()}
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          borderTop: "1px solid rgba(255,255,255,0.15)",
+          paddingTop: 24,
+          fontSize: 22,
+          color: "#A1A1AA",
+        }}
+      >
+        <span>Логотипи · фірмовий стиль · соцмережі · сайти</span>
+        <span>Денис · Алона · Інна</span>
       </div>
     </div>,
     { ...size, fonts },

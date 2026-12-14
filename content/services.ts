@@ -34,7 +34,6 @@ export type Package = {
   timeline: string;
   revisions: string;
   formats: string;
-  popular?: boolean;
 };
 
 export const currency = "грн";
@@ -65,7 +64,6 @@ export const packages: Package[] = [
     timeline: "від 5 робочих днів", // TODO: уточнити
     revisions: "2 кола правок",
     formats: "PNG, SVG, PDF + шаблони для Canva/Figma", // TODO: уточнити
-    popular: true,
   },
   {
     id: "brand",

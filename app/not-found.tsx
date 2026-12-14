@@ -15,7 +15,7 @@ export default function NotFound() {
         <div className="relative mx-auto w-fit">
           <p
             aria-hidden="true"
-            className="font-display text-[clamp(7rem,32vw,16rem)] leading-none font-bold tracking-tighter text-transparent [-webkit-text-stroke:1px_rgb(255_255_255/0.18)]"
+            className="font-display text-[clamp(7rem,32vw,16rem)] leading-none font-medium tracking-tighter text-transparent italic [-webkit-text-stroke:1px_rgb(255_255_255/0.18)]"
           >
             404
           </p>
@@ -24,9 +24,7 @@ export default function NotFound() {
             className="animate-float-soft absolute inset-x-0 top-1/2 mx-auto w-1/2 -translate-y-1/2"
           />
         </div>
-        <h1 className="mt-6 font-display text-3xl font-semibold md:text-4xl">
-          Сторінку не знайдено
-        </h1>
+        <h1 className="mt-6 font-display text-4xl font-medium md:text-5xl">Сторінку не знайдено</h1>
         <p className="mx-auto mt-4 max-w-md text-muted">
           Схоже, цю сторінку ще не намалювали. Поверніться на головну або подивіться наші роботи.
         </p>
