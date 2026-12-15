@@ -1,9 +1,11 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { isFilled } from "@/content/placeholders";
-import { legalEntity } from "@/content/site";
+import { contacts, legalEntity } from "@/content/site";
 
-/** Чи заповнені дані ФОП (інакше сторінка показує позначку «чернетка») */
-const legalReady = Object.values(legalEntity).every((v) => isFilled(v));
+/** Чи немає в даних ФОП незаповнених плейсхолдерів (інакше сторінка показує позначку «чернетка»).
+ *  Порожні значення — це свідомий вибір: показується нейтральне формулювання без реквізитів. */
+const legalReady = Object.values(legalEntity).every((v) => v === "" || isFilled(v));
 
 /** Каркас юридичної сторінки: заголовок, дата, позначка чернетки, текст */
 export function LegalPage({ title, children }: { title: string; children: ReactNode }) {
@@ -23,12 +25,26 @@ export function LegalPage({ title, children }: { title: string; children: ReactN
   );
 }
 
-/** Реквізити ФОП одним рядком */
+/** Реквізити одним рядком: справжні дані ФОП або нейтральне формулювання, поки їх не вписано */
 export function Requisites() {
+  const name = isFilled(legalEntity.fullName) ? legalEntity.fullName : "";
+  const taxId = isFilled(legalEntity.taxId) ? legalEntity.taxId : "";
+  const email = (isFilled(legalEntity.email) ? legalEntity.email : "") || contacts.email;
   return (
     <>
-      ФОП {legalEntity.fullName}, РНОКПП {legalEntity.taxId}, email для звернень:{" "}
-      {legalEntity.email}
+      {name
+        ? `ФОП ${name}${taxId ? `, РНОКПП ${taxId}` : ""}`
+        : "студія Logo.Craft, що працює як фізична особа — підприємець (ФОП); повні реквізити вказуємо в рахунку й за запитом"}
+      {email ? (
+        <>
+          , email для звернень: <a href={`mailto:${email}`}>{email}</a>
+        </>
+      ) : (
+        <>
+          ; звернення приймаємо через контакти, указані на сторінці{" "}
+          <Link href="/contacts">«Контакти»</Link>
+        </>
+      )}
     </>
   );
 }

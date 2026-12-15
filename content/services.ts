@@ -175,42 +175,40 @@ export const extraServices: ExtraService[] = [
     name: "Пакет для Instagram",
     description: "Аватарка, обкладинки хайлайтів, 3 шаблони сторіс і 3 шаблони постів у Canva",
     icon: "social",
-    priceFrom: fill("ціна пакета для Instagram або «входить у пакет Бізнес/Бренд»"),
+    priceFrom: 1200,
   },
   {
     id: "posts",
     name: "Дизайн постів",
     description: "Пости й сторіс у вашому стилі",
     icon: "posts",
-    priceFrom: 300, // [ЗАПОВНИТИ: перевірте ціну дизайну постів]
+    priceFrom: 300, // за один пост чи сторіс
   },
   {
     id: "banners",
     name: "Банери",
     description: "Для реклами, сайту чи маркетплейсу",
     icon: "banner",
-    priceFrom: 300, // [ЗАПОВНИТИ: перевірте ціну банерів]
+    priceFrom: 300, // за один банер одного розміру
   },
   {
     id: "presentations",
     name: "Презентації",
-    description: "Комерційні пропозиції й пітчі",
+    description: "Комерційні пропозиції й пітчі, ціна за слайд",
     icon: "presentation",
-    priceFrom: 300, // [ЗАПОВНИТИ: перевірте ціну презентацій]
+    priceFrom: 300, // за слайд
   },
   {
     id: "animated-logo",
     name: "Анімований логотип",
     description: "Короткий рух знака для сторіс і reels",
     icon: "logo",
-    priceFrom: fill("ціна анімованого логотипа"),
+    priceFrom: 800,
   },
 ];
 
 /** Термінове виконання: текст доплати. Плейсхолдер = рядок не показується. */
-export const urgentSurcharge: string = fill(
-  "доплата за термінове виконання, напр. «+50% до ціни пакета»",
-);
+export const urgentSurcharge: string = "+30% до ціни пакета";
 
 /** Сайт-візитка — окрема послуга (не в «Окремо») */
 export const websiteService: {
@@ -224,7 +222,7 @@ export const websiteService: {
   name: "Сайт-візитка",
   summary:
     "Одна сторінка: хто ви, що пропонуєте, ціни, як вас знайти й кнопка заявки. Добре працює з телефона.",
-  priceFrom: fill("ціна сайту-візитки"),
+  priceFrom: 4500,
   timeline: fill("скільки робочих днів займає сайт-візитка"),
 };
 

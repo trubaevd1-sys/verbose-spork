@@ -1,4 +1,5 @@
 import { fill, isFilled } from "./placeholders";
+import { paymentMethods } from "./site";
 import {
   firstConceptsDays,
   guarantee,
@@ -146,9 +147,6 @@ export const processSteps: ProcessStep[] = [
     details: logoDeliverables,
   },
 ];
-
-/** Способи оплати для FAQ. Плейсхолдер = речення не показується. */
-const paymentMethods: string = fill("способи оплати, напр. «переказ на картку або рахунок ФОП»");
 
 /** Відповідь «Ви використовуєте ШІ?». Плейсхолдер = питання не показується. */
 const aiAnswer: string = fill("чесна відповідь: чи використовуєте ШІ і для чого саме");
