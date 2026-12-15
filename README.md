@@ -61,6 +61,7 @@ HTML, rate-limit — 3 заявки з одного IP за годину.
 | `NEXT_PUBLIC_SITE_URL`         | так         | Адреса сайту без `/` у кінці, напр. `https://logocraft.com.ua`. Потрібна для sitemap, robots, Open Graph, canonical |
 | `TELEGRAM_BOT_TOKEN`           | так         | Токен бота від @BotFather                                                                                           |
 | `TELEGRAM_CHAT_ID`             | так         | Id чату або групи для заявок                                                                                        |
+| `NEXT_PUBLIC_WEB3FORMS_KEY`    | для Pages   | Ключ Web3Forms: на GitHub Pages заявки з форми приходять листом на email (розділ 5)                                 |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | ні          | Домен у Plausible → вмикає Plausible                                                                                |
 | `NEXT_PUBLIC_GA_ID`            | ні          | `G-XXXXXXX` → вмикає Google Analytics 4                                                                             |
 
@@ -228,17 +229,31 @@ HTML, rate-limit — 3 заявки з одного IP за годину.
 
 Обмеження Pages: це статичний хостинг без сервера.
 
-- API заявок (`app/api`) у збірку не потрапляє. Форма замість відправки **відкриває Telegram
-  з готовим текстом заявки** (`t.me/<нік>?text=…`) і копіює його в буфер. Клієнт натискає
-  «Надіслати». Якщо Telegram немає, є запасне посилання на email (коли email заповнено).
-  Щоб заявки самі приходили в бот, потрібен Vercel.
+- API заявок (`app/api`) у збірку не потрапляє. Як тоді доходять заявки — див. нижче.
 - Немає оптимізації зображень, заголовків безпеки й rate-limit.
 - Збірку для Pages готує [`scripts/prepare-pages.mjs`](scripts/prepare-pages.mjs) (тільки в CI).
   Режим вмикається змінними `GITHUB_PAGES`, `NEXT_PUBLIC_STATIC_EXPORT`, `NEXT_PUBLIC_BASE_PATH`.
 
-**Без контактів збірка падає.** На GitHub Pages заявка йде через Telegram або email, тож якщо
-в `content/site.ts` не заповнено ні нік у Telegram, ні email, збірка зупиняється з помилкою
-(див. [`lib/assert-contacts.ts`](lib/assert-contacts.ts)). Поки це так, сайт на Pages не оновлюється.
+#### Заявки на GitHub Pages
+
+**Рекомендовано — Web3Forms (заявка доходить сама).** Безкоштовний сервіс пересилає заявку з форми
+листом на email студії, сервер не потрібен.
+
+1. На [web3forms.com](https://web3forms.com) введіть email студії → **Create Access Key**. Ключ прийде листом.
+2. У репозиторії: **Settings → Secrets and variables → Actions → Variables → New repository variable**:
+   `NEXT_PUBLIC_WEB3FORMS_KEY` = ключ. Ключ не секретний (він за задумом стоїть у коді сторінки).
+3. Перезапустіть публікацію (**Actions → Deploy to GitHub Pages → Run workflow**) або зробіть push у `main`.
+
+Якщо Web3Forms тимчасово недоступний, клієнт бачить готовий текст заявки й кнопки Telegram/email.
+Код: [`lib/web3forms.ts`](lib/web3forms.ts), [`components/form/LeadForm.tsx`](components/form/LeadForm.tsx).
+
+**Без ключа** форма відкриває Telegram з готовим текстом заявки (`t.me/<нік>?text=…`) і копіює його
+в буфер — клієнт сам має натиснути «Надіслати», тож частина заявок губиться. Запасний варіант —
+лист на email. Щоб заявки приходили прямо в Telegram-бот, потрібен Vercel (див. вище).
+
+**Без каналу для заявок збірка падає.** Якщо немає ні ключа Web3Forms, ні ніка в Telegram, ні email
+у `content/site.ts`, збірка зупиняється з помилкою (див. [`lib/assert-contacts.ts`](lib/assert-contacts.ts)),
+щоб не опублікувати форму, яка нікуди не веде.
 
 ### Власний домен на GitHub Pages
 

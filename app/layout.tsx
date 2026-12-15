@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/Header";
 import { OrganizationJsonLd } from "@/components/layout/OrganizationJsonLd";
 import { Providers } from "@/components/layout/Providers";
 import { siteUrl } from "@/lib/site-url";
+import { MobileCta } from "@/components/layout/MobileCta";
 import { assertContactsForStaticExport } from "@/lib/assert-contacts";
 import "./globals.css";
 
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <Footer />
+          <MobileCta />
         </Providers>
         <OrganizationJsonLd />
         <Analytics />

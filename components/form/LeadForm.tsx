@@ -15,6 +15,7 @@ import { contacts, emailLink, privacyPolicyHref, telegramLink } from "@/content/
 import { Button, ExternalButton } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { isStaticExport, withBase } from "@/lib/base-path";
+import { sendViaWeb3Forms, web3formsKey } from "@/lib/web3forms";
 import { fieldErrors, leadSchema, LIMITS, type Lead } from "@/lib/lead-schema";
 import { cn } from "@/lib/cn";
 
@@ -117,8 +118,27 @@ export function LeadForm({ defaultService, titleId, compact = false, onClose }: 
       return;
     }
     setErrors({});
+    if (isStaticExport && web3formsKey) {
+      // GitHub Pages + Web3Forms: заявка надсилається одразу й приходить студії на email
+      if (res.data.website) {
+        setStatus("success");
+        return;
+      }
+      const text = leadToText(res.data);
+      setLeadText(text);
+      setStatus("submitting");
+      const sent = await sendViaWeb3Forms({
+        subject: `Заявка з сайту Logo.Craft: ${getServiceLabel(res.data.service)}`,
+        name: res.data.name,
+        message: text,
+        replyTo: res.data.contactMethod === "email" ? res.data.contact : undefined,
+      });
+      // Не вдалося (немає мережі, ліміт сервісу) → показуємо ручні способи з готовим текстом
+      setStatus(sent ? "success" : "manual");
+      return;
+    }
     if (isStaticExport) {
-      // GitHub Pages: сервера немає → відкриваємо Telegram з готовим текстом заявки
+      // GitHub Pages без Web3Forms: сервера немає → відкриваємо Telegram з готовим текстом заявки
       if (res.data.website) return;
       const text = leadToText(res.data);
       setLeadText(text);
@@ -231,8 +251,8 @@ export function LeadForm({ defaultService, titleId, compact = false, onClose }: 
           Заявку підготовлено
         </h2>
         <p className="mt-3 max-w-md text-muted">
-          {contacts.email
-            ? "Надішліть її нам на email — лист уже заповнено."
+          {contacts.telegram.enabled || contacts.email
+            ? "Надішліть її нам у Telegram або на email — текст уже заповнено."
             : "Скопіюйте текст і надішліть нам будь-яким зручним способом."}{" "}
           {contacts.responseTime}.
         </p>
@@ -244,6 +264,12 @@ export function LeadForm({ defaultService, titleId, compact = false, onClose }: 
           className={cn(inputCls, "mt-6 min-h-36 font-mono text-sm")}
         />
         <div className="mt-6 flex flex-wrap gap-3">
+          {contacts.telegram.enabled && (
+            <ExternalButton href={telegramLink(leadText)} variant="telegram">
+              <Icon name="telegram" size={18} />
+              Надіслати в Telegram
+            </ExternalButton>
+          )}
           {contacts.email && (
             <ExternalButton href={emailLink(mailSubject, leadText)}>
               <Icon name="mail" size={18} />
@@ -546,7 +572,7 @@ export function LeadForm({ defaultService, titleId, compact = false, onClose }: 
             </>
           ) : (
             <>
-              {isStaticExport && contacts.telegram.enabled
+              {isStaticExport && !web3formsKey && contacts.telegram.enabled
                 ? "Надіслати через Telegram"
                 : formCopy.submit}
               <Icon name="arrow-right" size={18} />

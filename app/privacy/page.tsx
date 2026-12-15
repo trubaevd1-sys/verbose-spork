@@ -6,6 +6,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, Requisites } from "@/components/legal/LegalPage";
+import { isStaticExport } from "@/lib/base-path";
+import { web3formsKey } from "@/lib/web3forms";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -46,8 +48,9 @@ export default function PrivacyPage() {
       <section>
         <h2>Де зберігаються й кому передаються</h2>
         <p>
-          Заявка надходить нам у Telegram. Доступ до неї мають лише учасники команди, які працюють з
-          вашим замовленням. Третім особам дані не передаємо, крім випадків, передбачених законом.
+          <DeliveryNote /> Доступ до неї мають лише учасники команди, які працюють з вашим
+          замовленням. Третім особам дані не передаємо, крім сервісу, через який заявка до нас
+          доходить, і випадків, передбачених законом.
         </p>
         <p className="mt-3">
           <AnalyticsNote />
@@ -107,4 +110,17 @@ function AnalyticsNote() {
       )}
     </>
   );
+}
+
+/** Куди потрапляє заявка — залежить від того, як зібрано сайт (див. components/form/LeadForm.tsx) */
+function DeliveryNote() {
+  if (isStaticExport && web3formsKey) {
+    return (
+      <>Заявка з форми надходить нам листом на email через сервіс пересилання форм Web3Forms.</>
+    );
+  }
+  if (isStaticExport) {
+    return <>Заявку ви надсилаєте нам самі — у Telegram або на email, як оберете.</>;
+  }
+  return <>Заявка надходить нам у Telegram.</>;
 }
