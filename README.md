@@ -189,8 +189,13 @@ HTML, rate-limit — 3 заявки з одного IP за годину.
 
 - Оригінал логотипа: [`assets/brand/logo-original.png`](assets/brand/logo-original.png).
 - Векторний знак (L + C, орбіта, зірка) відтворено в [`public/brand/logo-mark.svg`](public/brand/logo-mark.svg)
-  і [`components/ui/LogoMark.tsx`](components/ui/LogoMark.tsx). Він же використовується для favicon,
-  apple-icon, іконок маніфесту й OG-зображення.
+  і [`components/ui/LogoMark.tsx`](components/ui/LogoMark.tsx). Він же використовується для
+  apple-icon, іконок маніфесту й OG-зображення (усі — на темному фоні).
+- **Світлий фон:** [`public/brand/logo-mark-light.svg`](public/brand/logo-mark-light.svg) — темні літери
+  й глибші кольори орбіти; у коді — `<LogoMark variant="light" />`. Білий знак на білому зникає, тож для
+  документів, світлих макетів і Google (JSON-LD `logo`) беріть саме цей варіант.
+- **Іконка вкладки (favicon):** [`app/icon.svg`](app/icon.svg) — окремий спрощений знак (темна плитка,
+  товста «L», орбіта без зірки). Повний знак на 16 px злипається в пляму, тому для favicon його не беремо.
 - Коли буде фінальний векторний файл від дизайнера, замініть точки в цих двох місцях
   і запустіть `npm run gen:assets`.
 

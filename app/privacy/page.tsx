@@ -50,8 +50,7 @@ export default function PrivacyPage() {
           вашим замовленням. Третім особам дані не передаємо, крім випадків, передбачених законом.
         </p>
         <p className="mt-3">
-          [ЗАПОВНИТИ: якщо підключено аналітику (Plausible чи Google Analytics), опишіть, які дані
-          вона збирає]
+          <AnalyticsNote />
         </p>
       </section>
       <section>
@@ -74,5 +73,38 @@ export default function PrivacyPage() {
         </p>
       </section>
     </LegalPage>
+  );
+}
+
+/**
+ * Абзац про аналітику підлаштовується під збірку: той самий прапорець, що вмикає скрипт
+ * у components/layout/Analytics.tsx (NEXT_PUBLIC_PLAUSIBLE_DOMAIN / NEXT_PUBLIC_GA_ID).
+ */
+function AnalyticsNote() {
+  const plausible = !!process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
+  const ga = !!process.env.NEXT_PUBLIC_GA_ID;
+  if (!plausible && !ga) {
+    return (
+      <>Сервісів аналітики й рекламних трекерів на сайті немає, cookie для стеження не ставимо.</>
+    );
+  }
+  return (
+    <>
+      {plausible && (
+        <>
+          Для статистики відвідувань використовуємо Plausible Analytics: він не ставить cookie й не
+          зберігає IP-адреси, а рахує лише знеособлені дані — які сторінки відкривали, звідки
+          прийшли, країну, тип пристрою та браузер.{" "}
+        </>
+      )}
+      {ga && (
+        <>
+          Для статистики відвідувань використовуємо Google Analytics 4: він ставить cookie й передає
+          Google знеособлені дані про перегляди сторінок, джерело переходу, приблизне
+          місцезнаходження й пристрій; IP-адресу анонімізовано. Вимкнути це можна блокуванням cookie
+          в браузері.
+        </>
+      )}
+    </>
   );
 }

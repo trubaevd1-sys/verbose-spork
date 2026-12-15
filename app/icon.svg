@@ -1,25 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 340" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Спрощена іконка вкладки (favicon): темна плитка, товста «L» і орбіта без дрібних деталей.
+       Повний знак (public/brand/logo-mark.svg) на 16 px зливається в пляму. -->
   <defs>
-    <linearGradient id="lc-orbit" x1="10" y1="300" x2="490" y2="40" gradientUnits="userSpaceOnUse">
+    <linearGradient id="o" x1="4" y1="28" x2="28" y2="6" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#8B5CF6"/>
-      <stop offset="0.55" stop-color="#06B6D4"/>
-      <stop offset="1" stop-color="#8B5CF6"/>
-    </linearGradient>
-    <linearGradient id="lc-face" x1="120" y1="40" x2="420" y2="330" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#DCDCE6"/>
+      <stop offset="1" stop-color="#06B6D4"/>
     </linearGradient>
   </defs>
-  <!-- orbit back half -->
-  <path d="M18 282 C -10 220 150 110 300 72 C 400 46 470 42 482 68" stroke="url(#lc-orbit)" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
-  <!-- L -->
-  <path d="M128 72 L196 36 L196 206 L250 238 L186 274 L128 240 Z" fill="url(#lc-face)"/>
-  <!-- upper chevron -->
-  <path d="M196 132 L330 88 L420 138 L384 158 L330 128 L196 172 Z" fill="url(#lc-face)"/>
-  <!-- lower chevron -->
-  <path d="M222 266 L292 228 L314 242 L354 222 L418 254 L302 314 Z" fill="url(#lc-face)"/>
-  <!-- orbit front crescent -->
-  <path d="M482 68 C 500 110 400 190 260 240 C 140 282 30 312 10 290 C 2 282 8 268 18 282 C 50 296 150 270 258 228 C 390 176 486 104 482 68 Z" fill="url(#lc-orbit)"/>
-  <!-- sparkle -->
-  <path d="M446 6 C 450 30 456 36 478 40 C 456 44 450 50 446 74 C 442 50 436 44 414 40 C 436 36 442 30 446 6 Z" fill="#8B5CF6"/>
+  <rect width="32" height="32" rx="7" fill="#0A0A0F"/>
+  <path d="M11 6.5 V19.5 H20" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="miter" fill="none"/>
+  <path d="M4.5 26 C 12 26.5 22 21 27.5 9" stroke="url(#o)" stroke-width="3" stroke-linecap="round" fill="none"/>
 </svg>

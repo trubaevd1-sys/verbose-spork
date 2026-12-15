@@ -17,7 +17,8 @@ export function OrganizationJsonLd() {
     "@type": "ProfessionalService",
     name: siteConfig.name,
     url: `${siteUrl}/`,
-    logo: `${siteUrl}/brand/logo-mark.svg`,
+    // Google показує логотип на білому фоні — тому світлий варіант знака
+    logo: `${siteUrl}/brand/logo-mark-light.svg`,
     description: siteConfig.seo.description,
     priceRange: siteConfig.seo.priceRange,
     areaServed: { "@type": "Country", name: "Україна" },
